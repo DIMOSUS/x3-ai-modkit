@@ -1,6 +1,6 @@
 # Type files of FL
 
-Generated from x3rw's loaders (engine commit 813587a57, edition FL). Do not edit by hand. Folder: `addon2/types/`.
+Generated from x3rw's loaders (engine commit f6e33559a, edition FL). Do not edit by hand. Folder: `addon2/types/`.
 
 ## T* tables (one row per type of an object class)
 

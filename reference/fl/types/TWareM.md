@@ -1,6 +1,6 @@
 # TWareM (FL)
 
-Generated from x3rw's loader (engine commit 813587a57, edition FL). Do not edit by hand.
+Generated from x3rw's loader (engine commit f6e33559a, edition FL). Do not edit by hand.
 
 Object class 15 `WareMinerals` (`SSTYPE_W_MINERALS`). File `addon2/types/TWareM.txt` or `.pck`.
 

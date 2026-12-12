@@ -1,6 +1,6 @@
 # TAsteroids (AP)
 
-Generated from x3rw's loader (engine commit 813587a57, edition AP). Do not edit by hand.
+Generated from x3rw's loader (engine commit f6e33559a, edition AP). Do not edit by hand.
 
 Object class 17 `Asteroid` (`SSTYPE_ASTEROID`). File `addon/types/TAsteroids.txt` or `.pck`.
 

@@ -1,6 +1,6 @@
 # Porting a vanilla mod to x3rw
 
-Describes x3rw at engine commit `813587a57`. A practical playbook for a mod made for vanilla AP or FL (often FL on
+Describes x3rw at engine commit `f6e33559a`. A practical playbook for a mod made for vanilla AP or FL (often FL on
 the community patch): KC objects, MSCI scripts, director files, texts, types, assets. Background:
 [differences_from_vanilla.md](differences_from_vanilla.md), [file_system.md](file_system.md),
 [scripts.md](scripts.md#merging-a-vanilla-mods-kc-changes-into-x3rw), [savegames.md](savegames.md). Some steps below
