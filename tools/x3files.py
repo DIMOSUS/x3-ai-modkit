@@ -8,6 +8,7 @@ docs/file_system.md describes the rules; this module implements them for one gam
 Command line (Python 3.8+, standard library only):
 
     x3files.py GAME [--edition ap|fl] [--mod DIR] [--overlay DIR] [--kc DIR] [--mods NAMES|@registry] [--lang N]
+               [--install DIR]...
                layers                       every layer in read order (top wins)
                which PATH [--exact]         which layer supplies PATH and which layers it shadows
                extract PATH|GLOB OUT        write the effective files under OUT (a .pck unpacked to its plain name)
@@ -317,7 +318,7 @@ def extension_list(path):
 class GameFS:
     """The read layers of one game folder and edition, top (wins) first."""
 
-    def __init__(self, game_dir, edition=None, mod_dir=None, overlay=None, kc=None, mods=(), lang=None):
+    def __init__(self, game_dir, edition=None, mod_dir=None, overlay=None, kc=None, mods=(), lang=None, installed=()):
         self.game_dir = os.path.abspath(game_dir)
         if not os.path.isdir(self.game_dir):
             raise ValueError("no such folder: %s" % game_dir)
@@ -332,7 +333,10 @@ class GameFS:
         self.mod_present = os.path.isdir(self.mod_dir)
         self.overlay = os.path.abspath(overlay) if overlay else None
         self.kc = os.path.abspath(kc) if kc else None
-        for what, d in (("--mod", mod_dir), ("--overlay", overlay), ("--kc", kc)):
+        # folders in the game folder's layout whose files count as the game folder's own, as if copied into it (a
+        # vanilla-style install: loose files, fake patches <data>/NN.cat); a later folder overwrites an earlier one
+        self.installed = [os.path.abspath(d) for d in installed]
+        for what, d in [("--mod", mod_dir), ("--overlay", overlay), ("--kc", kc)] + [("--install", d) for d in installed]:
             if d and not os.path.isdir(d):
                 raise ValueError("the folder of %s does not exist: %s" % (what, d))
         if self.edition == "ap" and len(mods) > 1:
@@ -355,6 +359,36 @@ class GameFS:
             n += 1
         return out
 
+    def game_file(self, game_path):
+        """The disk file of a game folder path: an installed folder's copy (the last folder first), else the game
+        folder's own, else None."""
+        parts = [p for p in _clean(game_path).split("/") if p]
+        for d in reversed(self.installed):
+            p = os.path.join(d, *parts)
+            if os.path.isfile(p):
+                return p
+        p = os.path.join(self.game_dir, *parts)
+        return p if os.path.isfile(p) else None
+
+    def _game_series(self, folder, fmt):
+        """The catalogue series of a game folder ('' or the data folder) with the installed folders' files."""
+        out = []
+        n = 1
+        while True:
+            p = self.game_file((folder + "/" if folder else "") + fmt % n)
+            if p is None:
+                break
+            out.append(p)
+            n += 1
+        return out
+
+    def _installed_name(self, path):
+        """The installed folder a disk path lies in, or ''."""
+        for d in self.installed:
+            if os.path.normcase(os.path.abspath(path)).startswith(os.path.normcase(d) + os.sep):
+                return os.path.basename(d)
+        return ""
+
     def _build_layers(self):
         g = self.game_dir
         layers = []  # top first
@@ -369,10 +403,12 @@ class GameFS:
                 mod_cats.append(Layer("mod-cat", "mod folder " + os.path.basename(p), p, Catalogue(p), role="mod"))
         # game catalogues in slot order (oldest first): base, data folder, mods-menu packages; then the mod folder's
         slots = []
-        for p in self._series(g, "%02d.cat"):
-            slots.append(Layer("game-cat", os.path.basename(p), p, Catalogue(p), role="base"))
-        for p in self._series(os.path.join(g, self.data), "%02d.cat"):
-            slots.append(Layer("game-cat", self.data + "/" + os.path.basename(p), p, Catalogue(p), role="data"))
+        for folder, role in (("", "base"), (self.data, "data")):
+            for p in self._game_series(folder, "%02d.cat"):
+                inst = self._installed_name(p)
+                label = (folder + "/" if folder else "") + os.path.basename(p) + (" (installed %s)" % inst
+                                                                                   if inst else "")
+                slots.append(Layer("game-cat", label, p, Catalogue(p), role="installed" if inst else role))
         for m in self.mods:
             p = os.path.join(g, self.data, "mods", m + ".cat")
             if os.path.isfile(p):
@@ -383,6 +419,8 @@ class GameFS:
         self._mask_packed_bodies(slots)
         game_cats = [l for l in slots if l.kind == "game-cat"]
         layers.extend(reversed(mod_cats))
+        for d in reversed(self.installed):
+            layers.append(Layer("game-loose", "installed %s (loose)" % os.path.basename(d), d, role="installed"))
         layers.append(Layer("game-loose", "game folder (loose)", g))
         layers.extend(reversed(game_cats))
         self.layers = layers
@@ -429,6 +467,11 @@ class GameFS:
         return None
 
     # -- lookups -----------------------------------------------------------------------------------------------------
+    @staticmethod
+    def is_mod_side(layer):
+        """A layer a mod supplies: -kc, -overlay, the mod folder, an installed folder's files."""
+        return layer.kind in ("kc", "overlay", "mod-loose", "mod-cat") or layer.role == "installed"
+
     def _order(self, mode):
         """The layers in the precedence of a lookup mode (see docs/file_system.md)."""
         loose_top = [l for l in self.layers if l.kind in ("overlay", "mod-loose")]
@@ -477,7 +520,7 @@ class GameFS:
         if not key.endswith(".dat"):
             return False
         cat = game_path[:-4] + ".cat"
-        if os.path.isfile(os.path.join(self.game_dir, cat)):
+        if self.game_file(cat):
             return True
         for l in self.layers:
             if l.kind in ("overlay", "mod-loose"):
@@ -636,19 +679,22 @@ class GameFS:
                 if n not in names and _wild(pattern, real):
                     names[n] = (real, l.label)
                     order.append(n)
-        game = next(l for l in self.layers if l.kind == "game-loose")
+        game = {}  # the game folder's loose files; an installed folder's file takes the place of the game's own
+        for l in reversed([l for l in self.layers if l.kind == "game-loose"]):
+            for low, n in l.listdir(folder).items():
+                game[low] = (n, l.label)
         out = []
-        for low, n in sorted(game.listdir(folder).items()):
+        for low, (n, label) in sorted(game.items()):
             if not _wild(pattern, n):
                 continue
-            out.append(names.pop(low) if low in names else (n, game.label))
+            out.append(names.pop(low) if low in names else (n, label))
         out.extend(names[k] for k in order if k in names)
         return sorted(out, key=lambda x: x[0].lower())
 
     def mod_diff(self):
-        """Every file the -kc, -overlay and mod folder layers supply, resolved: (Resolution, the top mod-side hit, the
-        game-side hit it hides or None)."""
-        top = [l for l in self.layers if l.kind in ("kc", "overlay", "mod-loose", "mod-cat")]
+        """Every file the -kc, -overlay, mod folder and installed layers supply, resolved: (Resolution, the top mod-side
+        hit, the game-side hit it hides or None)."""
+        top = [l for l in self.layers if self.is_mod_side(l)]
         own = [norm(self.data + "/" + n) for n in MOD_FOLDER_OWN]
         seen = {}
         for layer in top:
@@ -664,7 +710,7 @@ class GameFS:
         rows = []
         for gp in sorted(seen.values(), key=norm):
             res = self.resolve(gp, language=None)
-            game_hits = [h for h in res.hits if h.layer.kind in ("game-loose", "game-cat")]
+            game_hits = [h for h in res.hits if not self.is_mod_side(h.layer)]
             rows.append((res, res.winner, game_hits[0] if game_hits else None))
         return rows
 
@@ -803,7 +849,7 @@ def _cmd_diff(fs, args):
                                                                    ", masked" if g.masked_by else "")
         print("%-56s %-22s %s" % (w.game_path, label, state))
         for h in res.shadowed:
-            if h is not g and h.layer.kind not in ("game-loose", "game-cat"):
+            if h is not g and fs.is_mod_side(h.layer):
                 print("%-56s %-22s shadowed by the line above" % ("", h.layer.label))
     print("%d file(s): %d override game files, %d new" % (len(rows), len(rows) - new, new))
     return 0
@@ -819,6 +865,9 @@ def main(argv=None):
     ap.add_argument("--mods", default="", help="mods-menu packages <data>\\mods\\<name>.cat, ';'-separated "
                     "(FL: in launcher order, the last wins; AP: one), or @registry for the launcher's selection")
     ap.add_argument("--lang", type=int, help="language id (default: the install's lang.dat, else 44)")
+    ap.add_argument("--install", action="append", default=[], metavar="DIR",
+                    help="a folder in the game folder's layout whose files count as copied into the game folder (a "
+                    "vanilla-style install: loose files, fake patches <data>/NN.cat); repeatable, a later one wins")
     ap.add_argument("--json", action="store_true", help="machine-readable output (layers, which, ls, diff)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("layers", help="every layer in read order")
@@ -837,13 +886,15 @@ def main(argv=None):
     p.add_argument("pattern", nargs="?", default="*.*")
     sub.add_parser("diff", help="every file the mod folder, -overlay and -kc supply, and what each hides")
     args = ap.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")  # member names the console's code page cannot show
     try:
         edition = args.edition or detect_edition(args.game)
         if args.mods == "@registry":
             mods = registry_mods(edition)
         else:
             mods = [m for m in args.mods.split(";") if m]
-        fs = GameFS(args.game, edition, args.mod, args.overlay, args.kc, mods, args.lang)
+        fs = GameFS(args.game, edition, args.mod, args.overlay, args.kc, mods, args.lang, args.install)
     except ValueError as e:
         print("x3files:", e, file=sys.stderr)
         return 2

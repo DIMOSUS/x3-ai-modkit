@@ -26,6 +26,16 @@ Describes x3rw at engine commit `1912b4c4b` (AP and FL). Page-by-page counts of 
 - Text content: `(...)` is a comment and is removed; write `\(` and `\)` for parentheses. A line break becomes a
   space. Escapes: `\n`, `\t`, `\r`, `\b`, octal `\033` (the colour codes), `\x` = x.
 
+### English fallback
+
+In any language other than English, loading text file `NNNN` also imports the English file `NNNN-L044` (the KC
+`UiTextFonts.LoadText`, which every start-up file, MSCI `load text` and MD `<load_text>` goes through). A lookup
+(`SE_ReadText`, `read text`, `{page,id}` in texts) that misses in the player's language then takes the English text;
+`ReadText<page>-<id>` appears only when English lacks it too. A text the player's language has is never replaced.
+So an untranslated file, page or id shows in English; a mod that ships only `-L044` files is readable in every
+language, and its translations take over id by id. A file counts as present when either variant exists (FL's
+`0004`, `0005`, ... sequence too).
+
 ## Which files are loaded
 
 | When | AP | FL |
@@ -53,6 +63,44 @@ Describes x3rw at engine commit `1912b4c4b` (AP and FL). Page-by-page counts of 
 - Type names: the T* tables' `nameTextId` is an id on page 17 ([data_types.md](data_types.md)); the scripts take
   the description from the next id (`nameTextId + 1`), so reserve two ids per type. The engine's own object names
   use page 17 for ids >= 1000 and page 35 below.
+
+## Checking texts
+
+A page and id that does not resolve shows as `ReadText<page>-<id>` (inside another text a `{page,id}` that does not
+resolve shows as `=TextIDNotFound=`). [tools/x3texts.py](../tools/x3texts.py) loads the texts as the game does
+(the layers of [x3files.py](../tools/x3files.py), the load order, language selection, page folding, later files
+replacing earlier ones) and answers where a text comes from and what is wrong.
+
+```
+python tools/x3texts.py "<game>" --lang all get 17 2011           the string per language, its file, what it shadows, a preview
+python tools/x3texts.py "<game>" page 9500                        the page's ids and ranges, and which files supply them
+python tools/x3texts.py "<game>" files                            per file number and language: the file the game reads
+python tools/x3texts.py "<game>" check                            the mod's text problems; exit 1 when a reference does not resolve
+python tools/x3texts.py "<game>" --install "<mod in game layout>" check
+python tools/x3texts.py "<game>" check --scope stock,x3rw         the baseline: problems the game itself already has
+```
+
+- `check` and `get` model the English fallback; `--no-english-fallback` models the plain import of the stock game.
+- Load order (`--load`): by default the start-up files plus every file a script loads (MSCI `load text`, also
+  through a variable set to a constant just before, and MD `<load_text>`). A file nothing loads is never seen by the
+  game: `check` lists it as "never loaded". `--add N` models a file your script loads in a way the tool cannot read.
+- `get` preview: `{page,id}` expanded, `\n` as a line break, colour codes `\033<c>` as `[cyan]`, `[red]`, ... and
+  `[/]` for `\033X` (the list is in `--help`); the stored string already has `(comments)` removed.
+- `check` reads the references of the files the game loads: MSCI scripts (`read text`, `sprintf`, logbook, encyclopedia,
+  hotkeys, graphs, ... with constant page and id), director files (`pageid`/`textid` attributes and `{page,id}` in any
+  attribute or text), type files (`nameTextId`: page 17, page 35 below id 1000; the description `nameTextId + 1`
+  on page 17) and the `{page,id}` inside the texts. It checks every playable language (those that have `0001`) or
+  `--lang`. It also lists the mod's text files that are shadowed, never loaded, not XML or stored under another
+  `<language id>`, pages missing in some languages, ids the mod defines twice, and ids the mod shares with stock or
+  x3rw texts (who wins).
+- Scope: references are grouped by who supplies the file: `mod` (mod folder, `-overlay`, `--install`, mods-menu
+  package), `x3rw` (its package `01.cat`), `stock`. The stock games have unresolved references of their own (missing
+  type descriptions, incomplete translations, a few broken ids); check them with `--scope stock,x3rw` before
+  blaming a mod.
+- The same id twice in one `<page>` keeps both copies in the game, and which one a lookup finds is not predictable:
+  `check` lists it under duplicates; do not ship it.
+- A mod's own `x3story.obj` is replaced by x3rw's: text files that only the mod's KC object loaded are never loaded
+  on x3rw. Load them from a setup script (`load text`) or MD `<load_text>`.
 
 ## Ranges in use (engine commit 1912b4c4b)
 

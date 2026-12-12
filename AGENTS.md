@@ -14,7 +14,7 @@ Start here, then read the document for the task at hand. Every document says whi
 | Where the game reads a file from; catalogues (`.cat/.dat`), `.pck`; installing a mod's files | [docs/file_system.md](docs/file_system.md) |
 | What differs from vanilla X3 (files x3rw changes, limits, new commands and natives, rendering) | [docs/differences_from_vanilla.md](docs/differences_from_vanilla.md) |
 | Game data tables (`TShips`, `TLaser`, ...): syntax, references between tables, limits, recipes | [docs/data_types.md](docs/data_types.md) |
-| Text pages, load order, page and id ranges in use | [docs/texts_and_ids.md](docs/texts_and_ids.md) |
+| Text pages, load order, page and id ranges in use; checking a mod's texts (`ReadText`) | [docs/texts_and_ids.md](docs/texts_and_ids.md) |
 | What a mod may change without breaking savegames | [docs/savegames.md](docs/savegames.md) |
 | KC objects, MSCI scripts, Mission Director on x3rw | [docs/scripts.md](docs/scripts.md) |
 | Adding an element to the HUD | [docs/hud.md](docs/hud.md) |
@@ -47,7 +47,8 @@ Examples:
 - [x3model](https://github.com/DIMOSUS/x3model): bodies (`.bob/.bod`) and scenes to FBX and back.
 - [x3wcx](https://github.com/DIMOSUS/x3wcx): catalogues and `.pck` as archives in Total Commander.
 - [tools/](tools/README.md): this repository's own tools. `x3files.py` tells which file the game reads for a path,
-  lists what a mod folder overrides and extracts the effective files.
+  lists what a mod folder overrides and extracts the effective files. `x3texts.py` loads the text pages as the game
+  does, shows where a text comes from and checks a mod for text references that do not resolve (`ReadText`).
 
 ## Rules
 
