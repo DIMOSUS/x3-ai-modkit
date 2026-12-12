@@ -1,0 +1,43 @@
+--- a/effects/surface.hlsli
++++ b/effects/surface.hlsli
+@@ -169,6 +169,10 @@
+ 	float  g_MixLinesPower = 9;
+ 	float  g_MixWeight = 0.5;
+ 	float  g_EnvironmentLodScale = 1;   // maps the material's roughness to the sector cube's mip count
++
++	// paint: rgb the colour (sRGB code values, like the textures), a how strongly the hull's coloured areas take it
++	// (0: no paint, the albedo unchanged)
++	float4 g_PaintColor = {1, 1, 1, 0};
+ }
+ 
+ #if !X3_EFFECT
+@@ -293,6 +297,18 @@
+ 	return lerp(2 * c * decal, 1 - 2 * (1 - decal) * (1 - c), t);
+ }
+ 
++// Paint: the coloured areas of the albedo take g_PaintColor at the texel's own brightness, so the panel detail stays;
++// grey metal and black panels have no chroma and keep their colour. A texel is fully paintable from this chroma
++// (max - min of its rgb) up.
++static const float C_PAINT_FULL_CHROMA = 0.25;
++float3 Paint(float3 c)
++{
++	const float	 luminance = dot(c, float3(0.299, 0.587, 0.114));
++	const float	 chroma = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b));
++	const float3 painted = saturate(2 * luminance * g_PaintColor.rgb);
++	return lerp(c, painted, saturate(chroma / C_PAINT_FULL_CHROMA) * g_PaintColor.a);
++}
++
+ struct SurfaceSample
+ {
+ 	float3 albedo;
+@@ -380,7 +396,9 @@
+ 		baseColor = QualityTint(baseColor);
+ 	[branch] if (g_ColorMatrix)
+ 		baseColor = mul(float4(baseColor, 1), g_ColorTransform);
+-	float3 albedo = g_DiffuseIsLinear && !g_QualityTint && !g_ColorMatrix
++	[branch] if (g_PaintColor.a > 0)
++		baseColor = Paint(baseColor);
++	float3 albedo = g_DiffuseIsLinear && !g_QualityTint && !g_ColorMatrix && g_PaintColor.a == 0
+ 		? x3Rec709ToWorking(diffuse.rgb) : x3LegacyColorForDraw(baseColor, displayReferred);
+ 	[branch] if (g_DetailAlbedo)
+ 		albedo = lerp(albedo, x3LegacyColorForDraw(detail.rgb, displayReferred), g_DetailAlbedoWeight);

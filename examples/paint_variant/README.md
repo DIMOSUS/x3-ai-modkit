@@ -1,0 +1,16 @@
+# Paint variant through the surface shader
+
+For x3rw build `1912b4c4b`. Explained in [docs/shaders.md](../../docs/shaders.md), section 6 B.
+
+| File | Apply to the open shader sources |
+|---|---|
+| `surface_paint.patch` | `git apply` (or `patch -p1`) in the `shaders` folder: adds `g_PaintColor` and `Paint()` to `effects/surface.hlsli` |
+| `surface.remap.add` | append to `effects/surface.remap`: rows for the effect name `argon_paint` / `argon_paint2s` |
+| `game_effects.txt.add` | append to `effects/game_effects.txt` |
+
+Then `x3shaderc --root <shaders>`, install `surface.*`, `surface_transparent.*` and `surface.remap` (docs/shaders.md,
+section 2), and give a copy of a ship's body materials of effect `argon_paint`.
+
+Checked: the patch applies to the build's `surface.hlsli`; the tree compiles (`surface` and `surface_transparent`
+rebuilt, 0 failed); `surface.desc` lists `g_PaintColor float4 rate=material`, so the rows' four values fit. Not checked
+in the game: the look of the paint, and a body material that names `argon_paint`.
