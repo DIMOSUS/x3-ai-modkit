@@ -90,7 +90,7 @@ build whose saves the base loads). Choose an id above the base and below the nex
 | **Append** rows at the end of a table. | **Inserting, removing or reordering rows**: every saved object and every script reference (wares in cargo, production, blueprints) points at a row index, which then names another type, or none (not checked: wrong objects or a crash). |
 | Change values of existing rows: they apply to existing objects at the next load (speeds, prices, shields, lasers' damage, masks). | Changing the **order of docking ports** of a used type: saved dockings and scripts that address a port by number name another port. |
 | Change a type's scene keeping its port count and order: saves load; existing objects keep their saved node trees (a changed body file shows on them, a changed scene layout only on objects created afterwards). | |
-| Change the **number of docking ports** (the scene, or a scene column pointing at another scene): saves load. On existing objects, records past the new count are dropped, and added ports stay empty and unusable (nothing docks there) - only objects created afterwards get working new ports. Prefer an appended row when the ports matter. | |
+| Change the **number of docking ports** (the scene, or a scene column pointing at another scene): saves load. On existing objects, records past the new count are dropped, and added ports stay empty and unusable (nothing docks there) - only objects created afterwards get working new ports. A ship docked at such an object stays docked (a port record holds no docked ship); for a port that is gone the docking natives answer failure, and the ship's docking script decides what follows. Prefer an appended row when the ports matter. | |
 | Change a ship's **cockpit scene**, the player's ship included: saves load; the player's cockpit is rebuilt from the new scene when the save's parts do not match it. | |
 
 Values a script copies into a ship when it is created stay as created for existing ships: laser slot count and
@@ -145,7 +145,7 @@ the numbering ([file_system.md](file_system.md#installing-a-mod)). What that doe
 |---|---|
 | A KC object | Refused ("Incompatible save"): x3rw's object has no record of the mod's build. Keep a save made before installing the mod. |
 | Appended type rows, and objects of those rows exist in the save | Not supported: the rows are gone, the objects point past the table (wrong objects or a crash). |
-| The docking-port count of existing types | Loads; existing objects keep only the stock count of ports, any added by the mod are dropped. |
+| The docking-port count of existing types | Loads; on existing objects the ports past the stock count are dropped, and ports the mod had removed come back empty and unusable. |
 | MSCI scripts | Loads. Running instances finish with their saved code; nothing restarts them; global variables stay. |
 | Director files | Loads. The mod's cues are destroyed at the load. |
 | Texts, textures, shaders | Loads. |

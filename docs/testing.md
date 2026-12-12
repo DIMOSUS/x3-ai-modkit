@@ -100,7 +100,8 @@ identity).
 **Other lines worth searching for.**
 - `mission director error: ...` / `mission director warning: ...`: a director file that did not load (with its
   name; XML errors as `xml error (<file>): line N: ...`, counted from its `<cues>` tag) and runtime cue errors, once
-  per cue and problem ([scripts.md](scripts.md#mission-director-on-x3rw)).
+  per cue and problem ([scripts.md](scripts.md#mission-director-on-x3rw)). The director writes them through
+  `SE_Dprintf`, so each line starts with `script dprintf <location>: ` before the text; search for the text.
 - `model warning: effect '<name>' has no row in surface.remap ...`: model parts that are invisible
   ([shaders.md](shaders.md), section 5).
 - `x3 shaders: ...`: a shader effect that did not load or compile.

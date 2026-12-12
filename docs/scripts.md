@@ -249,7 +249,8 @@ marked modified; on x3rw it is marked (above), so edited and new unsigned files 
 game and map filters (`game="..."`, plot/noplot/custom) match. Load errors go to `x3rw.log` with the file:
 `mission director error: director file '<file>': ...` (no director node, no cues, unknown elements, a file refused
 for its signature), XML errors as `xml error (<file>): line N: ...` (the line counts from the `<cues>` tag). Runtime
-cue errors are logged once per cue and problem (`mission director error: cue <name>: ...`). Still run
+cue errors are logged once per cue and problem (`mission director error: cue <name>: ...`; the director's lines carry
+the `script dprintf <location>: ` prefix in front). Still run
 `x3kc md asm` (it checks elements, attributes, braces and cue references with file:line) before starting the game. Put new files at
 `<AP>\addon_mod\director\<name>.xml`. To change a director file x3rw already ships (table above), start from x3rw's
 version (`x3kc cat ... director -o pkg`, `x3kc md dis`), not from the stock one.

@@ -14,8 +14,11 @@ differ on x3rw: the merged KC objects, merged scripts and director files, the fi
 hide. Do not repack the whole mod (gigabytes of textures and models) into the mod folder: it duplicates the
 player's install, and a mod folder catalogue changes what loads (below).
 
-- Model the player's game with `x3files.py --install <mod in game layout>` plus the port as `--mod`; `diff` lists
-  every path the port supplies and what it hides; `which <path>` shows the winner of one path.
+- Model the player's game with `x3files.py --install <mod in game layout> --mod <port mod folder> <game>`, where the
+  port mod folder is a copy of x3rw's mod folder with the port's pair added (`--mod`, like the game's `-mod`,
+  replaces the whole mod folder, and `02.cat` mounts only after `01.cat`); `diff` lists every path the mod folder
+  supplies and what it hides; `which <path>` shows the winner of one path. The `--mod <port>` of the other tools
+  below means the same folder.
 - Files that only a game catalogue can add or that the mod folder cannot add: new movies and soundtrack files stay
   loose in the game folder ([file_system.md](file_system.md#what-can-be-overridden-where)).
 - A file inside a fake patch and the same file in a mod folder catalogue load differently: scripts and director
@@ -56,8 +59,10 @@ globals after x3rw's, and compile. Line-based git merges of asm do not work.
 ## 3. MSCI commands: the union of all sides
 
 The merged game must know every command any side defines: stock, the patch, x3rw (FL 3400-3408) and the mod.
-Run `x3kc msci-setup` for each configuration (`--no-mod` for stock, default for x3rw, with the mod installed) and
-compare the command ids of the three `msci_db.json`. For every command:
+Run `x3kc msci-setup <game> <work>` for each configuration and compare the command ids of the three
+`msci_db.json`: `--no-mod` reads the game folder alone (stock plus the patches and fake patches installed there:
+run it on an install without the vanilla mod), the default adds x3rw's mod folder, and the third run is the game
+with the vanilla mod installed plus the port (`--mod <folder>` names a mod folder other than the default). For every command:
 
 - its **handler** must be in the merged x3story (the mod's handler class for the mod's commands, x3rw's for x3rw's;
   a handler the mod changed for a stock command is a conflict to merge, e.g. a laser command that gained a race
@@ -72,7 +77,8 @@ Text pages load by number, from a fixed list and from `LoadText` / `load text` c
 ([texts_and_ids.md](texts_and_ids.md)). A mod whose own x3story (`201::Set` or x3intro/x3galedit) loaded extra
 files loses them when x3rw's object replaces it: re-add the loads in the merged objects. Mod files with the number
 of an x3rw or stock file shadow it whole (per language): merge such pages into one file, never ship x3rw's numbers.
-Check with `x3texts.py --install <mod> --mod <port> check` against the baseline `--scope stock,x3rw`: new
+Check with `x3texts.py --install <mod> --mod <port> <game> check` against the baseline (`<game> check --scope
+stock,x3rw`, no `--install`/`--mod`): new
 unresolved references, files never loaded and shadowed files are port bugs.
 
 ## 5. Mission Director

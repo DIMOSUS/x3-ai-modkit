@@ -30,9 +30,10 @@ Check any question of this page on a real install with [tools/x3files.py](../too
 | Sound effects, fonts | `s/`, `f/` | the same |
 | Movies, speech, soundtrack | `mov/`, `addon/mov/`, `soundtrack/` | `addon2/mov/`, `mov/`, `addon2/soundtrack/`, `soundtrack/` |
 | Load screen images (a folder listing of `*.jpg`) | `addon/loadscr/` | `addon2/loadscr/` |
-| Load screen frame (`LoadScrTOP/BOT.jpg`, `LoadScrGAMEPAD.tga`, plot images) | `L/True/` (root, outside the data folder) | the same |
+| Load screen frame and full-screen images (`LoadScrTOP`, `LoadScrBOT`, `LoadScrGAMEPAD`, `LoadScrDefault`, `LoadScrHD`, the exit images, images a script shows full-screen) | `L/True/` (root, outside the data folder) | the same |
 | Cutscenes | `addon/cutscenes/` | `addon2/cutscenes/` |
-| Mission Director images | `addon/director/images/` | `addon2/director/images/` |
+| Mission briefing images | `addon/director/images/`, else `director/images/` (root) | `addon2/director/images/`, else `director/images/` (root) |
+| Menu window background (`dark.tga`) | `director/images/` (root, outside the data folder) | the same |
 
   Terran Conflict's root `scripts/`, `t/`, `types/` and `director/` are not read for these kinds by either edition.
 
@@ -128,11 +129,11 @@ from a layer takes the place of the game folder's file of the same full name (ex
 
 | Kind | Mod folder, loose | Mod folder catalogue | `-overlay` | Game folder loose / fake patch |
 |---|---|---|---|---|
-| Type files, text pages, maps, cutscenes, director images | yes | yes | yes | yes |
+| Type files, text pages, maps, cutscenes, `<data>/director/images/` | yes | yes | yes | yes |
 | Load screen images (`loadscr`) | yes | yes | yes | loose: yes; in a game catalogue: no (listing) |
 | MSCI scripts, director files | yes | yes | yes | loose: yes; in a game catalogue: see listings above |
 | KC objects | FL: `<mod>\L\<name>.obj`; AP: no (`L/` is outside the data folder) | yes | yes | yes |
-| Bodies, scenes, textures, sounds, `L/True/` images | no (outside the data folder) | yes | yes | yes |
+| Bodies, scenes, textures, sounds, `L/True/` and root `director/images/` images | no (outside the data folder) | yes | yes | yes |
 | Movies, speech, soundtrack | an existing file only | an existing file only | an existing file only | yes |
 | Shaders | `<mod>\shaders` only (compiled), or `-shaders` | no | no | no |
 | `x3rw.ini` | `<mod>\x3rw.ini` only, or `-settings` | no | no | no |
