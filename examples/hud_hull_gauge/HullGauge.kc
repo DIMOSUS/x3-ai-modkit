@@ -1,0 +1,98 @@
+// HullGauge: the player ship's hull in percent as a line of text at the top centre of the screen.
+// It borrows the tooltip body (effects/menugfx/GUI/tooltip, writable texture 1230, 256 x 256): the gauge draws into
+// the texture's bottom strip (rows 232..255) and lifts its own instance of the quad so that only that strip is on
+// screen. The tooltip draws from the top left corner of the same texture and clears it whenever it draws, so the
+// gauge redraws at least every REDRAW_MS.
+class HullGauge = 9500 {
+    const TEXTURE = 1230;          // writable texture of the tooltip body
+    const STRIP_TOP = 232;         // first texture row of the gauge's strip
+    const STRIP_HEIGHT = 24;
+    const QUAD_HALF = 128;         // the tooltip quad is 256 x 256 pixels
+    const CAMERA_PRIORITY = 156;   // above the HUD overlay (61), subtitles (140), game tips (150)
+    const REDRAW_MS = 250;
+    const COLOUR_NORMAL = 0xFFD2D2D2;
+    const COLOUR_LOW = 0xFFFF6060;
+    const LOW_PERCENT = 50;
+
+    var scene = 0;        // B3D scene of the gauge, 0 until created
+    var camera = 0;
+    var inst = 0;         // the gauge's instance of the tooltip body
+    var shownPercent = -1; // the value on screen, -1: nothing drawn
+    var drawnTime = 0;    // real time (ms) of the last draw
+
+    // Client.Vbi calls this once per frame.
+    function Vbi() {
+        if (!scene) {
+            Create();
+            return;
+        }
+        var percent = -1;
+        if (gPlayerShip && SE_ObjectExists(gPlayerShip)) {
+            var maxHull = gPlayerShip.GetMaxHull();
+            if (maxHull > 0) {
+                percent = gPlayerShip.GetHull() * 100 / maxHull;
+            }
+        }
+        var now = TI_GetRealTime();
+        if (percent == shownPercent && TI_CmpTime(now, drawnTime) < REDRAW_MS) {
+            return;
+        }
+        Draw(percent);
+        shownPercent = percent;
+        drawnTime = now;
+    }
+
+    function Create() {
+        scene = B3D_SceneAlloc();
+        if (!scene) {
+            return;
+        }
+        B3D_SceneSetName(scene, "Hull gauge scene");
+        camera = B3D_CameraAlloc();
+        if (camera) {
+            B3D_CameraAddToScene(camera, scene);
+            B3D_InstSetPos(camera, 0, 0, 0);
+            B3D_InstSetRot(camera, 0, 0, 0);
+            B3D_CameraSetViewPort(camera, 0, 65536, 0, 65536);
+            B3D_CameraSetFlags(camera, 0);
+            B3D_CameraSetPri(camera, CAMERA_PRIORITY);
+        }
+        inst = B3D_InstAlloc();
+        if (inst) {
+            B3D_InstSetBody(inst, B3D_GetBodyID("effects/menugfx/GUI/tooltip"));
+            B3D_InstAddToScene(inst, scene);
+            B3D_InstSetRot(inst, 0, 0, 0);
+            // 0x200 pixel-space 2D; 0x1000 | 0x4000: the position is the quad's centre from the top left corner
+            B3D_InstSetFlags2(inst, B3D_InstGetFlags2(inst) | 0x5200);
+            B3D_InstSetInvis(inst, 0);
+        }
+        B3D_SceneEnable(scene);
+    }
+
+    function Draw(percent) {
+        B3D_TexRectFill(TEXTURE, 0, STRIP_TOP, 2 * QUAD_HALF, STRIP_HEIGHT, 0);
+        if (percent >= 0) {
+            var text = SE_SPrintf("Hull %d", percent) + "%";
+            var colour = COLOUR_NORMAL;
+            if (percent < LOW_PERCENT) {
+                colour = COLOUR_LOW;
+            }
+            var x = QUAD_HALF - B3D_TexTextWidth(text, gHudFont, 129) / 2;
+            B3D_TexTextBlock(TEXTURE, text, gHudFont, x, STRIP_TOP + 4, 0, colour, 129);
+        }
+        // Texture rows 232..255 become screen rows 0..23; the rest of the quad is above the screen. Placed at every
+        // draw: the screen width is not known yet in the first frame, and it changes with the resolution and UI scale.
+        if (inst) {
+            B3D_InstSetPos(inst, B3D_ScreenGetWidth() / 2, QUAD_HALF - STRIP_TOP, 0);
+        }
+    }
+
+    // Client.Restart calls this after a game is loaded: the B3D handles kept in the fields are stale then. Forget
+    // them, never free them (the numbers may belong to other objects now).
+    function Reset() {
+        scene = 0;
+        camera = 0;
+        inst = 0;
+        shownPercent = -1;
+    }
+}
