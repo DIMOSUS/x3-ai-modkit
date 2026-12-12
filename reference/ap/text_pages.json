@@ -1,0 +1,5919 @@
+{
+ "build": "x3_src 1912b4c4b, edition AP",
+ "pages": [
+  {
+   "page": 7,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 345,
+   "x3rw_new_ids": 0,
+   "stock_range": "2763..1023832",
+   "x3rw_range": "",
+   "raw_ids": [
+    7,
+    300007,
+    350007,
+    380007
+   ]
+  },
+  {
+   "page": 9,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 26,
+   "x3rw_new_ids": 0,
+   "stock_range": "500..525",
+   "x3rw_range": "",
+   "raw_ids": [
+    9
+   ]
+  },
+  {
+   "page": 12,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 30,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..505",
+   "x3rw_range": "",
+   "raw_ids": [
+    12
+   ]
+  },
+  {
+   "page": 13,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 281,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..1100065",
+   "x3rw_range": "",
+   "raw_ids": [
+    13,
+    300013,
+    350013,
+    380013
+   ]
+  },
+  {
+   "page": 14,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 48,
+   "x3rw_new_ids": 0,
+   "stock_range": "300..399",
+   "x3rw_range": "",
+   "raw_ids": [
+    14,
+    350014,
+    380014
+   ]
+  },
+  {
+   "page": 15,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 11,
+   "x3rw_new_ids": 0,
+   "stock_range": "580..590",
+   "x3rw_range": "",
+   "raw_ids": [
+    15
+   ]
+  },
+  {
+   "page": 17,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 2064,
+   "x3rw_new_ids": 0,
+   "stock_range": "2001..240032",
+   "x3rw_range": "",
+   "raw_ids": [
+    17,
+    300017,
+    350017,
+    380017
+   ]
+  },
+  {
+   "page": 18,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 177,
+   "x3rw_new_ids": 0,
+   "stock_range": "10002..7001697",
+   "x3rw_range": "",
+   "raw_ids": [
+    18,
+    300018
+   ]
+  },
+  {
+   "page": 19,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 270,
+   "x3rw_new_ids": 0,
+   "stock_range": "30000..1033823",
+   "x3rw_range": "",
+   "raw_ids": [
+    19,
+    300019,
+    350019,
+    380019
+   ]
+  },
+  {
+   "page": 20,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 31,
+   "x3rw_new_ids": 0,
+   "stock_range": "699000..699030",
+   "x3rw_range": "",
+   "raw_ids": [
+    20,
+    300020
+   ]
+  },
+  {
+   "page": 21,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 31,
+   "x3rw_new_ids": 0,
+   "stock_range": "699100..699130",
+   "x3rw_range": "",
+   "raw_ids": [
+    21,
+    300021
+   ]
+  },
+  {
+   "page": 23,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 27,
+   "x3rw_new_ids": 0,
+   "stock_range": "95..910",
+   "x3rw_range": "",
+   "raw_ids": [
+    23,
+    300023
+   ]
+  },
+  {
+   "page": 24,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 27,
+   "x3rw_new_ids": 0,
+   "stock_range": "95..930",
+   "x3rw_range": "",
+   "raw_ids": [
+    24,
+    300024
+   ]
+  },
+  {
+   "page": 25,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 27,
+   "x3rw_new_ids": 0,
+   "stock_range": "95..950",
+   "x3rw_range": "",
+   "raw_ids": [
+    25,
+    300025
+   ]
+  },
+  {
+   "page": 26,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 27,
+   "x3rw_new_ids": 0,
+   "stock_range": "95..970",
+   "x3rw_range": "",
+   "raw_ids": [
+    26,
+    300026
+   ]
+  },
+  {
+   "page": 27,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 27,
+   "x3rw_new_ids": 0,
+   "stock_range": "95..990",
+   "x3rw_range": "",
+   "raw_ids": [
+    27,
+    300027
+   ]
+  },
+  {
+   "page": 28,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 27,
+   "x3rw_new_ids": 0,
+   "stock_range": "95..1070",
+   "x3rw_range": "",
+   "raw_ids": [
+    28,
+    300028
+   ]
+  },
+  {
+   "page": 30,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 123,
+   "x3rw_new_ids": 0,
+   "stock_range": "691000..691240",
+   "x3rw_range": "",
+   "raw_ids": [
+    30
+   ]
+  },
+  {
+   "page": 31,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 79,
+   "x3rw_new_ids": 0,
+   "stock_range": "692000..692138",
+   "x3rw_range": "",
+   "raw_ids": [
+    31
+   ]
+  },
+  {
+   "page": 32,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 42,
+   "x3rw_new_ids": 0,
+   "stock_range": "693000..693217",
+   "x3rw_range": "",
+   "raw_ids": [
+    32
+   ]
+  },
+  {
+   "page": 33,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 41,
+   "x3rw_new_ids": 0,
+   "stock_range": "694000..694219",
+   "x3rw_range": "",
+   "raw_ids": [
+    33
+   ]
+  },
+  {
+   "page": 34,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 71,
+   "x3rw_new_ids": 0,
+   "stock_range": "695000..695109",
+   "x3rw_range": "",
+   "raw_ids": [
+    34
+   ]
+  },
+  {
+   "page": 35,
+   "files": [
+    "0001",
+    "0003",
+    "0123"
+   ],
+   "stock_ids": 1471,
+   "x3rw_new_ids": 0,
+   "stock_range": "11..1104111",
+   "x3rw_range": "",
+   "raw_ids": [
+    35,
+    300035,
+    350035,
+    380035
+   ]
+  },
+  {
+   "page": 37,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 114,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..1100126",
+   "x3rw_range": "",
+   "raw_ids": [
+    37,
+    350037
+   ]
+  },
+  {
+   "page": 54,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 27,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..34",
+   "x3rw_range": "",
+   "raw_ids": [
+    54
+   ]
+  },
+  {
+   "page": 58,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 43,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..7000620",
+   "x3rw_range": "",
+   "raw_ids": [
+    58
+   ]
+  },
+  {
+   "page": 67,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 13,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..13",
+   "x3rw_range": "",
+   "raw_ids": [
+    67
+   ]
+  },
+  {
+   "page": 101,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 202,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    101,
+    300101
+   ]
+  },
+  {
+   "page": 102,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 212,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    102,
+    300102
+   ]
+  },
+  {
+   "page": 103,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 212,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    103,
+    300103
+   ]
+  },
+  {
+   "page": 104,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 212,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    104,
+    300104
+   ]
+  },
+  {
+   "page": 105,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 212,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    105,
+    300105
+   ]
+  },
+  {
+   "page": 106,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 212,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    300106
+   ]
+  },
+  {
+   "page": 107,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 218,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    300107
+   ]
+  },
+  {
+   "page": 109,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 218,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    300109
+   ]
+  },
+  {
+   "page": 110,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 249,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..389128",
+   "x3rw_range": "",
+   "raw_ids": [
+    350110
+   ]
+  },
+  {
+   "page": 111,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 224,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..131008",
+   "x3rw_range": "",
+   "raw_ids": [
+    350111
+   ]
+  },
+  {
+   "page": 112,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..641",
+   "x3rw_range": "",
+   "raw_ids": [
+    300112
+   ]
+  },
+  {
+   "page": 113,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 221,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..141008",
+   "x3rw_range": "",
+   "raw_ids": [
+    350113
+   ]
+  },
+  {
+   "page": 114,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 212,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..50000",
+   "x3rw_range": "",
+   "raw_ids": [
+    350114
+   ]
+  },
+  {
+   "page": 115,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 14,
+   "x3rw_new_ids": 0,
+   "stock_range": "640..800419",
+   "x3rw_range": "",
+   "raw_ids": [
+    300115,
+    350115
+   ]
+  },
+  {
+   "page": 116,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "640..650",
+   "x3rw_range": "",
+   "raw_ids": [
+    350116
+   ]
+  },
+  {
+   "page": 117,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 195,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..2102",
+   "x3rw_range": "",
+   "raw_ids": [
+    380117
+   ]
+  },
+  {
+   "page": 118,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 195,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..2102",
+   "x3rw_range": "",
+   "raw_ids": [
+    380118
+   ]
+  },
+  {
+   "page": 119,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 203,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..730710",
+   "x3rw_range": "",
+   "raw_ids": [
+    300119,
+    380119
+   ]
+  },
+  {
+   "page": 126,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 17,
+   "x3rw_new_ids": 0,
+   "stock_range": "320607..800435",
+   "x3rw_range": "",
+   "raw_ids": [
+    300126
+   ]
+  },
+  {
+   "page": 127,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 4,
+   "x3rw_new_ids": 0,
+   "stock_range": "300001..300008",
+   "x3rw_range": "",
+   "raw_ids": [
+    300127
+   ]
+  },
+  {
+   "page": 128,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 5,
+   "x3rw_new_ids": 0,
+   "stock_range": "300002..300009",
+   "x3rw_range": "",
+   "raw_ids": [
+    300128
+   ]
+  },
+  {
+   "page": 129,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 12,
+   "x3rw_new_ids": 0,
+   "stock_range": "300050..800420",
+   "x3rw_range": "",
+   "raw_ids": [
+    300129
+   ]
+  },
+  {
+   "page": 130,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 105,
+   "x3rw_new_ids": 0,
+   "stock_range": "1001..220102",
+   "x3rw_range": "",
+   "raw_ids": [
+    130
+   ]
+  },
+  {
+   "page": 148,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 2,
+   "x3rw_new_ids": 0,
+   "stock_range": "350001..350003",
+   "x3rw_range": "",
+   "raw_ids": [
+    300148
+   ]
+  },
+  {
+   "page": 149,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 1,
+   "x3rw_new_ids": 0,
+   "stock_range": "711201..711201",
+   "x3rw_range": "",
+   "raw_ids": [
+    300149
+   ]
+  },
+  {
+   "page": 169,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 88,
+   "x3rw_new_ids": 0,
+   "stock_range": "1010..811014",
+   "x3rw_range": "",
+   "raw_ids": [
+    300169
+   ]
+  },
+  {
+   "page": 176,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 602,
+   "x3rw_new_ids": 0,
+   "stock_range": "2000..950021",
+   "x3rw_range": "",
+   "raw_ids": [
+    300176
+   ]
+  },
+  {
+   "page": 178,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 1,
+   "x3rw_new_ids": 0,
+   "stock_range": "300010..300010",
+   "x3rw_range": "",
+   "raw_ids": [
+    300178
+   ]
+  },
+  {
+   "page": 191,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 78,
+   "x3rw_new_ids": 0,
+   "stock_range": "1200..909506",
+   "x3rw_range": "",
+   "raw_ids": [
+    300191
+   ]
+  },
+  {
+   "page": 192,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 25,
+   "x3rw_new_ids": 0,
+   "stock_range": "2070..909520",
+   "x3rw_range": "",
+   "raw_ids": [
+    300192
+   ]
+  },
+  {
+   "page": 193,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 12,
+   "x3rw_new_ids": 0,
+   "stock_range": "2070..909520",
+   "x3rw_range": "",
+   "raw_ids": [
+    300193
+   ]
+  },
+  {
+   "page": 194,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 12,
+   "x3rw_new_ids": 0,
+   "stock_range": "2070..909520",
+   "x3rw_range": "",
+   "raw_ids": [
+    300194
+   ]
+  },
+  {
+   "page": 195,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 1,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..0",
+   "x3rw_range": "",
+   "raw_ids": [
+    300195
+   ]
+  },
+  {
+   "page": 196,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 2,
+   "x3rw_new_ids": 0,
+   "stock_range": "330002..330004",
+   "x3rw_range": "",
+   "raw_ids": [
+    300196
+   ]
+  },
+  {
+   "page": 201,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 193,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    201,
+    300201
+   ]
+  },
+  {
+   "page": 202,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 203,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    202,
+    300202
+   ]
+  },
+  {
+   "page": 203,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 193,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    203,
+    300203
+   ]
+  },
+  {
+   "page": 204,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 203,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    204,
+    300204
+   ]
+  },
+  {
+   "page": 205,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 193,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    205,
+    300205
+   ]
+  },
+  {
+   "page": 206,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 203,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    300206
+   ]
+  },
+  {
+   "page": 207,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 224,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    300207
+   ]
+  },
+  {
+   "page": 208,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 24,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..23",
+   "x3rw_range": "",
+   "raw_ids": [
+    300208
+   ]
+  },
+  {
+   "page": 209,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 4,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..4",
+   "x3rw_range": "",
+   "raw_ids": [
+    300209
+   ]
+  },
+  {
+   "page": 210,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 229,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..389128",
+   "x3rw_range": "",
+   "raw_ids": [
+    350210
+   ]
+  },
+  {
+   "page": 211,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 201,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..50001",
+   "x3rw_range": "",
+   "raw_ids": [
+    350211
+   ]
+  },
+  {
+   "page": 212,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..641",
+   "x3rw_range": "",
+   "raw_ids": [
+    300212
+   ]
+  },
+  {
+   "page": 216,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "640..650",
+   "x3rw_range": "",
+   "raw_ids": [
+    350216
+   ]
+  },
+  {
+   "page": 281,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 49,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..404",
+   "x3rw_range": "",
+   "raw_ids": [
+    350281
+   ]
+  },
+  {
+   "page": 282,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 49,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..404",
+   "x3rw_range": "",
+   "raw_ids": [
+    350282
+   ]
+  },
+  {
+   "page": 283,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 49,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..404",
+   "x3rw_range": "",
+   "raw_ids": [
+    350283
+   ]
+  },
+  {
+   "page": 284,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 49,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..404",
+   "x3rw_range": "",
+   "raw_ids": [
+    350284
+   ]
+  },
+  {
+   "page": 285,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 49,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..404",
+   "x3rw_range": "",
+   "raw_ids": [
+    350285
+   ]
+  },
+  {
+   "page": 286,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 49,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..404",
+   "x3rw_range": "",
+   "raw_ids": [
+    350286
+   ]
+  },
+  {
+   "page": 287,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 49,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..404",
+   "x3rw_range": "",
+   "raw_ids": [
+    350287
+   ]
+  },
+  {
+   "page": 288,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 49,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..404",
+   "x3rw_range": "",
+   "raw_ids": [
+    350288
+   ]
+  },
+  {
+   "page": 289,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 49,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..404",
+   "x3rw_range": "",
+   "raw_ids": [
+    350289
+   ]
+  },
+  {
+   "page": 290,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 49,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..404",
+   "x3rw_range": "",
+   "raw_ids": [
+    350290
+   ]
+  },
+  {
+   "page": 291,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 49,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..404",
+   "x3rw_range": "",
+   "raw_ids": [
+    350291
+   ]
+  },
+  {
+   "page": 292,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 49,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..404",
+   "x3rw_range": "",
+   "raw_ids": [
+    350292
+   ]
+  },
+  {
+   "page": 301,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 203,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    301,
+    300301
+   ]
+  },
+  {
+   "page": 302,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 204,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    302,
+    300302
+   ]
+  },
+  {
+   "page": 303,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 203,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    303,
+    300303
+   ]
+  },
+  {
+   "page": 304,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 204,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    304,
+    300304
+   ]
+  },
+  {
+   "page": 305,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 203,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    305,
+    300305
+   ]
+  },
+  {
+   "page": 306,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 225,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    300306
+   ]
+  },
+  {
+   "page": 307,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 204,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    300307
+   ]
+  },
+  {
+   "page": 310,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 230,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..389128",
+   "x3rw_range": "",
+   "raw_ids": [
+    350310
+   ]
+  },
+  {
+   "page": 311,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 201,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..50001",
+   "x3rw_range": "",
+   "raw_ids": [
+    350311
+   ]
+  },
+  {
+   "page": 312,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..641",
+   "x3rw_range": "",
+   "raw_ids": [
+    300312
+   ]
+  },
+  {
+   "page": 316,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "640..650",
+   "x3rw_range": "",
+   "raw_ids": [
+    350316
+   ]
+  },
+  {
+   "page": 365,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 6,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..460909",
+   "x3rw_range": "",
+   "raw_ids": [
+    300365
+   ]
+  },
+  {
+   "page": 401,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 194,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    401,
+    300401
+   ]
+  },
+  {
+   "page": 402,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 204,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    402,
+    300402
+   ]
+  },
+  {
+   "page": 403,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 202,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..2601",
+   "x3rw_range": "",
+   "raw_ids": [
+    403,
+    300403
+   ]
+  },
+  {
+   "page": 404,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 194,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    404,
+    300404
+   ]
+  },
+  {
+   "page": 405,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 204,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    405,
+    300405
+   ]
+  },
+  {
+   "page": 406,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 209,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    300406
+   ]
+  },
+  {
+   "page": 407,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 209,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    300407
+   ]
+  },
+  {
+   "page": 408,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 224,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    300408
+   ]
+  },
+  {
+   "page": 409,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 175,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..633",
+   "x3rw_range": "",
+   "raw_ids": [
+    300409
+   ]
+  },
+  {
+   "page": 410,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 231,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..389128",
+   "x3rw_range": "",
+   "raw_ids": [
+    350410
+   ]
+  },
+  {
+   "page": 411,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 201,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..50001",
+   "x3rw_range": "",
+   "raw_ids": [
+    350411
+   ]
+  },
+  {
+   "page": 412,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..641",
+   "x3rw_range": "",
+   "raw_ids": [
+    300412
+   ]
+  },
+  {
+   "page": 416,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "640..650",
+   "x3rw_range": "",
+   "raw_ids": [
+    350416
+   ]
+  },
+  {
+   "page": 471,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 54,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..909391",
+   "x3rw_range": "",
+   "raw_ids": [
+    300471
+   ]
+  },
+  {
+   "page": 472,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 57,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..612104",
+   "x3rw_range": "",
+   "raw_ids": [
+    300472
+   ]
+  },
+  {
+   "page": 474,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 10,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..614410",
+   "x3rw_range": "",
+   "raw_ids": [
+    300474
+   ]
+  },
+  {
+   "page": 476,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 11,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..722120",
+   "x3rw_range": "",
+   "raw_ids": [
+    300476
+   ]
+  },
+  {
+   "page": 477,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 20,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..909888",
+   "x3rw_range": "",
+   "raw_ids": [
+    300477
+   ]
+  },
+  {
+   "page": 501,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 188,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    501,
+    300501
+   ]
+  },
+  {
+   "page": 502,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 193,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    502,
+    300502
+   ]
+  },
+  {
+   "page": 503,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 188,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    503,
+    300503
+   ]
+  },
+  {
+   "page": 504,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 193,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    504,
+    300504
+   ]
+  },
+  {
+   "page": 505,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 188,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    505,
+    300505
+   ]
+  },
+  {
+   "page": 506,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 203,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    300506
+   ]
+  },
+  {
+   "page": 507,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 203,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..750",
+   "x3rw_range": "",
+   "raw_ids": [
+    300507
+   ]
+  },
+  {
+   "page": 510,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 233,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..389128",
+   "x3rw_range": "",
+   "raw_ids": [
+    350510
+   ]
+  },
+  {
+   "page": 511,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 200,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..50000",
+   "x3rw_range": "",
+   "raw_ids": [
+    350511
+   ]
+  },
+  {
+   "page": 512,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..641",
+   "x3rw_range": "",
+   "raw_ids": [
+    300512
+   ]
+  },
+  {
+   "page": 516,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "640..650",
+   "x3rw_range": "",
+   "raw_ids": [
+    350516
+   ]
+  },
+  {
+   "page": 518,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 1,
+   "x3rw_new_ids": 0,
+   "stock_range": "411101..411101",
+   "x3rw_range": "",
+   "raw_ids": [
+    300518
+   ]
+  },
+  {
+   "page": 519,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 4,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..4",
+   "x3rw_range": "",
+   "raw_ids": [
+    300519
+   ]
+  },
+  {
+   "page": 568,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 93,
+   "x3rw_new_ids": 0,
+   "stock_range": "1220..411511",
+   "x3rw_range": "",
+   "raw_ids": [
+    300568
+   ]
+  },
+  {
+   "page": 815,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 6,
+   "x3rw_new_ids": 0,
+   "stock_range": "460001..500410",
+   "x3rw_range": "",
+   "raw_ids": [
+    300815
+   ]
+  },
+  {
+   "page": 829,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 16,
+   "x3rw_new_ids": 0,
+   "stock_range": "95..110",
+   "x3rw_range": "",
+   "raw_ids": [
+    350829
+   ]
+  },
+  {
+   "page": 830,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 16,
+   "x3rw_new_ids": 0,
+   "stock_range": "95..110",
+   "x3rw_range": "",
+   "raw_ids": [
+    350830
+   ]
+  },
+  {
+   "page": 835,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 123,
+   "x3rw_new_ids": 0,
+   "stock_range": "696000..696240",
+   "x3rw_range": "",
+   "raw_ids": [
+    350835
+   ]
+  },
+  {
+   "page": 865,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 183,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..905124",
+   "x3rw_range": "",
+   "raw_ids": [
+    300865
+   ]
+  },
+  {
+   "page": 866,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 476,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..902413",
+   "x3rw_range": "",
+   "raw_ids": [
+    300866
+   ]
+  },
+  {
+   "page": 867,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 64,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..531903",
+   "x3rw_range": "",
+   "raw_ids": [
+    300867
+   ]
+  },
+  {
+   "page": 868,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 1,
+   "x3rw_new_ids": 0,
+   "stock_range": "750407..750407",
+   "x3rw_range": "",
+   "raw_ids": [
+    300868
+   ]
+  },
+  {
+   "page": 870,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 79,
+   "x3rw_new_ids": 0,
+   "stock_range": "3010..909842",
+   "x3rw_range": "",
+   "raw_ids": [
+    300870
+   ]
+  },
+  {
+   "page": 871,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 21,
+   "x3rw_new_ids": 0,
+   "stock_range": "250..285",
+   "x3rw_range": "",
+   "raw_ids": [
+    300871
+   ]
+  },
+  {
+   "page": 872,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 21,
+   "x3rw_new_ids": 0,
+   "stock_range": "250..285",
+   "x3rw_range": "",
+   "raw_ids": [
+    300872
+   ]
+  },
+  {
+   "page": 873,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 21,
+   "x3rw_new_ids": 0,
+   "stock_range": "250..285",
+   "x3rw_range": "",
+   "raw_ids": [
+    300873
+   ]
+  },
+  {
+   "page": 874,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 21,
+   "x3rw_new_ids": 0,
+   "stock_range": "250..285",
+   "x3rw_range": "",
+   "raw_ids": [
+    300874
+   ]
+  },
+  {
+   "page": 875,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 21,
+   "x3rw_new_ids": 0,
+   "stock_range": "250..285",
+   "x3rw_range": "",
+   "raw_ids": [
+    300875
+   ]
+  },
+  {
+   "page": 876,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 21,
+   "x3rw_new_ids": 0,
+   "stock_range": "250..285",
+   "x3rw_range": "",
+   "raw_ids": [
+    300876
+   ]
+  },
+  {
+   "page": 877,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 21,
+   "x3rw_new_ids": 0,
+   "stock_range": "250..285",
+   "x3rw_range": "",
+   "raw_ids": [
+    300877
+   ]
+  },
+  {
+   "page": 900,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 170,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..920",
+   "x3rw_range": "",
+   "raw_ids": [
+    350900,
+    380900
+   ]
+  },
+  {
+   "page": 911,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 14,
+   "x3rw_new_ids": 0,
+   "stock_range": "320606..800434",
+   "x3rw_range": "",
+   "raw_ids": [
+    300911
+   ]
+  },
+  {
+   "page": 912,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 12,
+   "x3rw_new_ids": 0,
+   "stock_range": "410101..610014",
+   "x3rw_range": "",
+   "raw_ids": [
+    300912
+   ]
+  },
+  {
+   "page": 916,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 16,
+   "x3rw_new_ids": 0,
+   "stock_range": "350002..760125",
+   "x3rw_range": "",
+   "raw_ids": [
+    300916
+   ]
+  },
+  {
+   "page": 918,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 10,
+   "x3rw_new_ids": 0,
+   "stock_range": "300011..300020",
+   "x3rw_range": "",
+   "raw_ids": [
+    300918
+   ]
+  },
+  {
+   "page": 941,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 64,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..229",
+   "x3rw_range": "",
+   "raw_ids": [
+    300941
+   ]
+  },
+  {
+   "page": 943,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 43,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..10004",
+   "x3rw_range": "",
+   "raw_ids": [
+    300943
+   ]
+  },
+  {
+   "page": 945,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 2,
+   "x3rw_new_ids": 0,
+   "stock_range": "700001..700004",
+   "x3rw_range": "",
+   "raw_ids": [
+    300945
+   ]
+  },
+  {
+   "page": 946,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 72,
+   "x3rw_new_ids": 0,
+   "stock_range": "25001..25175",
+   "x3rw_range": "",
+   "raw_ids": [
+    300946
+   ]
+  },
+  {
+   "page": 960,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 115,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..800416",
+   "x3rw_range": "",
+   "raw_ids": [
+    300960
+   ]
+  },
+  {
+   "page": 961,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 634,
+   "x3rw_new_ids": 0,
+   "stock_range": "45..900233",
+   "x3rw_range": "",
+   "raw_ids": [
+    300961
+   ]
+  },
+  {
+   "page": 962,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 130,
+   "x3rw_new_ids": 0,
+   "stock_range": "45..551014",
+   "x3rw_range": "",
+   "raw_ids": [
+    300962
+   ]
+  },
+  {
+   "page": 965,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 46,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..909251",
+   "x3rw_range": "",
+   "raw_ids": [
+    300965
+   ]
+  },
+  {
+   "page": 966,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 97,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..908408",
+   "x3rw_range": "",
+   "raw_ids": [
+    300966
+   ]
+  },
+  {
+   "page": 967,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 55,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..330204",
+   "x3rw_range": "",
+   "raw_ids": [
+    300967
+   ]
+  },
+  {
+   "page": 969,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 11,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..550362",
+   "x3rw_range": "",
+   "raw_ids": [
+    300969
+   ]
+  },
+  {
+   "page": 970,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..800415",
+   "x3rw_range": "",
+   "raw_ids": [
+    300970
+   ]
+  },
+  {
+   "page": 971,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 7,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..909601",
+   "x3rw_range": "",
+   "raw_ids": [
+    300971
+   ]
+  },
+  {
+   "page": 972,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 7,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..909603",
+   "x3rw_range": "",
+   "raw_ids": [
+    300972
+   ]
+  },
+  {
+   "page": 979,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 18,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..711412",
+   "x3rw_range": "",
+   "raw_ids": [
+    300979
+   ]
+  },
+  {
+   "page": 980,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 6,
+   "x3rw_new_ids": 0,
+   "stock_range": "730334..730339",
+   "x3rw_range": "",
+   "raw_ids": [
+    300980
+   ]
+  },
+  {
+   "page": 981,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 26,
+   "x3rw_new_ids": 0,
+   "stock_range": "430404..430802",
+   "x3rw_range": "",
+   "raw_ids": [
+    300981
+   ]
+  },
+  {
+   "page": 982,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 14,
+   "x3rw_new_ids": 0,
+   "stock_range": "430420..430804",
+   "x3rw_range": "",
+   "raw_ids": [
+    300982
+   ]
+  },
+  {
+   "page": 983,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 54,
+   "x3rw_new_ids": 0,
+   "stock_range": "800124..909737",
+   "x3rw_range": "",
+   "raw_ids": [
+    300983
+   ]
+  },
+  {
+   "page": 984,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 19,
+   "x3rw_new_ids": 0,
+   "stock_range": "800155..909739",
+   "x3rw_range": "",
+   "raw_ids": [
+    300984
+   ]
+  },
+  {
+   "page": 985,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 5,
+   "x3rw_new_ids": 0,
+   "stock_range": "730001..730312",
+   "x3rw_range": "",
+   "raw_ids": [
+    300985
+   ]
+  },
+  {
+   "page": 987,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 6,
+   "x3rw_new_ids": 0,
+   "stock_range": "723101..723106",
+   "x3rw_range": "",
+   "raw_ids": [
+    300987
+   ]
+  },
+  {
+   "page": 988,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 4,
+   "x3rw_new_ids": 0,
+   "stock_range": "730309..730314",
+   "x3rw_range": "",
+   "raw_ids": [
+    300988
+   ]
+  },
+  {
+   "page": 989,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "723201..800125",
+   "x3rw_range": "",
+   "raw_ids": [
+    300989
+   ]
+  },
+  {
+   "page": 990,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 2,
+   "x3rw_new_ids": 0,
+   "stock_range": "330001..330003",
+   "x3rw_range": "",
+   "raw_ids": [
+    300990
+   ]
+  },
+  {
+   "page": 992,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 8,
+   "x3rw_new_ids": 0,
+   "stock_range": "320405..550307",
+   "x3rw_range": "",
+   "raw_ids": [
+    300992
+   ]
+  },
+  {
+   "page": 993,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "550213..550306",
+   "x3rw_range": "",
+   "raw_ids": [
+    300993
+   ]
+  },
+  {
+   "page": 994,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "710815..711414",
+   "x3rw_range": "",
+   "raw_ids": [
+    300994
+   ]
+  },
+  {
+   "page": 1000,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 2952,
+   "x3rw_new_ids": 0,
+   "stock_range": "101..9860101",
+   "x3rw_range": "",
+   "raw_ids": [
+    301000,
+    351000,
+    381000
+   ]
+  },
+  {
+   "page": 1235,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 18,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..17",
+   "x3rw_range": "",
+   "raw_ids": [
+    1235
+   ]
+  },
+  {
+   "page": 1254,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 8,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..7",
+   "x3rw_range": "",
+   "raw_ids": [
+    1254
+   ]
+  },
+  {
+   "page": 1255,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 4,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..3",
+   "x3rw_range": "",
+   "raw_ids": [
+    1255
+   ]
+  },
+  {
+   "page": 1263,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 116,
+   "x3rw_new_ids": 0,
+   "stock_range": "19099..19705",
+   "x3rw_range": "",
+   "raw_ids": [
+    1263,
+    301263,
+    351263,
+    381263
+   ]
+  },
+  {
+   "page": 1265,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 106,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..301",
+   "x3rw_range": "",
+   "raw_ids": [
+    1265,
+    351265,
+    381265
+   ]
+  },
+  {
+   "page": 1266,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 54,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..768",
+   "x3rw_range": "",
+   "raw_ids": [
+    1266,
+    301266,
+    351266
+   ]
+  },
+  {
+   "page": 1271,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 119,
+   "x3rw_new_ids": 0,
+   "stock_range": "3741..1902418",
+   "x3rw_range": "",
+   "raw_ids": [
+    1271,
+    351271
+   ]
+  },
+  {
+   "page": 1290,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 15,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..14",
+   "x3rw_range": "",
+   "raw_ids": [
+    1290
+   ]
+  },
+  {
+   "page": 1292,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 22,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..31",
+   "x3rw_range": "",
+   "raw_ids": [
+    1292
+   ]
+  },
+  {
+   "page": 1293,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 178,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..60104",
+   "x3rw_range": "",
+   "raw_ids": [
+    1293
+   ]
+  },
+  {
+   "page": 1294,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 10,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..80",
+   "x3rw_range": "",
+   "raw_ids": [
+    1294
+   ]
+  },
+  {
+   "page": 1311,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 79,
+   "x3rw_new_ids": 0,
+   "stock_range": "10..438",
+   "x3rw_range": "",
+   "raw_ids": [
+    301311
+   ]
+  },
+  {
+   "page": 1314,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 27,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..10005",
+   "x3rw_range": "",
+   "raw_ids": [
+    1314
+   ]
+  },
+  {
+   "page": 1316,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 41,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..5603",
+   "x3rw_range": "",
+   "raw_ids": [
+    1316
+   ]
+  },
+  {
+   "page": 1317,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 57,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..2003",
+   "x3rw_range": "",
+   "raw_ids": [
+    1317
+   ]
+  },
+  {
+   "page": 1318,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 26,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..312",
+   "x3rw_range": "",
+   "raw_ids": [
+    1318
+   ]
+  },
+  {
+   "page": 1319,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 7,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..102",
+   "x3rw_range": "",
+   "raw_ids": [
+    1319
+   ]
+  },
+  {
+   "page": 1320,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 68,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..170224420",
+   "x3rw_range": "",
+   "raw_ids": [
+    1320
+   ]
+  },
+  {
+   "page": 1321,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 73,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..517231060",
+   "x3rw_range": "",
+   "raw_ids": [
+    1321
+   ]
+  },
+  {
+   "page": 1322,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 42,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..220242131",
+   "x3rw_range": "",
+   "raw_ids": [
+    1322
+   ]
+  },
+  {
+   "page": 1323,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 74,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..916350101",
+   "x3rw_range": "",
+   "raw_ids": [
+    1323,
+    301323
+   ]
+  },
+  {
+   "page": 1324,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 36,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..912431201",
+   "x3rw_range": "",
+   "raw_ids": [
+    301324
+   ]
+  },
+  {
+   "page": 1325,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 40,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..912550902",
+   "x3rw_range": "",
+   "raw_ids": [
+    301325
+   ]
+  },
+  {
+   "page": 1326,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 22,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..912612001",
+   "x3rw_range": "",
+   "raw_ids": [
+    301326
+   ]
+  },
+  {
+   "page": 1327,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 38,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..916760173",
+   "x3rw_range": "",
+   "raw_ids": [
+    301327
+   ]
+  },
+  {
+   "page": 1328,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 1,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..0",
+   "x3rw_range": "",
+   "raw_ids": [
+    301328
+   ]
+  },
+  {
+   "page": 1329,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 19,
+   "x3rw_new_ids": 0,
+   "stock_range": "8030..8703",
+   "x3rw_range": "",
+   "raw_ids": [
+    301329
+   ]
+  },
+  {
+   "page": 1330,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 78,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..904",
+   "x3rw_range": "",
+   "raw_ids": [
+    301330
+   ]
+  },
+  {
+   "page": 1335,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 1,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..1",
+   "x3rw_range": "",
+   "raw_ids": [
+    301335
+   ]
+  },
+  {
+   "page": 1363,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 91,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..706",
+   "x3rw_range": "",
+   "raw_ids": [
+    1363
+   ]
+  },
+  {
+   "page": 1364,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 21,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..54",
+   "x3rw_range": "",
+   "raw_ids": [
+    1364
+   ]
+  },
+  {
+   "page": 1367,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 20,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..30",
+   "x3rw_range": "",
+   "raw_ids": [
+    1367,
+    301367
+   ]
+  },
+  {
+   "page": 1368,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 24,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..92",
+   "x3rw_range": "",
+   "raw_ids": [
+    301368
+   ]
+  },
+  {
+   "page": 1369,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 18,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..2003",
+   "x3rw_range": "",
+   "raw_ids": [
+    1369
+   ]
+  },
+  {
+   "page": 1370,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 8,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..101",
+   "x3rw_range": "",
+   "raw_ids": [
+    1370
+   ]
+  },
+  {
+   "page": 1371,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 8,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..11",
+   "x3rw_range": "",
+   "raw_ids": [
+    1371,
+    301371
+   ]
+  },
+  {
+   "page": 1375,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 124,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..30106",
+   "x3rw_range": "",
+   "raw_ids": [
+    1375
+   ]
+  },
+  {
+   "page": 1381,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 20,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..54",
+   "x3rw_range": "",
+   "raw_ids": [
+    1381
+   ]
+  },
+  {
+   "page": 1388,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 19,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..190",
+   "x3rw_range": "",
+   "raw_ids": [
+    301388
+   ]
+  },
+  {
+   "page": 1389,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 1,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..0",
+   "x3rw_range": "",
+   "raw_ids": [
+    301389
+   ]
+  },
+  {
+   "page": 1391,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 6,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..6",
+   "x3rw_range": "",
+   "raw_ids": [
+    301391
+   ]
+  },
+  {
+   "page": 1393,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 1,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..0",
+   "x3rw_range": "",
+   "raw_ids": [
+    301393
+   ]
+  },
+  {
+   "page": 1399,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 4,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..12",
+   "x3rw_range": "",
+   "raw_ids": [
+    301399
+   ]
+  },
+  {
+   "page": 1400,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 10,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..9",
+   "x3rw_range": "",
+   "raw_ids": [
+    301400
+   ]
+  },
+  {
+   "page": 1401,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 7,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..6",
+   "x3rw_range": "",
+   "raw_ids": [
+    301401
+   ]
+  },
+  {
+   "page": 1403,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 4,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..7",
+   "x3rw_range": "",
+   "raw_ids": [
+    301403
+   ]
+  },
+  {
+   "page": 1404,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 11,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..10",
+   "x3rw_range": "",
+   "raw_ids": [
+    301404
+   ]
+  },
+  {
+   "page": 1405,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 8,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..7",
+   "x3rw_range": "",
+   "raw_ids": [
+    301405
+   ]
+  },
+  {
+   "page": 1406,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 36,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..131",
+   "x3rw_range": "",
+   "raw_ids": [
+    301406
+   ]
+  },
+  {
+   "page": 1407,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 12,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..11",
+   "x3rw_range": "",
+   "raw_ids": [
+    301407
+   ]
+  },
+  {
+   "page": 1416,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 7,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..16",
+   "x3rw_range": "",
+   "raw_ids": [
+    301416
+   ]
+  },
+  {
+   "page": 1417,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 85,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..926",
+   "x3rw_range": "",
+   "raw_ids": [
+    301417
+   ]
+  },
+  {
+   "page": 1422,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 23,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..22",
+   "x3rw_range": "",
+   "raw_ids": [
+    301422
+   ]
+  },
+  {
+   "page": 1423,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 7,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..6",
+   "x3rw_range": "",
+   "raw_ids": [
+    301423
+   ]
+  },
+  {
+   "page": 1500,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 57,
+   "x3rw_new_ids": 0,
+   "stock_range": "10..231",
+   "x3rw_range": "",
+   "raw_ids": [
+    1500,
+    301500,
+    351500
+   ]
+  },
+  {
+   "page": 1650,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 40,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..10004",
+   "x3rw_range": "",
+   "raw_ids": [
+    301650,
+    351650
+   ]
+  },
+  {
+   "page": 1701,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 68,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..68",
+   "x3rw_range": "",
+   "raw_ids": [
+    1701,
+    301701
+   ]
+  },
+  {
+   "page": 1705,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..3",
+   "x3rw_range": "",
+   "raw_ids": [
+    351705
+   ]
+  },
+  {
+   "page": 1706,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 451,
+   "x3rw_new_ids": 0,
+   "stock_range": "11..90885",
+   "x3rw_range": "",
+   "raw_ids": [
+    1706,
+    301706,
+    351706,
+    381706
+   ]
+  },
+  {
+   "page": 1707,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 10,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..10",
+   "x3rw_range": "",
+   "raw_ids": [
+    1707
+   ]
+  },
+  {
+   "page": 1800,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 29,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..200",
+   "x3rw_range": "",
+   "raw_ids": [
+    1800
+   ]
+  },
+  {
+   "page": 1810,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 17,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..17",
+   "x3rw_range": "",
+   "raw_ids": [
+    301810
+   ]
+  },
+  {
+   "page": 1811,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 31,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..100001",
+   "x3rw_range": "",
+   "raw_ids": [
+    1811,
+    301811
+   ]
+  },
+  {
+   "page": 1812,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 44,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..100003",
+   "x3rw_range": "",
+   "raw_ids": [
+    1812,
+    301812
+   ]
+  },
+  {
+   "page": 1813,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 34,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..100001",
+   "x3rw_range": "",
+   "raw_ids": [
+    1813,
+    301813
+   ]
+  },
+  {
+   "page": 1821,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 4,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..100001",
+   "x3rw_range": "",
+   "raw_ids": [
+    1821
+   ]
+  },
+  {
+   "page": 1822,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 2,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..100000",
+   "x3rw_range": "",
+   "raw_ids": [
+    1822
+   ]
+  },
+  {
+   "page": 1831,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 56,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..100007",
+   "x3rw_range": "",
+   "raw_ids": [
+    1831,
+    301831
+   ]
+  },
+  {
+   "page": 1832,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 15,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..100002",
+   "x3rw_range": "",
+   "raw_ids": [
+    1832
+   ]
+  },
+  {
+   "page": 1833,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 13,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..100004",
+   "x3rw_range": "",
+   "raw_ids": [
+    1833
+   ]
+  },
+  {
+   "page": 1872,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 18,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..28",
+   "x3rw_range": "",
+   "raw_ids": [
+    1872
+   ]
+  },
+  {
+   "page": 1900,
+   "files": [
+    "0001",
+    "0123"
+   ],
+   "stock_ids": 272,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..4020",
+   "x3rw_range": "",
+   "raw_ids": [
+    1900,
+    301900,
+    351900,
+    381900
+   ]
+  },
+  {
+   "page": 1901,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 18,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..250101",
+   "x3rw_range": "",
+   "raw_ids": [
+    1901
+   ]
+  },
+  {
+   "page": 1902,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "144..1223",
+   "x3rw_range": "",
+   "raw_ids": [
+    301902
+   ]
+  },
+  {
+   "page": 1903,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 628,
+   "x3rw_new_ids": 1,
+   "stock_range": "1..170017",
+   "x3rw_range": "6011..6011",
+   "raw_ids": [
+    301903,
+    351903,
+    381903
+   ]
+  },
+  {
+   "page": 1904,
+   "files": [
+    "0001",
+    "0123"
+   ],
+   "stock_ids": 237,
+   "x3rw_new_ids": 0,
+   "stock_range": "101..140205",
+   "x3rw_range": "",
+   "raw_ids": [
+    301904,
+    351904
+   ]
+  },
+  {
+   "page": 1905,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 14,
+   "x3rw_new_ids": 0,
+   "stock_range": "101..114",
+   "x3rw_range": "",
+   "raw_ids": [
+    301905
+   ]
+  },
+  {
+   "page": 1906,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 120,
+   "x3rw_new_ids": 0,
+   "stock_range": "101..1012923",
+   "x3rw_range": "",
+   "raw_ids": [
+    301906,
+    351906
+   ]
+  },
+  {
+   "page": 1907,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 247,
+   "x3rw_new_ids": 0,
+   "stock_range": "21..1021615",
+   "x3rw_range": "",
+   "raw_ids": [
+    381907
+   ]
+  },
+  {
+   "page": 1910,
+   "files": [
+    "0001",
+    "0002"
+   ],
+   "stock_ids": 20,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..10003",
+   "x3rw_range": "",
+   "raw_ids": [
+    1910,
+    301910,
+    351910,
+    381910
+   ]
+  },
+  {
+   "page": 1912,
+   "files": [
+    "0001",
+    "0002"
+   ],
+   "stock_ids": 40,
+   "x3rw_new_ids": 0,
+   "stock_range": "110..20002",
+   "x3rw_range": "",
+   "raw_ids": [
+    1912
+   ]
+  },
+  {
+   "page": 1913,
+   "files": [
+    "0001",
+    "0002"
+   ],
+   "stock_ids": 8,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..10011",
+   "x3rw_range": "",
+   "raw_ids": [
+    1913
+   ]
+  },
+  {
+   "page": 1914,
+   "files": [
+    "0001",
+    "0002"
+   ],
+   "stock_ids": 45,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..20022",
+   "x3rw_range": "",
+   "raw_ids": [
+    1914
+   ]
+  },
+  {
+   "page": 1915,
+   "files": [
+    "0001",
+    "0002"
+   ],
+   "stock_ids": 6,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..1227",
+   "x3rw_range": "",
+   "raw_ids": [
+    1915
+   ]
+  },
+  {
+   "page": 1916,
+   "files": [
+    "0001",
+    "0002"
+   ],
+   "stock_ids": 19,
+   "x3rw_new_ids": 0,
+   "stock_range": "132..1231",
+   "x3rw_range": "",
+   "raw_ids": [
+    1916
+   ]
+  },
+  {
+   "page": 1917,
+   "files": [
+    "0001",
+    "0002"
+   ],
+   "stock_ids": 22,
+   "x3rw_new_ids": 0,
+   "stock_range": "133..10305",
+   "x3rw_range": "",
+   "raw_ids": [
+    1917
+   ]
+  },
+  {
+   "page": 1918,
+   "files": [
+    "0001",
+    "0002"
+   ],
+   "stock_ids": 4,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..179",
+   "x3rw_range": "",
+   "raw_ids": [
+    1918
+   ]
+  },
+  {
+   "page": 1951,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 36,
+   "x3rw_new_ids": 0,
+   "stock_range": "340001..751402",
+   "x3rw_range": "",
+   "raw_ids": [
+    301951
+   ]
+  },
+  {
+   "page": 1999,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 15,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..102",
+   "x3rw_range": "",
+   "raw_ids": [
+    1999
+   ]
+  },
+  {
+   "page": 2000,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 70,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..71",
+   "x3rw_range": "",
+   "raw_ids": [
+    2000,
+    352000,
+    382000
+   ]
+  },
+  {
+   "page": 2001,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 21,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..20",
+   "x3rw_range": "",
+   "raw_ids": [
+    2001
+   ]
+  },
+  {
+   "page": 2002,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 157,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..3074",
+   "x3rw_range": "",
+   "raw_ids": [
+    2002,
+    352002,
+    382002
+   ]
+  },
+  {
+   "page": 2003,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 883,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..1669",
+   "x3rw_range": "",
+   "raw_ids": [
+    2003,
+    302003,
+    352003,
+    382003
+   ]
+  },
+  {
+   "page": 2004,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 8,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..101",
+   "x3rw_range": "",
+   "raw_ids": [
+    2004
+   ]
+  },
+  {
+   "page": 2005,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 34,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..904",
+   "x3rw_range": "",
+   "raw_ids": [
+    2005,
+    302005,
+    352005,
+    382005
+   ]
+  },
+  {
+   "page": 2006,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 76,
+   "x3rw_new_ids": 0,
+   "stock_range": "1000..2150",
+   "x3rw_range": "",
+   "raw_ids": [
+    2006,
+    302006,
+    352006,
+    382006
+   ]
+  },
+  {
+   "page": 2007,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 11,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..10",
+   "x3rw_range": "",
+   "raw_ids": [
+    2007
+   ]
+  },
+  {
+   "page": 2008,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 824,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..1361",
+   "x3rw_range": "",
+   "raw_ids": [
+    2008,
+    302008,
+    352008,
+    382008
+   ]
+  },
+  {
+   "page": 2009,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 13,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..12",
+   "x3rw_range": "",
+   "raw_ids": [
+    2009
+   ]
+  },
+  {
+   "page": 2010,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 232,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..1210",
+   "x3rw_range": "",
+   "raw_ids": [
+    2010,
+    302010,
+    352010,
+    382010
+   ]
+  },
+  {
+   "page": 2011,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 378,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..1209",
+   "x3rw_range": "",
+   "raw_ids": [
+    2011,
+    302011,
+    352011,
+    382011
+   ]
+  },
+  {
+   "page": 2012,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 13,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..1001",
+   "x3rw_range": "",
+   "raw_ids": [
+    2012,
+    302012
+   ]
+  },
+  {
+   "page": 2013,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 27,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..26",
+   "x3rw_range": "",
+   "raw_ids": [
+    2013,
+    352013
+   ]
+  },
+  {
+   "page": 2017,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 30,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..30",
+   "x3rw_range": "",
+   "raw_ids": [
+    302017
+   ]
+  },
+  {
+   "page": 2020,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 111,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..1102534",
+   "x3rw_range": "",
+   "raw_ids": [
+    2020,
+    302020,
+    352020,
+    382020
+   ]
+  },
+  {
+   "page": 2021,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 7,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..6",
+   "x3rw_range": "",
+   "raw_ids": [
+    2021
+   ]
+  },
+  {
+   "page": 2022,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 116,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..99999",
+   "x3rw_range": "",
+   "raw_ids": [
+    2022,
+    302022,
+    352022,
+    382022
+   ]
+  },
+  {
+   "page": 2023,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 6,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..201",
+   "x3rw_range": "",
+   "raw_ids": [
+    2023
+   ]
+  },
+  {
+   "page": 2028,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 393,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..861",
+   "x3rw_range": "",
+   "raw_ids": [
+    352028
+   ]
+  },
+  {
+   "page": 2030,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 21,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..20",
+   "x3rw_range": "",
+   "raw_ids": [
+    352030
+   ]
+  },
+  {
+   "page": 2031,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 21,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..20",
+   "x3rw_range": "",
+   "raw_ids": [
+    352031
+   ]
+  },
+  {
+   "page": 2032,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 70,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..70",
+   "x3rw_range": "",
+   "raw_ids": [
+    2032
+   ]
+  },
+  {
+   "page": 2033,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 68,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..68",
+   "x3rw_range": "",
+   "raw_ids": [
+    2033
+   ]
+  },
+  {
+   "page": 2034,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 68,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..72",
+   "x3rw_range": "",
+   "raw_ids": [
+    2034
+   ]
+  },
+  {
+   "page": 2035,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 60,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..60",
+   "x3rw_range": "",
+   "raw_ids": [
+    2035
+   ]
+  },
+  {
+   "page": 2036,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 64,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..64",
+   "x3rw_range": "",
+   "raw_ids": [
+    2036
+   ]
+  },
+  {
+   "page": 2037,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 79,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..79",
+   "x3rw_range": "",
+   "raw_ids": [
+    2037
+   ]
+  },
+  {
+   "page": 2038,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 38,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..38",
+   "x3rw_range": "",
+   "raw_ids": [
+    2038
+   ]
+  },
+  {
+   "page": 2039,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 32,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..32",
+   "x3rw_range": "",
+   "raw_ids": [
+    2039
+   ]
+  },
+  {
+   "page": 2040,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 12,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..12",
+   "x3rw_range": "",
+   "raw_ids": [
+    2040
+   ]
+  },
+  {
+   "page": 2042,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 21,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..20",
+   "x3rw_range": "",
+   "raw_ids": [
+    352042
+   ]
+  },
+  {
+   "page": 2200,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 70,
+   "x3rw_new_ids": 0,
+   "stock_range": "101..3090100",
+   "x3rw_range": "",
+   "raw_ids": [
+    302200
+   ]
+  },
+  {
+   "page": 2201,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 103,
+   "x3rw_new_ids": 0,
+   "stock_range": "101..3100100",
+   "x3rw_range": "",
+   "raw_ids": [
+    302201
+   ]
+  },
+  {
+   "page": 2202,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 50,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..2030102",
+   "x3rw_range": "",
+   "raw_ids": [
+    302202
+   ]
+  },
+  {
+   "page": 2204,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 85,
+   "x3rw_new_ids": 0,
+   "stock_range": "101..3010115",
+   "x3rw_range": "",
+   "raw_ids": [
+    302204
+   ]
+  },
+  {
+   "page": 2294,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 42,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..501",
+   "x3rw_range": "",
+   "raw_ids": [
+    302294,
+    352294
+   ]
+  },
+  {
+   "page": 2323,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 22,
+   "x3rw_new_ids": 0,
+   "stock_range": "31..3525",
+   "x3rw_range": "",
+   "raw_ids": [
+    302323
+   ]
+  },
+  {
+   "page": 2324,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 20,
+   "x3rw_new_ids": 0,
+   "stock_range": "41..4645",
+   "x3rw_range": "",
+   "raw_ids": [
+    302324
+   ]
+  },
+  {
+   "page": 2325,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 24,
+   "x3rw_new_ids": 0,
+   "stock_range": "50..5316",
+   "x3rw_range": "",
+   "raw_ids": [
+    302325
+   ]
+  },
+  {
+   "page": 2498,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 18,
+   "x3rw_new_ids": 0,
+   "stock_range": "1000..10000",
+   "x3rw_range": "",
+   "raw_ids": [
+    302498
+   ]
+  },
+  {
+   "page": 2600,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 67,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..900000",
+   "x3rw_range": "",
+   "raw_ids": [
+    302600,
+    352600
+   ]
+  },
+  {
+   "page": 3200,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 60,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..846406",
+   "x3rw_range": "",
+   "raw_ids": [
+    353200,
+    383200
+   ]
+  },
+  {
+   "page": 3201,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 83,
+   "x3rw_new_ids": 0,
+   "stock_range": "101..605",
+   "x3rw_range": "",
+   "raw_ids": [
+    353201
+   ]
+  },
+  {
+   "page": 3202,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 9,
+   "x3rw_new_ids": 0,
+   "stock_range": "11..5001",
+   "x3rw_range": "",
+   "raw_ids": [
+    353202
+   ]
+  },
+  {
+   "page": 3203,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 10,
+   "x3rw_new_ids": 0,
+   "stock_range": "11..1002",
+   "x3rw_range": "",
+   "raw_ids": [
+    353203
+   ]
+  },
+  {
+   "page": 3204,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 27,
+   "x3rw_new_ids": 0,
+   "stock_range": "101..748",
+   "x3rw_range": "",
+   "raw_ids": [
+    353204
+   ]
+  },
+  {
+   "page": 3205,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 18,
+   "x3rw_new_ids": 0,
+   "stock_range": "801..843",
+   "x3rw_range": "",
+   "raw_ids": [
+    353205
+   ]
+  },
+  {
+   "page": 3210,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 26,
+   "x3rw_new_ids": 0,
+   "stock_range": "11000..11120",
+   "x3rw_range": "",
+   "raw_ids": [
+    353210
+   ]
+  },
+  {
+   "page": 3211,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 42,
+   "x3rw_new_ids": 0,
+   "stock_range": "0..3053",
+   "x3rw_range": "",
+   "raw_ids": [
+    353211
+   ]
+  },
+  {
+   "page": 3212,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 63,
+   "x3rw_new_ids": 0,
+   "stock_range": "2..20701",
+   "x3rw_range": "",
+   "raw_ids": [
+    353212
+   ]
+  },
+  {
+   "page": 3213,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 22,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..204",
+   "x3rw_range": "",
+   "raw_ids": [
+    353213
+   ]
+  },
+  {
+   "page": 3214,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 68,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..68",
+   "x3rw_range": "",
+   "raw_ids": [
+    353214
+   ]
+  },
+  {
+   "page": 3215,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 208,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..2809",
+   "x3rw_range": "",
+   "raw_ids": [
+    353215
+   ]
+  },
+  {
+   "page": 3216,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 32,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..101",
+   "x3rw_range": "",
+   "raw_ids": [
+    383216
+   ]
+  },
+  {
+   "page": 3217,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 37,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..114",
+   "x3rw_range": "",
+   "raw_ids": [
+    383217
+   ]
+  },
+  {
+   "page": 3218,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 22,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..107",
+   "x3rw_range": "",
+   "raw_ids": [
+    383218
+   ]
+  },
+  {
+   "page": 3219,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 152,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..2128",
+   "x3rw_range": "",
+   "raw_ids": [
+    383219
+   ]
+  },
+  {
+   "page": 3223,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 365,
+   "x3rw_new_ids": 0,
+   "stock_range": "10..774",
+   "x3rw_range": "",
+   "raw_ids": [
+    383223
+   ]
+  },
+  {
+   "page": 3224,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 842,
+   "x3rw_new_ids": 0,
+   "stock_range": "240001..243257",
+   "x3rw_range": "",
+   "raw_ids": [
+    383224
+   ]
+  },
+  {
+   "page": 3234,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 4,
+   "x3rw_new_ids": 0,
+   "stock_range": "1000..1011",
+   "x3rw_range": "",
+   "raw_ids": [
+    353234
+   ]
+  },
+  {
+   "page": 3241,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 63,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..1922",
+   "x3rw_range": "",
+   "raw_ids": [
+    353241
+   ]
+  },
+  {
+   "page": 3242,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 64,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..1923",
+   "x3rw_range": "",
+   "raw_ids": [
+    353242
+   ]
+  },
+  {
+   "page": 3243,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 59,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..1921",
+   "x3rw_range": "",
+   "raw_ids": [
+    353243
+   ]
+  },
+  {
+   "page": 3244,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 57,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..1921",
+   "x3rw_range": "",
+   "raw_ids": [
+    353244
+   ]
+  },
+  {
+   "page": 3245,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 59,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..1923",
+   "x3rw_range": "",
+   "raw_ids": [
+    353245
+   ]
+  },
+  {
+   "page": 3246,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 70,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..1942",
+   "x3rw_range": "",
+   "raw_ids": [
+    353246
+   ]
+  },
+  {
+   "page": 3247,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 54,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..1921",
+   "x3rw_range": "",
+   "raw_ids": [
+    353247
+   ]
+  },
+  {
+   "page": 3248,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 66,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..1922",
+   "x3rw_range": "",
+   "raw_ids": [
+    353248
+   ]
+  },
+  {
+   "page": 3250,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 34,
+   "x3rw_new_ids": 0,
+   "stock_range": "10..2015",
+   "x3rw_range": "",
+   "raw_ids": [
+    353250
+   ]
+  },
+  {
+   "page": 3300,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 22,
+   "x3rw_new_ids": 0,
+   "stock_range": "10..21102",
+   "x3rw_range": "",
+   "raw_ids": [
+    353300,
+    383300
+   ]
+  },
+  {
+   "page": 3301,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 48,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..1406",
+   "x3rw_range": "",
+   "raw_ids": [
+    353301,
+    383301
+   ]
+  },
+  {
+   "page": 3302,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 1,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..1",
+   "x3rw_range": "",
+   "raw_ids": [
+    353302
+   ]
+  },
+  {
+   "page": 3303,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 11,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..205",
+   "x3rw_range": "",
+   "raw_ids": [
+    353303
+   ]
+  },
+  {
+   "page": 3304,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 43,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..3303",
+   "x3rw_range": "",
+   "raw_ids": [
+    353304
+   ]
+  },
+  {
+   "page": 3305,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 31,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..2008",
+   "x3rw_range": "",
+   "raw_ids": [
+    353305
+   ]
+  },
+  {
+   "page": 3308,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..1001",
+   "x3rw_range": "",
+   "raw_ids": [
+    353308
+   ]
+  },
+  {
+   "page": 3313,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 16,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..681",
+   "x3rw_range": "",
+   "raw_ids": [
+    353313
+   ]
+  },
+  {
+   "page": 3316,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 29,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..406",
+   "x3rw_range": "",
+   "raw_ids": [
+    353316,
+    383316
+   ]
+  },
+  {
+   "page": 3319,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 19,
+   "x3rw_new_ids": 0,
+   "stock_range": "11..1010",
+   "x3rw_range": "",
+   "raw_ids": [
+    353319
+   ]
+  },
+  {
+   "page": 3322,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 17,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..510",
+   "x3rw_range": "",
+   "raw_ids": [
+    353322,
+    383322
+   ]
+  },
+  {
+   "page": 3327,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 14,
+   "x3rw_new_ids": 0,
+   "stock_range": "11..1008",
+   "x3rw_range": "",
+   "raw_ids": [
+    353327
+   ]
+  },
+  {
+   "page": 3328,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 27,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..1108",
+   "x3rw_range": "",
+   "raw_ids": [
+    353328
+   ]
+  },
+  {
+   "page": 3329,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 14,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..2004",
+   "x3rw_range": "",
+   "raw_ids": [
+    353329
+   ]
+  },
+  {
+   "page": 3330,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 97,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..4013",
+   "x3rw_range": "",
+   "raw_ids": [
+    353330
+   ]
+  },
+  {
+   "page": 3333,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 51,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..2013",
+   "x3rw_range": "",
+   "raw_ids": [
+    353333
+   ]
+  },
+  {
+   "page": 3334,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 28,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..3004",
+   "x3rw_range": "",
+   "raw_ids": [
+    353334
+   ]
+  },
+  {
+   "page": 3335,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 5,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..202",
+   "x3rw_range": "",
+   "raw_ids": [
+    353335
+   ]
+  },
+  {
+   "page": 3337,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 44,
+   "x3rw_new_ids": 0,
+   "stock_range": "1001..2502",
+   "x3rw_range": "",
+   "raw_ids": [
+    353337
+   ]
+  },
+  {
+   "page": 3342,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 10,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..1005",
+   "x3rw_range": "",
+   "raw_ids": [
+    383342
+   ]
+  },
+  {
+   "page": 3345,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 21,
+   "x3rw_new_ids": 0,
+   "stock_range": "101..1100",
+   "x3rw_range": "",
+   "raw_ids": [
+    353345
+   ]
+  },
+  {
+   "page": 3347,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 2,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..2",
+   "x3rw_range": "",
+   "raw_ids": [
+    353347
+   ]
+  },
+  {
+   "page": 3350,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 6,
+   "x3rw_new_ids": 0,
+   "stock_range": "101..112",
+   "x3rw_range": "",
+   "raw_ids": [
+    353350
+   ]
+  },
+  {
+   "page": 3361,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 5,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..5",
+   "x3rw_range": "",
+   "raw_ids": [
+    353361
+   ]
+  },
+  {
+   "page": 3381,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 45,
+   "x3rw_new_ids": 0,
+   "stock_range": "181001..181506",
+   "x3rw_range": "",
+   "raw_ids": [
+    383381
+   ]
+  },
+  {
+   "page": 3382,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 43,
+   "x3rw_new_ids": 0,
+   "stock_range": "182000..182507",
+   "x3rw_range": "",
+   "raw_ids": [
+    383382
+   ]
+  },
+  {
+   "page": 3383,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 16,
+   "x3rw_new_ids": 0,
+   "stock_range": "183001..183039",
+   "x3rw_range": "",
+   "raw_ids": [
+    383383
+   ]
+  },
+  {
+   "page": 3440,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 32,
+   "x3rw_new_ids": 0,
+   "stock_range": "1101..1921",
+   "x3rw_range": "",
+   "raw_ids": [
+    353440
+   ]
+  },
+  {
+   "page": 3601,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 16,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..3001",
+   "x3rw_range": "",
+   "raw_ids": [
+    353601
+   ]
+  },
+  {
+   "page": 3602,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 33,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..1104",
+   "x3rw_range": "",
+   "raw_ids": [
+    353602
+   ]
+  },
+  {
+   "page": 3603,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 21,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..2002",
+   "x3rw_range": "",
+   "raw_ids": [
+    353603
+   ]
+  },
+  {
+   "page": 3604,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 19,
+   "x3rw_new_ids": 0,
+   "stock_range": "101..1004",
+   "x3rw_range": "",
+   "raw_ids": [
+    353604
+   ]
+  },
+  {
+   "page": 3605,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 10,
+   "x3rw_new_ids": 0,
+   "stock_range": "1001..1010",
+   "x3rw_range": "",
+   "raw_ids": [
+    353605
+   ]
+  },
+  {
+   "page": 3608,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 8,
+   "x3rw_new_ids": 0,
+   "stock_range": "101..1500",
+   "x3rw_range": "",
+   "raw_ids": [
+    353608
+   ]
+  },
+  {
+   "page": 3609,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 10,
+   "x3rw_new_ids": 0,
+   "stock_range": "101..1500",
+   "x3rw_range": "",
+   "raw_ids": [
+    353609
+   ]
+  },
+  {
+   "page": 3613,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 7,
+   "x3rw_new_ids": 0,
+   "stock_range": "11..1001",
+   "x3rw_range": "",
+   "raw_ids": [
+    353613
+   ]
+  },
+  {
+   "page": 3616,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 34,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..1005",
+   "x3rw_range": "",
+   "raw_ids": [
+    353616
+   ]
+  },
+  {
+   "page": 3618,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 8,
+   "x3rw_new_ids": 0,
+   "stock_range": "101..2001",
+   "x3rw_range": "",
+   "raw_ids": [
+    353618
+   ]
+  },
+  {
+   "page": 3619,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 10,
+   "x3rw_new_ids": 0,
+   "stock_range": "1001..1010",
+   "x3rw_range": "",
+   "raw_ids": [
+    353619
+   ]
+  },
+  {
+   "page": 3622,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 13,
+   "x3rw_new_ids": 0,
+   "stock_range": "500..2002",
+   "x3rw_range": "",
+   "raw_ids": [
+    353622
+   ]
+  },
+  {
+   "page": 3624,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 6,
+   "x3rw_new_ids": 0,
+   "stock_range": "101..1052",
+   "x3rw_range": "",
+   "raw_ids": [
+    353624
+   ]
+  },
+  {
+   "page": 3628,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 10,
+   "x3rw_new_ids": 0,
+   "stock_range": "1001..1010",
+   "x3rw_range": "",
+   "raw_ids": [
+    353628
+   ]
+  },
+  {
+   "page": 3629,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 8,
+   "x3rw_new_ids": 0,
+   "stock_range": "1001..1008",
+   "x3rw_range": "",
+   "raw_ids": [
+    353629
+   ]
+  },
+  {
+   "page": 3630,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 13,
+   "x3rw_new_ids": 0,
+   "stock_range": "1001..1013",
+   "x3rw_range": "",
+   "raw_ids": [
+    353630
+   ]
+  },
+  {
+   "page": 3633,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 12,
+   "x3rw_new_ids": 0,
+   "stock_range": "1001..1012",
+   "x3rw_range": "",
+   "raw_ids": [
+    353633
+   ]
+  },
+  {
+   "page": 3634,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 7,
+   "x3rw_new_ids": 0,
+   "stock_range": "1001..1007",
+   "x3rw_range": "",
+   "raw_ids": [
+    353634
+   ]
+  },
+  {
+   "page": 3635,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 4,
+   "x3rw_new_ids": 0,
+   "stock_range": "1000..1003",
+   "x3rw_range": "",
+   "raw_ids": [
+    353635
+   ]
+  },
+  {
+   "page": 3645,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 14,
+   "x3rw_new_ids": 0,
+   "stock_range": "1001..1014",
+   "x3rw_range": "",
+   "raw_ids": [
+    353645
+   ]
+  },
+  {
+   "page": 3800,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 136,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..182000",
+   "x3rw_range": "",
+   "raw_ids": [
+    353800,
+    383800
+   ]
+  },
+  {
+   "page": 3812,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 12,
+   "x3rw_new_ids": 0,
+   "stock_range": "20..121003",
+   "x3rw_range": "",
+   "raw_ids": [
+    353812
+   ]
+  },
+  {
+   "page": 3815,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 195,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..151502",
+   "x3rw_range": "",
+   "raw_ids": [
+    353815
+   ]
+  },
+  {
+   "page": 3816,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 199,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..161201",
+   "x3rw_range": "",
+   "raw_ids": [
+    353816
+   ]
+  },
+  {
+   "page": 3817,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 193,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..171503",
+   "x3rw_range": "",
+   "raw_ids": [
+    353817
+   ]
+  },
+  {
+   "page": 3818,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 17,
+   "x3rw_new_ids": 0,
+   "stock_range": "20..181204",
+   "x3rw_range": "",
+   "raw_ids": [
+    353818
+   ]
+  },
+  {
+   "page": 3819,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 25,
+   "x3rw_new_ids": 0,
+   "stock_range": "20..191503",
+   "x3rw_range": "",
+   "raw_ids": [
+    353819
+   ]
+  },
+  {
+   "page": 3820,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 45,
+   "x3rw_new_ids": 0,
+   "stock_range": "20..201522",
+   "x3rw_range": "",
+   "raw_ids": [
+    353820
+   ]
+  },
+  {
+   "page": 3821,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 22,
+   "x3rw_new_ids": 0,
+   "stock_range": "20..211507",
+   "x3rw_range": "",
+   "raw_ids": [
+    353821
+   ]
+  },
+  {
+   "page": 3822,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 203,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..221319",
+   "x3rw_range": "",
+   "raw_ids": [
+    353822
+   ]
+  },
+  {
+   "page": 3823,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 15,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..231305",
+   "x3rw_range": "",
+   "raw_ids": [
+    353823
+   ]
+  },
+  {
+   "page": 3824,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 5,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..241303",
+   "x3rw_range": "",
+   "raw_ids": [
+    353824
+   ]
+  },
+  {
+   "page": 3825,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 10,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..251508",
+   "x3rw_range": "",
+   "raw_ids": [
+    353825
+   ]
+  },
+  {
+   "page": 3826,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "261401..261501",
+   "x3rw_range": "",
+   "raw_ids": [
+    353826
+   ]
+  },
+  {
+   "page": 3827,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 40,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..272107",
+   "x3rw_range": "",
+   "raw_ids": [
+    353827
+   ]
+  },
+  {
+   "page": 3828,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 82,
+   "x3rw_new_ids": 0,
+   "stock_range": "282201..282962",
+   "x3rw_range": "",
+   "raw_ids": [
+    353828
+   ]
+  },
+  {
+   "page": 3830,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 226,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..305308",
+   "x3rw_range": "",
+   "raw_ids": [
+    353830
+   ]
+  },
+  {
+   "page": 3833,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 25,
+   "x3rw_new_ids": 0,
+   "stock_range": "20..334404",
+   "x3rw_range": "",
+   "raw_ids": [
+    353833
+   ]
+  },
+  {
+   "page": 3834,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 33,
+   "x3rw_new_ids": 0,
+   "stock_range": "20..344506",
+   "x3rw_range": "",
+   "raw_ids": [
+    353834
+   ]
+  },
+  {
+   "page": 3836,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 17,
+   "x3rw_new_ids": 0,
+   "stock_range": "20..365301",
+   "x3rw_range": "",
+   "raw_ids": [
+    353836
+   ]
+  },
+  {
+   "page": 3839,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 12,
+   "x3rw_new_ids": 0,
+   "stock_range": "20..394003",
+   "x3rw_range": "",
+   "raw_ids": [
+    353839
+   ]
+  },
+  {
+   "page": 3841,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 10,
+   "x3rw_new_ids": 0,
+   "stock_range": "20..414501",
+   "x3rw_range": "",
+   "raw_ids": [
+    353841
+   ]
+  },
+  {
+   "page": 3895,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 218,
+   "x3rw_new_ids": 0,
+   "stock_range": "12..680003",
+   "x3rw_range": "",
+   "raw_ids": [
+    353895,
+    383895
+   ]
+  },
+  {
+   "page": 3899,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 111,
+   "x3rw_new_ids": 0,
+   "stock_range": "201101..999103",
+   "x3rw_range": "",
+   "raw_ids": [
+    353899,
+    383899
+   ]
+  },
+  {
+   "page": 3919,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 1,
+   "x3rw_new_ids": 0,
+   "stock_range": "191504..191504",
+   "x3rw_range": "",
+   "raw_ids": [
+    353919
+   ]
+  },
+  {
+   "page": 3921,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 29,
+   "x3rw_new_ids": 0,
+   "stock_range": "211401..211429",
+   "x3rw_range": "",
+   "raw_ids": [
+    353921
+   ]
+  },
+  {
+   "page": 3922,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 2,
+   "x3rw_new_ids": 0,
+   "stock_range": "221319..221320",
+   "x3rw_range": "",
+   "raw_ids": [
+    353922
+   ]
+  },
+  {
+   "page": 3925,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 4,
+   "x3rw_new_ids": 0,
+   "stock_range": "251509..251512",
+   "x3rw_range": "",
+   "raw_ids": [
+    353925
+   ]
+  },
+  {
+   "page": 3930,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 4,
+   "x3rw_new_ids": 0,
+   "stock_range": "303109..303112",
+   "x3rw_range": "",
+   "raw_ids": [
+    353930
+   ]
+  },
+  {
+   "page": 3934,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 1,
+   "x3rw_new_ids": 0,
+   "stock_range": "344402..344402",
+   "x3rw_range": "",
+   "raw_ids": [
+    353934
+   ]
+  },
+  {
+   "page": 3939,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 4,
+   "x3rw_new_ids": 0,
+   "stock_range": "394004..394007",
+   "x3rw_range": "",
+   "raw_ids": [
+    353939
+   ]
+  },
+  {
+   "page": 3940,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 5,
+   "x3rw_new_ids": 0,
+   "stock_range": "404001..404005",
+   "x3rw_range": "",
+   "raw_ids": [
+    353940
+   ]
+  },
+  {
+   "page": 3941,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 12,
+   "x3rw_new_ids": 0,
+   "stock_range": "350100..350111",
+   "x3rw_range": "",
+   "raw_ids": [
+    353941
+   ]
+  },
+  {
+   "page": 3942,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 66,
+   "x3rw_new_ids": 0,
+   "stock_range": "12..10055",
+   "x3rw_range": "",
+   "raw_ids": [
+    383942
+   ]
+  },
+  {
+   "page": 3943,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 24,
+   "x3rw_new_ids": 0,
+   "stock_range": "20..10014",
+   "x3rw_range": "",
+   "raw_ids": [
+    383943
+   ]
+  },
+  {
+   "page": 3944,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 15,
+   "x3rw_new_ids": 0,
+   "stock_range": "20..10005",
+   "x3rw_range": "",
+   "raw_ids": [
+    383944
+   ]
+  },
+  {
+   "page": 3945,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 14,
+   "x3rw_new_ids": 0,
+   "stock_range": "20..10004",
+   "x3rw_range": "",
+   "raw_ids": [
+    383945
+   ]
+  },
+  {
+   "page": 3946,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 14,
+   "x3rw_new_ids": 0,
+   "stock_range": "20..10004",
+   "x3rw_range": "",
+   "raw_ids": [
+    383946
+   ]
+  },
+  {
+   "page": 3947,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 10,
+   "x3rw_new_ids": 0,
+   "stock_range": "20..10000",
+   "x3rw_range": "",
+   "raw_ids": [
+    383947
+   ]
+  },
+  {
+   "page": 3948,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 18,
+   "x3rw_new_ids": 0,
+   "stock_range": "20..10008",
+   "x3rw_range": "",
+   "raw_ids": [
+    383948
+   ]
+  },
+  {
+   "page": 3949,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 94,
+   "x3rw_new_ids": 0,
+   "stock_range": "1021..1021114",
+   "x3rw_range": "",
+   "raw_ids": [
+    383949
+   ]
+  },
+  {
+   "page": 3950,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 95,
+   "x3rw_new_ids": 0,
+   "stock_range": "1021..1021114",
+   "x3rw_range": "",
+   "raw_ids": [
+    383950
+   ]
+  },
+  {
+   "page": 6001,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 21,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..1314",
+   "x3rw_range": "",
+   "raw_ids": [
+    356001
+   ]
+  },
+  {
+   "page": 6002,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 2,
+   "x3rw_new_ids": 0,
+   "stock_range": "1000..1001",
+   "x3rw_range": "",
+   "raw_ids": [
+    356002
+   ]
+  },
+  {
+   "page": 6003,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 16,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..16",
+   "x3rw_range": "",
+   "raw_ids": [
+    356003
+   ]
+  },
+  {
+   "page": 6004,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 8,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..11",
+   "x3rw_range": "",
+   "raw_ids": [
+    356004
+   ]
+  },
+  {
+   "page": 6007,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 16,
+   "x3rw_new_ids": 0,
+   "stock_range": "3..11211",
+   "x3rw_range": "",
+   "raw_ids": [
+    356007
+   ]
+  },
+  {
+   "page": 6015,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "10..1001",
+   "x3rw_range": "",
+   "raw_ids": [
+    356015
+   ]
+  },
+  {
+   "page": 6020,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 60,
+   "x3rw_new_ids": 0,
+   "stock_range": "100..1004",
+   "x3rw_range": "",
+   "raw_ids": [
+    356020,
+    386020
+   ]
+  },
+  {
+   "page": 6021,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 12,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..102",
+   "x3rw_range": "",
+   "raw_ids": [
+    356021
+   ]
+  },
+  {
+   "page": 6022,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 12,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..12",
+   "x3rw_range": "",
+   "raw_ids": [
+    356022
+   ]
+  },
+  {
+   "page": 6023,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 3,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..3",
+   "x3rw_range": "",
+   "raw_ids": [
+    356023
+   ]
+  },
+  {
+   "page": 8000,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 2,
+   "x3rw_new_ids": 0,
+   "stock_range": "200..201",
+   "x3rw_range": "",
+   "raw_ids": [
+    308000
+   ]
+  },
+  {
+   "page": 8552,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 25,
+   "x3rw_new_ids": 0,
+   "stock_range": "201..453",
+   "x3rw_range": "",
+   "raw_ids": [
+    388552
+   ]
+  },
+  {
+   "page": 8558,
+   "files": [
+    "0001"
+   ],
+   "stock_ids": 151,
+   "x3rw_new_ids": 0,
+   "stock_range": "1..4000",
+   "x3rw_range": "",
+   "raw_ids": [
+    388558
+   ]
+  },
+  {
+   "page": 9500,
+   "files": [
+    "9500"
+   ],
+   "stock_ids": 0,
+   "x3rw_new_ids": 26,
+   "stock_range": "",
+   "x3rw_range": "1..200",
+   "raw_ids": [
+    9500
+   ]
+  },
+  {
+   "page": 9501,
+   "files": [
+    "9501"
+   ],
+   "stock_ids": 0,
+   "x3rw_new_ids": 11,
+   "stock_range": "",
+   "x3rw_range": "1..11",
+   "raw_ids": [
+    9501
+   ]
+  }
+ ]
+}
