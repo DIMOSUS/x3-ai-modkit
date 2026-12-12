@@ -1,6 +1,6 @@
 # Texts, pages and ID ranges
 
-Describes x3rw at x3_src `1912b4c4b` (AP and FL). Page-by-page counts of the stock game and of x3rw:
+Describes x3rw at engine commit `1912b4c4b` (AP and FL). Page-by-page counts of the stock game and of x3rw:
 [reference/ap/text_pages.md](../reference/ap/text_pages.md), [reference/fl/text_pages.md](../reference/fl/text_pages.md)
 (ids and counts only).
 
@@ -54,7 +54,7 @@ Describes x3rw at x3_src `1912b4c4b` (AP and FL). Page-by-page counts of the sto
   the description from the next id (`nameTextId + 1`), so reserve two ids per type. The engine's own object names
   use page 17 for ids >= 1000 and page 35 below.
 
-## Ranges in use (x3_src 1912b4c4b)
+## Ranges in use (engine commit 1912b4c4b)
 
 Counted from the installed stock games (AP: `addon/01..04.cat` + stock loose files; FL: `addon2/01..06.cat`, i.e.
 with the community patch, + loose) and from x3rw's own text files:

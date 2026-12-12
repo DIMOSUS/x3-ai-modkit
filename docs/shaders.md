@@ -6,9 +6,15 @@ names below with the sources your build ships before acting on them.
 x3rw renders with DirectX 12 (shader model 6.6, compiled by DXC). Its shaders are written in an **effect language**:
 HLSL plus D3DX-style constructs (parameter blocks, selections, states, techniques). The **content shaders**, the ones
 that draw what the game's models and materials name (ships, stations, asteroids, planets, moons, nebulae, particles,
-weapon and engine effects), are shipped as sources for modding. The **render shaders**
-(lighting, GI, reflections, ray tracing, shadows, SSAO, fog, bloom, TAA, tone mapping, the HUD renderer, GPU culling)
-are shipped compiled only. A mod changes content shaders; it cannot change render shaders.
+weapon and engine effects), are meant to be open for modding. The **render shaders** (lighting, GI, reflections, ray
+tracing, shadows, SSAO, fog, bloom, TAA, tone mapping, the HUD renderer, GPU culling) stay closed. A mod changes
+content shaders; it cannot change render shaders.
+
+**Availability at `1912b4c4b`: the release ships only the compiled set** (`<mod>\shaders\effects\`: descriptions,
+DXIL, `surface.remap`, `aliases.txt`, `deployed_effects.txt`). The content-shader sources and `x3shaderc` are not part
+of the release yet; how they will be published is not decided. Until they are, a mod can only edit `surface.remap`
+of the compiled set (section 5: new effect names and material values for the existing surface shader). Sections 2,
+3 and 6 B describe the workflow for when the sources and compiler are available.
 
 Related: models and their materials - [scenes.md](scenes.md); folders and the mod folder - [game_layout.md](game_layout.md);
 running the game with a mod - [testing.md](testing.md); HUD elements - [hud.md](hud.md).
@@ -78,15 +84,16 @@ effects `deployed_effects.txt` lists; a variant that is not there is an error, n
 
 ### Iterating: hot reload
 
-`x3ap.exe -shaders <tree>` (or `x3fl.exe`, or the environment variable `X3_SHADERS_DIR`) makes the game read the source
-tree instead of the compiled set. It compiles stale shaders when they are first needed and watches the tree: after a
-save (150 ms of quiet) it rebuilds the changed descriptions and the variants already in use and swaps the pipelines
-between frames. An edit of `surface.remap` makes the renderer look up its materials again. The folder must contain
+`X3AP_x3.exe -shaders <tree>` (or `X3FL_x3.exe`, or the environment variable `X3_SHADERS_DIR`) makes the game read
+the source tree instead of the compiled set. It compiles stale shaders when they are first needed and watches the
+tree: after a save (150 ms of quiet) it rebuilds the changed descriptions and the variants already in use and swaps
+the pipelines between frames. An edit of `surface.remap` makes the renderer look up its materials again. The folder must contain
 `effects\`, else the game stops with a message box.
 
 - Compile errors during hot reload go to the debugger output (`OutputDebugString`, visible in DebugView), not to the
   game's log; the previous shader stays in use. Run `x3shaderc --root <tree>` to see them.
-- Remap table errors and unknown effect names go to `%TEMP%\x3_gpu.log` (lines starting `x3 remap:`).
+- Remap table errors go to `%TEMP%\x3_gpu.log` (lines starting `x3 remap:`). A material whose effect name is
+  unknown (section 5) is skipped without a line.
 - In build `1912b4c4b` Develop mode serves only effects whose `.hlsl` is in the tree ("cannot read
   effects/x3post.hlsl"). A tree made of the open sources alone therefore lacks the render effects. If your release
   does not say that `-shaders` accepts the open tree, iterate with x3shaderc and install the compiled files (below).
@@ -349,7 +356,9 @@ One row per original effect and technique:
 - Section 3 maps a parameter the game material sets (by the game's name) to a surface parameter; a value the material
   sets overrides section 2.
 - Lookup: original + technique, original + `*`, original + `DEFAULT`, then the same for the alias's effect, then
-  `* <technique>`, `* *` (unknown names draw as `standard_lighting`, with a line in `x3_gpu.log`).
+  `* <technique>`, `* *`. The `*` rows only serve names the game already accepts: a material's effect name is used
+  at all only when a row names it as its original or the shader set has an effect of that name. Any other name
+  (a vanilla mod's own `.fx`, a typo) is **not drawn**, with no log line.
 - A row's effect is the opaque one; a blended material uses its `_transparent` twin.
 - A row whose original is not an effect of the tree must name an original listed in `game_effects.txt` (checked when
   the game reads a source tree; the compiled set does not carry that list). Errors: `surface.remap:<line>: error: ...`.
@@ -357,6 +366,24 @@ One row per original effect and technique:
 
 To add a flag or constant: declare it in the `material` block with a default that changes nothing, branch on it in
 the code, set it in the rows that need it (section 2) or feed it from a material parameter (section 3).
+
+#### A new effect name
+
+A model may name an effect of its own (`mymod_hull`) to get its own surface values without touching the stock rows.
+This needs only `surface.remap`, no shader source:
+
+1. Copy the rows of the stock effect it should resemble: for `argon`, the rows `argon DEFAULT`, `argon BUMPMAP`,
+   `argon2s DEFAULT`, `argon2s BUMPMAP`. Replace the original name with yours (`mymod_hull`, `mymod_hull2s`), change
+   the section 2 values you want different, and keep section 3 (it feeds the material's textures and colours).
+   The `2s` rows serve two-sided materials (`g_CullMode = 1`).
+2. Append the rows to the `surface.remap` the game reads (`<mod>\shaders\effects\surface.remap`, or the tree's
+   `effects\surface.remap` with `-shaders`); never ship the whole file. When working on a source tree, also append
+   both names to `effects\game_effects.txt`.
+3. Name the effect in the body's materials (`mymod_hull` or `mymod_hull.fx`; case does not matter). A new name keeps
+   every parameter the material sets (section 4), so set only the ones section 3 maps.
+
+An x3rw update replaces the compiled set and with it `surface.remap`: reapply the rows after every update. Worked
+example with a shader change: section 6 B.
 
 ## 6. Recipe: paint variants for ships
 

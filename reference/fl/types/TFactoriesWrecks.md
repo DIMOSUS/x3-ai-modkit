@@ -1,6 +1,6 @@
 # TFactoriesWrecks (FL)
 
-Generated from the x3rw loader by `modkit_export.py` (x3_src 1912b4c4b, edition FL). Do not edit by hand.
+Generated from x3rw's loader (engine commit 1912b4c4b, edition FL). Do not edit by hand.
 
 Object class 30 `FactoryWreck` (`SSTYPE_FACTORYWRECK`). File `addon2/types/TFactoriesWrecks.txt` or `.pck`.
 

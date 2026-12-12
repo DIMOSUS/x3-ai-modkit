@@ -32,24 +32,16 @@ MSCI scripts with native code, so changed scripts run exactly as written.
 
 Everything of x3rw that is game data is one catalogue pair in the mod folder: AP `<AP>\addon_mod\01.cat/.dat`, FL
 `<FL>\addon2_mod\01.cat/.dat`. It holds only what differs from the stock game (FL: stock plus the community
-patch). At `1912b4c4b`:
-
-| | AP (`addon_mod\01.cat`) | FL (`addon2_mod\01.cat`) |
-|---|---|---|
-| KC objects | `L/x3story.obj`, `L/x3galedit.obj`, `L/x3intro.obj` (x3config is the stock one) | `addon2/L/x3story.obj`, `x3galedit.obj`, `x3intro.obj` |
-| MSCI scripts | `!lib.fleet.shipsfortarget`, `!plugin.acp.fight.attack.object` | `!agent.cmd.stealequipment`, `!agent.cmd.stealstation`, `!init.ship.globalcommmap`, `!lib.packstation.dropped`, `!patch`, `!station.comm.x3rw.shipupgrade`, `plugin.autotrade.checksector`, `plugin.expguild.comm`, `plugin.expguild.npcclaim` |
-| Director | `0.83 Dual Convoy`, `2.024 Player Corp`, `2.183 Dual Convoy` | `0.83 Dual Convoy`, `2.183 Dual Convoy`, `2.050 Farnhams Legacy Plot`, `2.051 Terran Plot` |
-| Texts | `addon/t/9500*.xml` (x3rw's page 9500) | `addon2/t/9500*.xml` |
-| Marker | `x3rw/package.json`: edition, commit, object builds, member list with sha256 | same |
-
-List the pair of the installed release yourself; it is the truth for that release:
+patch): the KC objects `x3story`, `x3galedit`, `x3intro` (x3config is the stock one), the changed and new MSCI
+scripts, director files and text files, and the marker `x3rw/package.json` (edition, commit, object builds, member
+list with sha256). The list at `1912b4c4b` is in
+[differences_from_vanilla.md](differences_from_vanilla.md#files-x3rw-changes-a-mod-that-ships-one-of-these-replaces-x3rws-version).
+Releases differ, so list the pair of the installed release; it is the truth for that release:
 
 ```
 x3kc cat "<AP>/addon_mod/01.cat"                       # list the members
 x3kc cat "<AP>/addon_mod/01.cat" package -o pkg         # pkg/x3rw/package.json (the pattern is a substring)
 ```
-
-(The AP package installed from an earlier release also carried `plugin.autotrade.checksector`: releases differ.)
 
 **Which file wins.** For a resource (scripts, director files, texts, KC objects) the order is, top first: the
 `-kc` folder (KC objects only), the `-overlay` folder, the mod folder's loose files, the mod folder's catalogues
@@ -61,9 +53,10 @@ menu's catalogue among them). Within one source the language file (`<name>-L044.
   above it. A KC mod goes into the mod folder (below).
 - AP's objects live outside the data folder (`L\x3story.obj` at the game root), so the mod folder has no loose
   place for them: they must be in a mod-folder catalogue (or come from `-kc`). FL's objects are `addon2\L\...`, so
-  a loose `<FL>\addon2_mod\L\x3story.obj` works too (checked with x3intro on an FL stand run).
+  a loose `<FL>\addon2_mod\L\x3story.obj` works too.
 - Mod-folder catalogues are mounted in series: `02.cat` is read only when `01.cat` exists, `03.cat` only after
-  `02.cat`. The x3rw package always brings `01`.
+  `02.cat`. The x3rw package always brings `01`; a mod takes the next free number
+  ([file_system.md](file_system.md#installing-a-mod)).
 
 ## Getting x3rw's KC sources
 
@@ -82,7 +75,7 @@ FL: `x3kc cat "<FL>/addon2_mod/01.cat" l/x3 -o pkg` (members `addon2/L/...`, ext
 substring of the member path (`obj` would also match `...attack.object.pck`). `x3kc extract` follows the vanilla
 catalogue rule and does not read the mod folder: for x3rw's objects always take them from `addon_mod\01.cat`.
 
-Checked on AP x3story 1805500000: decompile 11 s, compile 6 s, "identical"; the compile also writes
+For AP x3story the decompile takes about 10 s and the compile about 5 s. The `--check` compile also writes
 `check.kcdbg`, a debug sidecar whose identity matches the shipped object (useful for
 [testing.md](testing.md#the-log-x3rwlog)).
 
@@ -131,16 +124,17 @@ x3kc savecheck src/x3story/x3story.kcs pkg/l/x3story.obj --target x3_src-ap     
   side). Your new build can be `--base` on the new x3rw release (plain x3rw saves load, your old mod saves do not)
   or on your previous mod build (your saves load, saves of the plain new release do not): `--base` takes one base.
 
-**Install.** Pack the object into the next catalogue of the mod folder:
+**Install.** Pack the object into the mod's catalogue, numbered with the next free number of the mod folder (`02`
+when no other mod is installed; [file_system.md](file_system.md#installing-a-mod)):
 
 ```
 x3kc cat mymod/addon_mod/02.cat --pack L/x3story.obj=out/x3story.obj                  # AP
 x3kc cat mymod/addon2_mod/02.cat --pack addon2/L/x3story.obj=out/x3story.obj          # FL (or loose addon2_mod/L/)
 ```
 
-Copy `02.cat` and `02.dat` into `<AP>\addon_mod\` (FL `addon2_mod\`). Checked on an AP stand run: x3rw's `01.cat`
-plus a mod `02.cat` loads the mod's x3story (`overlay L\x3story ...\02.dat:L\x3story.obj`). Only one x3story can
-win: two KC mods must be merged into one object. While developing, skip packing: `-kc <folder>` loads
+Copy `02.cat` and `02.dat` into `<AP>\addon_mod\` (FL `addon2_mod\`): the game then loads the mod's x3story above
+x3rw's `01.cat` (the log's `kc object x3story loaded` line shows the build). Only one x3story can win: two KC mods
+must be merged into one object. While developing, skip packing: `-kc <folder>` loads
 `<folder>\x3story.obj` (and the other object names) before every catalogue ([testing.md](testing.md)).
 
 ## Merging a vanilla mod's KC changes into x3rw
@@ -191,12 +185,10 @@ Resolve, in this order:
 Then compile `--base pkg/l/x3story.obj` as in "Building a KC mod", and run `x3kc smoke pkg/l/x3story.obj
 out/x3story.obj` ([testing.md](testing.md#checking-without-the-game)).
 
-A worked run (AP, the 2017 stock object as base, an AP x3story mod built on it with about 40 fixes and a KC FPS
-counter, x3rw 1805500000): git merged 10 parts, 5 conflicted (`@header.kc`, the pool, the PTCH file, the index, one
-comment); the first compile was refused with 3 WRONG sites, all in one method whose frame grew from 27 to 30 cells
-in the mod; with x3rw's version of that method it built (0 WRONG, 5 strings appended) and `smoke` showed differences
-only in the two changed methods. The clean merge also re-added the mod's KC FPS counter, which x3rw had replaced by
-its own native counter: point 6 in practice.
+What to expect for an AP x3story mod with a few dozen fixes: conflicts in `@header.kc`, the pool, the PTCH file and
+the index, few in code; WRONG sites from a method whose frame the mod grew (point 5); `smoke` differences only in the
+methods the mod changed. A typical point 6 case: a mod's KC FPS counter merges cleanly back in, although x3rw
+replaced that counter with the exe's own.
 
 ## MSCI scripts on x3rw
 
@@ -220,9 +212,9 @@ manual lists them. What differs on x3rw:
   work/msci_db.json pkg/xml/<name>.xml`.
 - **Signatures.** The loading rules are the original's (unsigned scripts without `!` load only in a game marked
   modified). x3rw's x3story is not the file `addon\x3files.xml` signs, so the game's file check marks the game
-  modified, and x3rw's own unsigned scripts load: so do yours. (From the KC code, `Client`'s `VerifyFiles` check;
-  not observed in a running game.)
-- **x3rw's own commands.** FL x3rw adds MSCI commands 3400-3407 (ship modifications, `get ship mod`, `set ship mod`,
+  modified, and x3rw's own unsigned scripts load: so do yours *(read from the scripts' file check; unverified in a
+  running game)*.
+- **x3rw's own commands.** FL x3rw adds MSCI commands 3400-3408 (ship modifications, `get ship mod`, `set ship mod`,
   `has ship mod`, ...). `x3kc msci-setup` builds its database from the game's catalogues and texts, not from the
   mod folder, so the database and the x3kc command reference do not have them: at this build a script cannot be
   assembled with them by the standard commands. See [differences_from_vanilla.md](differences_from_vanilla.md).

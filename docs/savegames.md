@@ -32,7 +32,9 @@ needs a new game.
 3. **Type tables** are re-read from the current files before the universe. Every object is saved as its id, class
    and **type row index**; the row is not checked against the table.
 4. **Universe.** Every object of the world with its class data, and the galaxy map (each sector's gates and owner).
-   Ships, docks and factories store their docking-port records; how many is taken from the **current** type's scene.
+   Ships, docks and factories store their docking-port records; the load reads as many as the **current** type's
+   scene has ports, so a different count shifts the stream. Every object's node tree (its parts, their bodies by
+   name, positions, part indices) is saved and restored as saved, not rebuilt from the current scene.
 5. **After loading**, the scripts restart: text pages are loaded again; MSCI scripts are re-read from the files and
    `init.*`, `!init.plugin.*`, `setup.*`, `!setup.*` run again; director files are re-read (cues refreshed with the
    new definitions, new top-level cues created, cues found in no file destroyed); `maps\WareTemplate.xml` is re-read.
@@ -58,8 +60,9 @@ A KC mod replaces x3rw's whole object; only one `x3story` loads, so two KC mods 
 the build id of the mod version that first adds it (any value in (its base's build, that build]). Without an
 explicit stamp x3kc stamps a new field only while it is new against the base; the next version, compiled on the
 previous one, gives it the default stamp, and saves of the x3rw release under the mod then read a cell they do not
-have. x3kc does not warn about it (tested: a field added in v1 without `@` came out of v2 with the default stamp,
-exit 0). A decompiled object shows the stamps, so working from `x3kc decompile` of the previous version keeps them.
+have. x3kc does not warn about it: a field added in v1 without `@` comes out of v2 with the default stamp, and the
+compile succeeds. A decompiled object shows the stamps, so working from `x3kc decompile` of the previous version
+keeps them.
 
 **Build id.** Pass `--build` yourself. x3kc's default is the current time but above the base's builds, which today
 is the base's id + 1 for every mod built on the same x3rw release: two mods would share an id, and a save of one
@@ -75,7 +78,7 @@ would load unremapped in the other. Choose an id above the base and below the ne
   loading. Saves made with plain x3rw R2 do not load in it (one base only); they were not made with the mod anyway.
 - Fields x3rw added since R carry stamps chosen for x3rw's chain (e.g. R + 1). **Re-stamp each of them to the
   mod's new build**, else the mod's previous saves (build above R) would be read as holding those fields. x3kc
-  accepted a field stamped R + 1 on a base with a higher id without a warning.
+  does not warn about a field stamped R + 1 on a base with a higher id.
 - Check with `x3kc savecheck <sources> <previous object> --target x3_src-ap|x3_src-fl` before compiling.
 
 ### Type files (`types\T*.txt`, `IconTypes`, ...)
@@ -83,8 +86,8 @@ would load unremapped in the other. Choose an id above the base and below the ne
 | Safe | Breaks saves |
 |---|---|
 | **Append** rows at the end of a table. | **Inserting, removing or reordering rows**: every saved object and every script reference (wares in cargo, production, blueprints) points at a row index, which then names another type, or none (not checked: wrong objects or a crash). |
-| Change values of existing rows: they apply to existing objects at the next load (speeds, prices, shields, lasers' damage, masks). | Changing the **scene** of a ship, dock or factory type, or its docking ports, while objects of that type exist: the saved port count no longer matches and the load fails (the game ends). |
-| | Changing the cockpit scene of the ship the player sits in: the first frame after loading crashes (open bug, inherited from vanilla). |
+| Change values of existing rows: they apply to existing objects at the next load (speeds, prices, shields, lasers' damage, masks). | Changing the **number of docking ports** of a ship, dock or factory type (its scene, or a scene column pointing at another scene) while objects of that type exist: the saved port records no longer match and the load fails (the game ends). |
+| Change a type's scene keeping its port count and order: saves load; existing objects keep their saved node trees (a changed body file shows on them, a changed scene layout only on objects created afterwards). | Changing the cockpit scene of the ship the player sits in: the first frame after loading crashes (open bug, inherited from vanilla). |
 
 Values a script copies into a ship when it is created stay as created for existing ships: laser slot count and
 per-slot arrays, shield slot count, laser energy. Changing a type's gun layout (gun groups, slots, turrets) leaves
@@ -125,16 +128,20 @@ whole stock page file ([texts_and_ids.md](texts_and_ids.md)).
 
 ### Models, textures, shaders, settings
 
-Not saved, except as noted for scenes with docking ports and the player's cockpit (type files above). Shaders and
-`x3rw.ini` never affect saves.
+Body and texture files are not saved: a changed file shows at the next load. Scenes: existing objects keep their
+saved node trees, and a changed docking-port count or the player's cockpit scene breaks the load (type files
+above). Shaders and `x3rw.ini` never affect saves.
 
 ## Uninstalling a mod
+
+Uninstalling is deleting the mod's loose files and its catalogue pair from the mod folder, then closing the gap in
+the numbering ([file_system.md](file_system.md#installing-a-mod)). What that does to saves made with the mod:
 
 | The mod changed | A save made while it was installed, loaded without it |
 |---|---|
 | A KC object | Refused ("Incompatible save"): x3rw's object has no record of the mod's build. Keep a save made before installing the mod. |
 | Appended type rows, and objects of those rows exist in the save | Not supported: the rows are gone, the objects point past the table (wrong objects or a crash). |
-| Scenes or docking ports of existing types | The load fails (see type files). |
+| The docking-port count of existing types | The load fails (see type files). |
 | MSCI scripts | Loads. Running instances finish with their saved code; nothing restarts them; global variables stay. |
 | Director files | Loads. The mod's cues are destroyed at the load. |
 | Texts, textures, shaders | Loads. |

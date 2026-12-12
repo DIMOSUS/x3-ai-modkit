@@ -1,6 +1,6 @@
 # File system: where the game reads a file from
 
-Describes X3 Rewritten (x3rw) at engine commit `1912b4c4b` (December 2026). Folders, editions and launch keys:
+Describes X3 remake (x3rw) at engine commit `1912b4c4b` (December 2026). Folders, editions and launch keys:
 [game_layout.md](game_layout.md). `<data>` is `addon` (AP) or `addon2` (FL); `<mod>` is the mod folder (`addon_mod`,
 FL `addon2_mod`, or `-mod`).
 
@@ -72,8 +72,9 @@ package; FL reads a `;`-separated list (each in its own slot, a later one wins),
 
 ## Within one layer: extensions and language
 
-A resource read asks for a name without extension and a list of extensions, best first. Within one layer the best
-extension present wins, then the layer is done.
+A resource read asks for a name without extension and a list of extensions, best first. Within one layer (one
+catalogue counts as one layer) a name in the install's language beats every plain name, then the best extension
+wins; the first layer with any match is done.
 
 | Read | Extensions, best first |
 |---|---|
@@ -86,8 +87,8 @@ extension present wins, then the layer is done.
 - A `.pck` beats a plain file of the same name **in the same layer**: a stock loose `foo.pck` hides a `foo.xml` put
   next to it in the game folder. A `foo.xml` in a higher layer (the mod folder) beats the stock `foo.pck` below.
 - Language: the install's language id comes from `<data>/lang.dat` (`1` means 44, English; no file: 44). Within a
-  layer `<name>-L<lang>.<ext>` (three digits: `0001-L044.xml`) beats `<name>.<ext>`. This applies to every resource
-  read, not only text pages.
+  layer `<name>-L<lang>.<ext>` (three digits: `0001-L044.xml`) beats `<name>.<ext>` whatever their extensions
+  (`foo-L044.xml` beats `foo.pck`). This applies to every resource read, not only text pages.
 - Contents are recognised by their bytes, not by the extension: a gzip stream is inflated, a masked gzip stream is
   unmasked and inflated, anything else is read as it is. A `.pck` may therefore hold plain XML.
 
@@ -150,7 +151,8 @@ from a layer takes the place of the game folder's file of the same full name (ex
 - Mods-menu packages (`<data>\mods\<name>.cat` chosen in the launcher): work as in the original game.
 - All of these rank below x3rw's mod folder. A vanilla mod that replaces a file x3rw also changes (the files of
   `<mod>\01.cat`: the KC objects, some stock scripts and director files) is silently overridden by x3rw's version.
-  Check with `x3files.py diff` and `x3files.py which <path>`; porting: [porting_mods.md](porting_mods.md).
+  Check with `x3files.py diff` and `x3files.py which <path>`; what x3rw changes:
+  [differences_from_vanilla.md](differences_from_vanilla.md).
 
 ## Installing a mod
 
@@ -158,14 +160,24 @@ Prefer the mod folder: it ranks above every file of the game, needs no change to
 stock exe never sees it.
 
 - Loose files under `<mod>` mirror `<data>`: `<mod>\scripts\`, `<mod>\t\`, `<mod>\director\`, `<mod>\types\`.
-- Files outside the data folder (`objects/`, `dds/`, AP KC objects `L/`) need a catalogue: pack them into the next
-  free mod folder catalogue (`<mod>\02.cat`, `03.cat`, ...) with the game path as the member name. A higher number
-  wins over a lower one, so two mods that change the same path resolve by catalogue number; `x3files.py diff` shows
+- Files outside the data folder (bodies and scenes under `objects/`, textures under `dds/`, AP KC objects `L/`) need a
+  catalogue. Each member's name is its game path; the bytes are stored as given (a `.pbb`/`.pbd`/`.pck` stays
+  packed, a `.bob`/`.dds` stays plain):
+
+  ```
+  x3kc cat 02.cat --pack objects/ships/mymod/mymod_hull.pbb=build/mymod_hull.pbb objects/ships/mymod/mymod_scene.pbb=build/mymod_scene.pbb dds/mymod_hull_diff.dds=tex/mymod_hull_diff.dds
+  ```
+
+  This writes `02.cat` and `02.dat`; copy both into `<mod>`. Data-folder files (`addon/types/TShips.txt`,
+  `addon/t/...`) may go into the same catalogue instead of being loose.
+- **Numbers.** x3rw's own package is `01.cat`: never write, repack or replace it (every release replaces it). A mod
+  ships one catalogue pair and takes the next free number when it is installed: `02` for the first mod, `03` for
+  the next, with no gap (a gap ends the series). A mod's instructions say "the next free number", not a fixed one.
+  Where two mods supply the same path, the higher number (the one installed later) wins; `x3files.py diff` lists
   every such path.
-- Never use `01.cat` (x3rw's, replaced by every release) or leave a gap in the numbering.
 - Do not ship a mod as a `-mod` folder: `-mod` replaces the whole mod folder, shaders and fonts included.
-- Removing a mod: delete its loose files and its catalogue; renumber the catalogues above it so the series has no
-  gap.
+- Removing a mod: delete its loose files and its catalogue pair; renumber the catalogues above it so the series has
+  no gap (renumbering changes which of the remaining mods wins a shared path).
 
 ## Tools
 

@@ -1,6 +1,6 @@
 # TSuns (FL)
 
-Generated from the x3rw loader by `modkit_export.py` (x3_src 1912b4c4b, edition FL). Do not edit by hand.
+Generated from x3rw's loader (engine commit 1912b4c4b, edition FL). Do not edit by hand.
 
 Object class 3 `Sun` (`SSTYPE_SUN`). File `addon2/types/TSuns.txt` or `.pck`.
 

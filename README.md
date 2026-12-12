@@ -1,6 +1,6 @@
 # x3-ai-modkit
 
-Knowledge and tools for modding **X3 Rewritten** (X3: Albion Prelude and X3: Farnham's Legacy on the rewritten
+Knowledge and tools for modding **X3 remake (x3rw)** (X3: Albion Prelude and X3: Farnham's Legacy on the rewritten
 engine), written so that an AI agent given this repository can make global modifications of the game at once:
 add ships and weapons, change the economy and the universe, write scripts and missions, extend the HUD, repaint
 models, or port a mod made for vanilla X3.

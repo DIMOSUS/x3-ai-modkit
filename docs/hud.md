@@ -10,7 +10,7 @@ page says what is different on x3rw and walks through a complete example.
 |---|---|---|
 | Target brackets, target overlay, radar picture, tooltips, the FPS counter | the exe (C++) | no; settings only (`[render] fpsCounter` in `x3rw.ini`, [game_layout.md](game_layout.md)) |
 | Menus, side monitors' text, the weapons and info panels, game tips, messages | KC scripts (x3story), through B3D scenes, bodies and writable textures | yes, in KC |
-| Bodies (quads) and their textures | game data in the catalogues: `objects/effects/menugfx/...`, `types/Materials`, `types/Fonts` | yes, as data ([scenes.md](scenes.md)) |
+| Bodies (quads) and their textures | game data in the catalogues: `objects/effects/menugfx/...`, `types/Materials`, `types/fonts.txt` | yes, as data ([scenes.md](scenes.md)) |
 
 On DirectX 12 the 2D scenes go through x3rw's own 2D effect: the scene is rendered and post-processed, then the
 interface and HUD are composited on top in sRGB. A script does not see this: it allocates scenes, cameras and
@@ -35,14 +35,14 @@ stock font path.)
 |---|---|---|
 | 2D bodies (`GUI/tooltip`, `GUI/gametip`, `hud_weapons_2d`, ...) | the game's catalogues, `objects/effects/menugfx/` | a body's material names its texture; the bodies with writable textures are in screen.md's table |
 | Writable textures | rows of `addon\types\Materials` marked `MPF_GENERATED`, `MPF_WRITEABLE` (size in the row) | one file for the whole game; a mod-folder `types\Materials` replaces it entirely |
-| HUD and large fonts | `addon\types\Fonts` (the `HUD` and `LARGE` lines); in KC the globals `gHudFont`, `gLargeFont` | |
+| HUD and large fonts | `addon\types\fonts.txt` (the `HUD` and `LARGE` lines); in KC the globals `gHudFont`, `gLargeFont` | |
 | UI fonts above 100% scale | `<AP>\addon_mod\fonts\NotoSans-Regular.ttf`, `NotoSansCJK-Regular.ttc` | part of the x3rw package, not a script resource |
 | Text for the element | your page in a `t` file ([texts_and_ids.md](texts_and_ids.md)); `SE_ReadText(page, id)` in KC | |
 
 The mod folder mirrors the data folder for loose files (`<AP>\addon_mod\types\Materials.txt` would be read before
 the game's), so a new writable texture is a new row in a full copy of `Materials`, and a new quad is a new body that
-names it. Neither was tried for this page; two mods that both replace `Materials` conflict. The proven route is the
-one screen.md describes: share an existing body's writable texture.
+names it *(unverified)*; two mods that both replace `Materials` conflict. The proven route is the one screen.md
+describes: share an existing body's writable texture.
 
 ## Differences from x3kc's screen.md on x3rw
 
@@ -107,15 +107,14 @@ x3kc cat mymod/02.cat --pack L/x3story.obj=out/x3story.obj
 Install `02.cat` and `02.dat` into `<AP>\addon_mod\`, or for a quick look start the game with `-kc out`
 ([testing.md](testing.md)). The build id rule and what it means for saves: [scripts.md](scripts.md#building-a-kc-mod).
 
-What was checked on 1805500000 (AP):
-- `compile --base`: `new class 9500`, `11597 mapped, 0 gone, 0 WRONG`, 5 strings appended: release saves load.
+What to expect on AP x3story 1805500000:
+- `compile --base`: `new class 9500`, `... 0 gone, 0 WRONG`, a few strings appended: release saves load.
 - `emulate.py`: the scene is made once, `Hull 80%` then `Hull 40%` (in red) are drawn, an unchanged value within
   250 ms is not redrawn, `Reset` makes a new scene.
-- An AP world stand with the null device (`--null`), a copy of a save of an x3rw release, the object once through
-  `-kc` and once as `addon_mod\02.cat` over x3rw's `01.cat`: the save loads, `HullGauge.Draw` runs (a temporary
-  `SE_Dprintf` logged `draw 100, screen width 1024`), no `kc error` from the class.
-- **Not checked:** the picture. The null device draws nothing, so the position at the top centre, the strip cut,
-  the colours and the look at UI scales above 100% are unverified; look in the game before publishing.
+- In the game (through `-kc` or as `02.cat`), a release save loads, `HullGauge.Draw` runs and the log shows no
+  `kc error` from the class.
+- **Unverified:** the picture: the position at the top centre, the strip cut, the colours and the look at UI scales
+  above 100% have not been seen on screen; look in the game before publishing.
 
 Adapting it: change what `Vbi` measures and what `Draw` prints. Keep `Reset` (handles are stale after a load), keep
 the timed redraw (tooltips clear the strip), place the quad from `B3D_ScreenGetWidth()` every draw (resolution and

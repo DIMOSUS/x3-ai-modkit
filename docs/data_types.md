@@ -1,6 +1,6 @@
 # Game data tables (type files)
 
-Describes x3rw at x3_src `1912b4c4b` (AP and FL). The per-column reference is generated from the engine's own
+Describes x3rw at engine commit `1912b4c4b` (AP and FL). The per-column reference is generated from the engine's own
 loader: [reference/ap/types/](../reference/ap/types/README.md), [reference/fl/types/](../reference/fl/types/README.md),
 machine-readable in `reference/<ap|fl>/types.json`. This page explains how to read and write the tables; the
 reference tells you what each column is.
@@ -138,7 +138,7 @@ start the game on a copy of a savegame ([testing.md](testing.md)).
 3. Add the class to the laser class sets that should take it: TShips `compatibleLaserClasses` (main guns) and the
    TCockpits rows of the turrets. For classes 32..63 write the set as `0x` hex (bit n = class n).
 4. `transportClass` of the laser must not exceed the ships' `maxCargoSize`.
-5. x3rw's scripts handle all 64 classes (KC `LaserClassSet`); the ship-mod script command 3400 reports classes
+5. x3rw's scripts handle all 64 classes; the ship-mod script command 3400 reports classes
    0..31 only (x3kc documents the script commands). Ammunition weapons: TBullets flag 0x40 and
    `ammunitionWareIndex` = a TWareT row.
 

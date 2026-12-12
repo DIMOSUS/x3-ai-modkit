@@ -1,6 +1,6 @@
 # Game layout: editions, install, launch keys, settings, log
 
-Describes X3 Rewritten (x3rw) at engine commit `1912b4c4b` (December 2026). Where a file is read from, and in
+Describes X3 remake (x3rw) at engine commit `1912b4c4b` (December 2026). Where a file is read from, and in
 what order, is [file_system.md](file_system.md).
 
 ## Editions
@@ -55,8 +55,9 @@ Mod folder (`addon_mod\`, FL `addon2_mod\`):
   is used only with `-kc` (below).
 - The exe ends at start-up with a message when the mod folder has no `shaders\effects\deployed_effects.txt` (unless
   `-shaders` is given) or no UI fonts.
-- Never edit or repack `01.cat`: the next release replaces it. A mod uses its own catalogue (`02.cat`, ...) or loose
-  files in the mod folder ([file_system.md](file_system.md#installing-a-mod)).
+- Never edit or repack `01.cat`: the next release replaces it. A mod uses loose files in the mod folder and its own
+  catalogue pair with the next free number (`02.cat`/`02.dat` for the first mod;
+  [file_system.md](file_system.md#installing-a-mod)).
 - Uninstalling x3rw is deleting the x3rw exes, `D3D12\`, the upscaler DLLs and the mod folders. The game folder's own
   files are never changed by an install.
 

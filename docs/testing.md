@@ -79,8 +79,7 @@ kc error   at kc[x3story 0x36610 700:StartScript]
 - A location is `kc[<object> 0x<pc> <class id>:<method>]`. In the interpreter of MSCI scripts it adds
   `msci=<script>:<index>` (the 0-based line of the script's code array; `x3kc msci dis` shows the lines), but only
   for x3story objects whose layout the exe knows: x3rw's released ones. With your own x3story loaded the `msci=`
-  part is missing (seen: the same error gives `msci=plugin.st.ex.Nat.wares:42` with x3rw's object, nothing with a
-  modified one).
+  part is missing.
 
 **Source lines.** `x3kc symbolize` rewrites locations to `File.kc:line:col Class::Method` with the debug sidecar
 that `x3kc compile` writes beside every object (`<name>.kcdbg`):
@@ -93,7 +92,7 @@ x3kc symbolize x3rw.log --dbg D:\mymod\out                 # sidecars named <nam
 which gives `script dprintf HullGauge.kc:73:9 HullGauge::Draw: ...`. A sidecar is used only when its identity
 (size, crc32) is the loaded object's. For x3rw's own released object, compile the decompile with `--check`
 ([scripts.md](scripts.md#getting-x3rws-kc-sources)), and rename `check.kcdbg` to `x3story.kcdbg`: the bytes are
-the same, so it symbolizes a player's log of the plain x3rw (checked: the error above became
+the same, so it symbolizes a player's log of the plain x3rw (the error above becomes
 `ScriptObject.kc:13136:25 ScriptObject::__runScript (msci=plugin.st.ex.Nat.wares:42)`).
 
 **What the log does not show.**

@@ -1,8 +1,8 @@
 # Scenes and models: what the engine does with them
 
-Describes x3rw at engine commit `1912b4c4b` (AP and FL, unless a line says otherwise). Every fact here was read
-from the engine's code. A line marked *(inferred)* follows from the code but was not traced end to end. A line
-marked *(unverified)* was not checked.
+Describes x3rw at engine commit `1912b4c4b` (AP and FL, unless a line says otherwise). The behaviour below is the
+engine's; a line marked *(inferred)* follows from it but was not traced end to end, and nothing here has been
+observed in the game yet (section 19).
 
 This document covers what the engine does with bodies and scenes: which part becomes which node, what the type
 files make of a body, and what a model must satisfy. The file formats themselves (`BOB1`, text bodies, `CUT1`, text
@@ -28,23 +28,23 @@ Related documents: [data_types.md](data_types.md) (the `T*` columns), [shaders.m
 
 Type files and scenes name bodies and scenes by path, without the extension (`ships\argon\argon_M3_scene`).
 
-- **Bodies** (`RenderManager::getOrRegisterBody`, `src/mesh/render_manager_mesh.cpp:90`):
+- **Bodies**:
   - a name made of digits, or starting with `-`, is the id itself;
   - `""`, `0`, `NULL`, `Null` and `null` mean no body (id 0);
   - ids below 1000 and 1000..19999 are the fixed slots that `types\BodyData` names (unnamed fixed ids load
     `v\%05d`, see x3model);
   - any other name gets a dynamic id from 20000 up, in the order the names are first seen.
-- **Scenes** (`body::nameToId`, `src/body/body.cpp:64`): `types\CutData` names the fixed ids (cutscenes, dock and
-  gun sub-scenes); any other name gets an id from 50000 up.
+- **Scenes**: `types\CutData` names the fixed ids below 15000 (cutscenes, dock and gun sub-scenes); any other name
+  gets an id from 50000 up.
 - **Files**: a body or scene `<name>` is read as `objects\<name>`. Extensions are tried in the order
-  `pbb bob pbd bod`, and the content picks the parser (`scene::loadCutScene`, `src/scene/scene.cpp:3079`).
+  `pbb bob pbd bod`, and the content picks the parser.
   `objects\` and `dds\` are paths at the game root, not under `addon\`. For where a mod puts them, see
   [file_system.md](file_system.md).
 - A missing or broken body is marked as failed and not drawn, without a log line. A text body with a parse error
-  ends the game with "Error in a game data file (<path>)". A scene that fails to load gives the object no scene parts
-  (`Object::buildSceneParts`, `src/object/object.cpp:375`).
-- The type's head `body` column is passed to the root node as a 16-bit value (`object_creation.cpp:280,313`). A
-  type's own body must therefore have an id below 32768. Scene parts and dummies are not limited this way.
+  ends the game with "Error in a game data file (<path>)". A scene that fails to load gives the object no scene
+  parts.
+- The type's head `body` column is passed to the root node as a 16-bit value. A type's own body must therefore have
+  an id below 32768. Scene parts and dummies are not limited this way.
 
 ## 3. Type entry to scene
 
@@ -55,18 +55,16 @@ Type files and scenes name bodies and scenes by path, without the extension (`sh
 | Gate (`TGates`), Special (`TSpecial`) | scene | yes |
 | Sun (`TSuns`), Planet (`TPlanets`) | scene | yes |
 | Cockpit (`TCockpits`) | turret view scene | for the turret view (section 8) |
-| Asteroid (`TAsteroids`), Debris (`TDebris`) | scene (+ debris map cut) | **no**. Only the type's body is drawn (`object_creation.cpp:874-882`). The scene id serves as the type's key, for example for a cutscene part that names it |
-| Wrecks (`T*Wrecks`) | scene | the wreck uses the body `<name>_wreck` (section 10) |
+| Asteroid (`TAsteroids`), Debris (`TDebris`) | scene (+ debris map cut) | **no**. Only the type's body is drawn. The scene id serves as the type's key, for example for a cutscene part that names it |
+| Wrecks (`T*Wrecks`) | scene | the wreck uses the body `<name>_wreck` (section 7.5) |
 | Missile (`TMissiles`) | split scene | used by split missiles |
 
 When the type files load, ship, dock and factory scenes are already walked once to collect the docking ports of
-the type (`buildSceneFromType` with a port set, `src/init/world_init.cpp:837,860,969`). A broken scene therefore
-shows up at game start.
+the type. A broken scene therefore shows up at game start.
 
 ## 4. How a part becomes a node
 
-`World::buildSceneFromType` (`src/object/world_object.cpp:143`) walks the parts in file order and calls
-`World::buildPart` (`src/scene/world_scene.cpp:161`) for each one. The part's body decides what it becomes:
+Building an object walks its scene's parts in file order. The part's body decides what each becomes:
 
 | Part body | Result |
 |---|---|
@@ -85,8 +83,8 @@ Then, for every node:
 - **Mode word**: `C` is stored on the node (`cutPartMode`). It is read by jets (section 7.4) and by turret
   derivation (section 7.2).
 - **Animation**: a part with more than one key of any track and a clip longer than 2 ms animates. It starts at a
-  random phase unless the object has the fixed-phase flag (`world_object.cpp:121-135`).
-- **Classification by `types\Bodies` list** (`Node::classifyNodeByModel`, `src/scene/node_scene.cpp:355`):
+  random phase unless the object has the fixed-phase flag.
+- **Classification by `types\Bodies` list**:
 
 | List | Effect on the node |
 |---|---|
@@ -98,7 +96,7 @@ Then, for every node:
 | `SBTYPE_SMALLJET` | hidden when small on screen. Not driven as a jet |
 | `SBTYPE_TURRET` | hidden when small on screen |
 | `SBTYPE_DOCKPOINT` (and body 19030 `stations\docks\spawn_dummy`) | hidden, no collision |
-| `SBTYPE_LOGO` | on factories owned by the player's race (race 10): replaced by the player logo body (`src/station/object_station.cpp:19`) |
+| `SBTYPE_LOGO` | on factories owned by the player's race (race 10): replaced by the player logo body |
 | `SBTYPE_CONTAINER` | the part is skipped |
 | `SBTYPE_RADAR`, `SBTYPE_DISPLAY`, `SBTYPE_FACECAMERA` | no engine effect. Scripts can only query them |
 
@@ -114,8 +112,8 @@ A dummy is a body listed in `Dummies` under one of five kinds. Each record has t
 3. for kinds that have states: a count, then pairs of (state, sub-scene);
 4. for guns: a count, then up to 3 pairs of (part body, `GUNPARTF_*` rotation axes).
 
-When a scene part uses a dummy body, the dummy's default-state sub-scene is built as the node's children
-(`world_scene.cpp:250-345`). The dummy's own body is not drawn for ports and docks.
+When a scene part uses a dummy body, the dummy's default-state sub-scene is built as the node's children.
+The dummy's own body is not drawn for ports and docks.
 
 | Kind | Used for | Default state |
 |---|---|---|
@@ -140,21 +138,20 @@ A table of points per body, in three sections:
 Each record holds flags (`LASERF_ROTATE` or `NULL`), a position, and a direction.
 
 - **Units**: position and direction are fractions of the body's size (LOD 0 value). The engine multiplies them by
-  the node's size (`object_ship.cpp:1007`).
+  the node's size.
 - **Direction**: used only with `LASERF_ROTATE`. Otherwise the muzzle fires along the node's +Z.
-- **Regeneration**: the engine regenerates `Components` only when no layer has the file
-  (`world_init.cpp:534-551,1403`). The stock catalogues always have it, so **a new body that needs a muzzle or an eye
-  point needs a hand-written row** in a modded copy of `Components`.
+- **Regeneration**: the engine regenerates `Components` only when no layer has the file. The stock catalogues always
+  have it, so **a new body that needs a muzzle or an eye point needs a hand-written row** in a modded copy of
+  `Components`.
 - **How regeneration would derive the points** *(inferred, background only)*: from mesh part flags (`0x200` laser,
   `0x8000` cockpit, `0x1000` docking; position = part bounds centre), and directions from triangles flagged `0x20`
-  or `0x40` (`src/init/mesh_body_init.cpp`).
+  or `0x40`.
 
 ## 7. Ships
 
 ### 7.1 View points and gun groups come from `TShips`
 
-`TShips` in AP and FL is file version 50. Even versions carry the tables explicitly, after the class column
-(`world_init.cpp:931-966`):
+`TShips` in AP and FL is file version 50. Even versions carry the tables explicitly, after the class column:
 
 - **View points**: per view point, `turret number; gun group; body; part index`. View point 0 is the main cockpit;
   1..6 are turrets 1..6.
@@ -164,7 +161,7 @@ Each record holds flags (`LASERF_ROTATE` or `NULL`), a position, and a direction
     index`. The barrel index is an index inside the gun dummy's sub-scene, or `-1`.
 
 The engine finds each node as **the first direct child of the root whose part index and body both match**. The
-root itself is checked first (`findGunMountNode`, `src/ship/object_ship.cpp:631`; view points `:774`).
+root itself is checked first.
 
 - A gun or camera part parented to another part (`F`) is not found *(inferred: the search only covers direct
   children)*.
@@ -173,14 +170,13 @@ root itself is checked first (`findGunMountNode`, `src/ship/object_ship.cpp:631`
 
 Other columns that feed these tables:
 
-- `TShips` turret columns (6 pairs of `TCockpits index; position`, `world_init.cpp:916-920`) give each turret view
-  point its `TCockpits` row. That row supplies the turret's compatible laser classes and its view scene.
+- `TShips` turret columns (6 pairs of `TCockpits index; position`) give each turret view point its `TCockpits` row.
+  That row supplies the turret's compatible laser classes and its view scene.
 - The `position` value is read only by scripts.
 
 ### 7.2 Odd-version `TShips`: tables derived from the scene
 
-If the file version is odd, `buildShipViewsAndGunGroups` (`world_init.cpp:1181-1372`) derives the tables from the
-scene instead:
+If the file version is odd, the loader derives the tables from the scene instead:
 
 - the part's `C` word is the turret number: 1 is the main cockpit, 2..7 are turrets 1..6, and values below 1 count
   as 1;
@@ -197,8 +193,7 @@ Stock files never take this path. Use it only if you write the whole `TShips` fi
 
 - **Muzzles**: one weapon slot per `SCTYPE_LASER` record of the barrel body if there is one, otherwise of the mount
   body. The muzzle sits at the component position × node size.
-- **Direction**: the barrel's +Z, or the component direction with `LASERF_ROTATE`, otherwise +Z
-  (`object_ship.cpp:979-1028`).
+- **Direction**: the barrel's +Z, or the component direction with `LASERF_ROTATE`, otherwise +Z.
 - **Visibility**: gun mount nodes start hidden and are shown when a laser is installed in that slot.
 - **Gun dummies with `GUNF_ROTATE`**: the dummy node is hidden. Each `GUNPARTF_*` part of its sub-scene turns to
   aim:
@@ -206,14 +201,14 @@ Stock files never take this path. Use it only if you write the whole `TShips` fi
   - `ROTATEBETA`: pitch;
   - `ROTATEGAMMA`: polar.
 - **Gun dummies with `GUNF_FIXED`**: these play their `GUNSTATUS_FIRING` cut when firing.
-- **Rotation limits**: fixed at ±90° yaw and pitch (`object_ship.cpp:3516,3550,3712`). No column changes them.
+- **Rotation limits**: fixed at ±90° yaw and pitch. No column changes them.
 - **Turn rate**: the slowest yaw/pitch cap among the lasers installed in the group, 0.25 turn/s by default.
 - **Turret aim frame**: the view-point node's rotation, with its origin at that body's `SCTYPE_COCKPIT` point.
 
 ### 7.4 Engine jets: the `C` word of a jet part
 
-Only **direct children of the root** whose body is in `SBTYPE_JET` are driven
-(`src/object/sector_object.cpp:632-789`). Their length (z scale) follows speed and turning.
+Only **direct children of the root** whose body is in `SBTYPE_JET` are driven. Their length (z scale) follows
+speed and turning.
 
 | `C` bit | Meaning |
 |---|---|
@@ -223,12 +218,12 @@ Only **direct children of the root** whose body is in `SBTYPE_JET` are driven
 | `0x10` / `0x20` | pitch + / pitch − |
 | `0x40` / `0x80` | roll + / roll − |
 | `0x1000` | main and alternate jets: the jet's own mesh is shown. Without it the mesh is always hidden; only the effect and trail run |
-| `0x8000` | alternate set: shown instead of the main set while the ship's `TFlight` mode has entry flag 1 |
+| `0x8000` | alternate set: shown instead of the main set while the ship's `Flight` mode has entry flag 1 |
 | `0x2000` | no `TShips` trail on this jet |
 | `0x4000` | no `TShips` engine effect on this jet |
 
-- One `TShips` engine effect (a `TEffects` row) and one trail are created per main jet, at the jet's position
-  (`src/engine/object_engine.cpp:84-103`). This applies to jets whose `C & 0xffe` is 0.
+- One `TShips` engine effect (an `effects` row) and one trail are created per main jet, at the jet's position. This
+  applies to jets whose `C & 0xffe` is 0.
 - Stock nozzles commonly use `C 0x7001`. Steering jets with no `0x1000` scale but stay invisible *(inferred from the
   hide rule; check in game)*.
 
@@ -236,9 +231,9 @@ Only **direct children of the root** whose body is in `SBTYPE_JET` are driven
 
 | Event | What happens |
 |---|---|
-| Destruction | spawns the `TShips` destroy effect, default `TEffects` row 0x30 |
-| Breakup | each **direct child of the root** with a body becomes a flying debris piece, unless it is a jet or its `BodyData` "explosion effect" column is `0` (the default `-1` counts). The type's debris effect must be non-zero (`object.cpp:207-260`) |
-| Wreck | needs a `TShipWrecks` row at the same index as the ship, with a loadable body, and a destroy effect element flagged Wreck. A wreck body named `<original>_wreck` takes the original body's size (`object_creation.cpp:884-912`) |
+| Destruction | spawns the `TShips` destroy effect, default `effects` row 0x30 |
+| Breakup | each **direct child of the root** with a body becomes a flying debris piece, unless it is a jet or its `BodyData` "explosion effect" column is `0` (the default `-1` counts). The type's debris effect must be non-zero |
+| Wreck | needs a `TShipsWrecks` row at the same index as the ship, with a loadable body, and a destroy effect element flagged Wreck. A wreck body named `<original>_wreck` takes the original body's size |
 | Hits and shields | the projectile's impact effect plays at the hit point. The ship scene needs nothing for hits or shields |
 
 ### 7.6 Chase view
@@ -247,18 +242,18 @@ The chase camera is new in x3rw. It uses only the ship's radius and needs nothin
 
 ## 8. Cockpits and views
 
-- **Cockpit scenes** (`src/cockpit/cockpit_model.cpp`):
+- **Cockpit scenes**:
   - the player's main view loads the `TShips` cockpit scene;
   - a turret view loads `TCockpits[turret cockpit].scene`;
   - parts with bodies 1000..1999 become lights; other parts are models with a LOD 0 collision tree.
-- **The eye** (`src/cockpit/cockpit.cpp:1709-1777`):
+- **The eye**:
   - it sits at the view-point node's `SCTYPE_COCKPIT` record 0 × node size, rotated by the node;
   - it looks along the view node's rotation; the component's direction is not used;
   - a view node without a cockpit component falls back to the outside view.
 
 ## 9. Lights in scenes
 
-- Part body `B 1nnn` uses row `nnn` of `types\LightTypes` (`src/scene/type_files.cpp:166`). The row's fields are
+- Part body `B 1nnn` uses row `nnn` of `types\LightTypes`. The row's fields are
   index, kind (0 off, 1 directional, 2 point, 3 spot), RGB, two flag values, a lens parameter and a range.
 - A row the file does not list is a directional light whose colour is the three digits of `nnn` (0..9 each,
   scaled to 255).
@@ -272,9 +267,10 @@ The chase camera is new in x3rw. It uses only the ship's radius and needs nothin
 A port is a scene part whose body is an `SDTYPE_ANIMATED` dummy with any `ANIMATEDF_DOCKPORT_*` class bit set.
 
 - **Port number**: the type's ports are numbered in build order: file order, depth first through dummy
-  sub-scenes. Scripts and saves address ports by that number. Changing the order or the count of ports in a used
-  type changes which port is which.
-- **Approach nodes** come from the port dummy's sub-scene (`registerPortApproach`, `world_scene.cpp:71`):
+  sub-scenes. Scripts and saves address ports by that number. Changing the order of ports in a used type changes
+  which port is which; changing their count makes saves that hold an object of the type fail to load
+  ([savegames.md](savegames.md#type-files-typesttxt-icontypes-)).
+- **Approach nodes** come from the port dummy's sub-scene:
 
   | Part body | Approach slot | Used by |
   |---|---|---|
@@ -282,13 +278,11 @@ A port is a scene part whose body is an `SDTYPE_ANIMATED` dummy with any `ANIMAT
   | 10495 | 1 | TS/TS_P/GO/TP (and fighters when slot 0 is missing) |
   | 10496 | 2 | everything else, and the last fallback |
 
-  (`dock::choosePortNode`, `src/dock/dock.cpp:74`)
 - **Hangar and quick-launch ports** (`ANIMATEDF_DOCKPORT_HANGAR` / `QUICKLAUNCH`) instead take up to 4 parts with
   body 535, in order, as a list of tubes.
 - **Moving sub-parts**: sub-scene parts with more than one key (doors, arms; up to 6 per port) are the port's
   animation. Their range is the `start 1` / `end 1` notes of the dummy's first state cut.
-- **Flags** (`src/scene/animated_flag_tables.cpp`; the meanings come from `include/x3/dock/port_flags.hpp` and
-  `src/dock/dock.cpp`):
+- **Flags**:
 
   | Flag | Meaning |
   |---|---|
@@ -300,7 +294,7 @@ A port is a scene part whose body is an `SDTYPE_ANIMATED` dummy with any `ANIMAT
   | none of the tilt flags | the approach point lies on the port node's −Z side |
 
 - **Approach point**: the engine steps out from the port node along the approach line until it clears the
-  station's radius (`computePortApproachPoint`, `dock.cpp:171`).
+  station's radius.
 - **Guide lights and arrows**: placed by the engine. They need nothing in the scene.
 
 ### 10.2 Station parts
@@ -314,8 +308,7 @@ A port is a scene part whose body is an `SDTYPE_ANIMATED` dummy with any `ANIMAT
 A connection point is a **direct child of the factory root** whose body is the `SDTYPE_CONNECTION` dummy (stock:
 `dummy_connection`). Up to 32 count.
 
-- **Placement**: the tube leaves from the point pushed 0.4 × the node's size along the part's local +Y
-  (`collectFactoryConnectionPoints`, `src/script/object_script.cpp:140-260`).
+- **Placement**: the tube leaves from the point pushed 0.4 × the node's size along the part's local +Y.
 - **Special hub bodies**: 10444 gives 4 fixed points (±X, ±Y of the part); 10524 gives 3 points.
 - **Edge cases**: a station with exactly one point duplicates it. A station with none makes the complex build fail.
 - The tube pieces are placed by the engine.
@@ -323,7 +316,7 @@ A connection point is a **direct child of the factory root** whose body is the `
 ### 10.4 Gates
 
 The scene builds as usual. The activation ring lights are placed from the gate's radius along its local +Z, closer
-together for subtypes 5..8 (`src/gate/gate.cpp:340`). The gate's opening therefore faces +Z.
+together for subtypes 5..8. The gate's opening therefore faces +Z.
 
 ### 10.5 Asteroids
 
@@ -332,13 +325,13 @@ Only the `TAsteroids` body is drawn (section 3). Asteroid materials use the surf
 
 ## 11. Collision
 
-`Node::buildNodeTree` (`src/collide/node_collide.cpp:147`) picks one LOD per body:
+A node's collision tree is built from one LOD of its body:
 
 | Case | LOD used |
 |---|---|
 | ship parts (not large classes) | the coarsest LOD |
 | dock parts and large-ship parts (TL, M0, M1, M2, TL_P, M6, M7, TM, M8) | LOD 1 |
-| a root's own model (non-zero type body) | LOD 0 at creation (`object_creation.cpp:605`). After a script command that rebuilds all collision trees: LOD 1, and its model parts LOD 0 (`object.cpp:300-353`) |
+| a root's own model (non-zero type body) | LOD 0 at creation. After a script command that rebuilds all collision trees: LOD 1, and its model parts LOD 0 |
 | cockpit parts | LOD 0 |
 | `BodyData` collision column: `-1` | no collision tree |
 | `BodyData` collision column: `n` ≥ 0 | LOD `n & 0xff` |
@@ -351,7 +344,7 @@ Only the `TAsteroids` body is drawn (section 3). Asteroid materials use the surf
 
 ## 12. LODs
 
-LOD selection is by screen size (`src/cull/cull.cpp:507-614`):
+LOD selection is by screen size:
 
 - **LOD 0's value** is the body's size. Its switch value is fixed.
 - **LOD n's value** is its switch threshold for the metric `radius × 640 / distance`, scaled by 1.0 (high quality)
@@ -359,7 +352,7 @@ LOD selection is by screen size (`src/cull/cull.cpp:507-614`):
 - **Adjustments**: the view-distance setting can force LOD 0. A LOD whose GPU data is not ready yet is replaced by
   a neighbour.
 - **Small-detail cull**: nodes of guns, docks, turrets and small jets carry a size threshold and are hidden when
-  they become small on screen (`cull.cpp:721-731`).
+  they become small on screen.
 - **Coarse LODs**: from LOD 3 on, effect materials use their plain technique instead of the bump-mapped one
   *(inferred)*.
 
@@ -369,7 +362,7 @@ Bodies keep the original material records. x3rw maps them onto its own shaders; 
 [shaders.md](shaders.md).
 
 - **Classic materials** (MAT1/3/5, classic MAT6) are drawn with `standard_lighting`. Their blend mode comes from the
-  material flags (`src/render/node_part.cpp:1745-1766`):
+  material flags:
 
   | Flags | Mode |
   |---|---|
@@ -391,8 +384,9 @@ Bodies keep the original material records. x3rw maps them onto its own shaders; 
   - A few effects keep their own shader (planets, nebulae, particles, `gui2d`, ...).
   - The MAT6 technique number is ignored.
   - `g_CullMode = 1` makes the material two-sided (the `…2s` variant).
-- **Unknown effect name**: the part is **not drawn**, and no log line names it *(inferred)*. Use only stock effect
-  names, or add a remap row (see [shaders.md](shaders.md)).
+- **Unknown effect name** (no `surface.remap` row names it and the shader set has no effect of that name): the
+  part is **not drawn**, and no log line names it. Use only stock effect names, or give the new name remap rows
+  ([shaders.md, "A new effect name"](shaders.md#a-new-effect-name)).
 - **Parameters**:
   - a parameter the stock effect does not declare is dropped silently;
   - an unknown parameter *type* fails the whole body;
@@ -405,7 +399,7 @@ Bodies keep the original material records. x3rw maps them onto its own shaders; 
 
 ## 14. Textures
 
-- **Lookup** (`texture::loadFile`, `src/texture/texture.cpp:2507`): for a texture named `foo` (path and extension
+- **Lookup**: for a texture named `foo` (path and extension
   dropped):
   1. `dds\foo` (`.pck` then `.dds`);
   2. `textures\<path>` (`.pck`, `.dds`);
@@ -482,8 +476,9 @@ Bodies keep the original material records. x3rw maps them onto its own shaders; 
    - all of these as **direct children of the root** (no `F`).
 4. **Jets**: parts with a body from `SBTYPE_JET` (or add your body to that list in `Bodies`), as direct children of
    the root, with `C` bits from section 7.4.
-5. **Files**: put the bodies, scene and textures where [file_system.md](file_system.md) says. Use full-mip DDS
-   (`dds\<name>.dds`), and only stock effect names.
+5. **Files**: bodies, scene and textures lie outside the data folder, so they go into the mod's catalogue
+   ([file_system.md](file_system.md#installing-a-mod)). Use full-mip DDS (`dds\<name>.dds`), and only stock effect
+   names (or a new name with its remap rows, section 13).
 6. **`TShips` row** (columns in [data_types.md](data_types.md)):
    - scene and cockpit-scene names;
    - turret `TCockpits` pairs;
@@ -511,8 +506,10 @@ Bodies keep the original material records. x3rw maps them onto its own shaders; 
   1. Place a part whose body is an existing port dummy of the right class (`Dummies`, `SDTYPE_ANIMATED`), or a new
      dummy record with its own sub-scene containing approach parts 535 / 10495 / 10496.
   2. The approach runs along the part's −Z unless tilt flags are set.
-  3. Append it after the existing ports, so their numbers stay. Ships docked in saves reference port numbers (see
-     [savegames.md](savegames.md)).
+  3. Append it after the existing ports, so their numbers stay.
+- **Saves**: adding or removing a port changes the type's port count, and a save that holds an object of that type
+  then fails to load (the game ends; [savegames.md](savegames.md)). Add ports to a new type (an appended row with
+  its own scene), or state that the mod needs a new game.
 
 ### 17.4 Replace a station model
 
@@ -521,9 +518,10 @@ Bodies keep the original material records. x3rw maps them onto its own shaders; 
    the root, with +Y pointing where tubes should leave.
 3. Give the bodies a LOD 1 that is a good collision hull (docks collide on LOD 1), or set the `BodyData` collision
    column.
-4. **Saves**: existing stations in savegames keep their saved node trees *(inferred from
-   `src/save/b3d_world.cpp`: node trees are saved and restored, not rebuilt from the scene)*. Only stations created
-   afterwards use the new scene.
+4. **Saves**: the port count must stay the same, or saves holding such a station fail to load (17.3). With the same
+   count the save loads, but an existing station keeps the node tree saved with it (its parts, their bodies by name,
+   positions and part indices): a changed body file shows on it, a changed scene layout only on stations created
+   afterwards *(inferred from the save format)*.
 
 ## 18. Mistakes vanilla modders make that break here
 
@@ -534,8 +532,8 @@ Bodies keep the original material records. x3rw maps them onto its own shaders; 
   not driven.
 - **New bodies with muzzles or eye points need `Components` rows.** The file is never regenerated, because a stock
   copy exists.
-- **Effect names**: a custom `.fx` name makes the part invisible in x3rw. A misspelled parameter is ignored. A wrong
-  parameter type fails the whole body.
+- **Effect names**: a custom `.fx` name without remap rows makes the part invisible in x3rw. A misspelled parameter
+  is ignored. A wrong parameter type fails the whole body.
 - **Transparency**:
   - use alpha test, not alpha blend, for cut-outs: blended parts cast no ray-traced shadow;
   - blended parts with a material that has no transparent pair are not drawn.
@@ -548,4 +546,5 @@ Bodies keep the original material records. x3rw maps them onto its own shaders; 
 
 - In-game appearance of any recipe above. The behaviour was read from code, not observed.
 - The exact visual result of steering jets without `0x1000`.
-- Whether a part with flag `NodeFlags::Nozzle` can be produced from scene data: no setter was found.
+- Whether a scene part can be marked as a nozzle by scene data: nothing that sets the engine's nozzle flag was
+  found.

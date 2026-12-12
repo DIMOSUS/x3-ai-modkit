@@ -1,6 +1,6 @@
 # TCockpits (FL)
 
-Generated from the x3rw loader by `modkit_export.py` (x3_src 1912b4c4b, edition FL). Do not edit by hand.
+Generated from x3rw's loader (engine commit 1912b4c4b, edition FL). Do not edit by hand.
 
 Object class 25 `Cockpit` (`SSTYPE_COCKPIT`). File `addon2/types/TCockpits.txt` or `.pck`.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""x3files - the layered file system of X3 Rewritten (x3rw), read-only.
+"""x3files - the layered file system of X3 remake (x3rw), read-only.
 
 Models where the game reads each file from: the -kc folder, the -overlay folder, the mod folder (its loose files and
 its catalogues), the game folder's loose files and its catalogues (base, edition data folder, mods-menu package).

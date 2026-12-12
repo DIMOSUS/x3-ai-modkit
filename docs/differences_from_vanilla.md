@@ -21,7 +21,7 @@ relying on the old behaviour hits, and how to adapt. Savegame rules are in [save
 | KC objects | `L\x3story.obj`, `L\x3galedit.obj`, `L\x3intro.obj` | `addon2\L\x3story.obj`, `x3galedit.obj`, `x3intro.obj` |
 | Text pages | `t\0001-L007/033/034/039/042/044/048/049` (one entry added: 6011 "Invert throttle axis"), `t\9500*` (11 languages + neutral), `t\9501`, `t\9501-L007` | the same, without 0001-L042 |
 | MSCI scripts | `!lib.fleet.shipsfortarget`, `!move.follow.template`, `!plugin.acp.fight.attack.object`, `init.x3rw.carrier.escort`, `plugin.autotrade.checksector` | `!agent.cmd.stealequipment`, `!agent.cmd.stealstation`, `!init.ship.globalcommmap`, `!job.xenon.incursion`, `!lib.graph.station.menu`, `!lib.packstation.dropped`, `!move.follow.template`, `!patch`, `!plugin.acp.fight.attack.object`, `!plugin.x3rw.cargo.beam`, `!setup.x3rw.cargo.beam`, `!station.comm.x3rw.shipupgrade`, `init.x3rw.carrier.escort`, `plugin.autotrade.checksector`, `plugin.expguild.comm`, `plugin.expguild.npcclaim` |
-| Director files | `0.83 Dual Convoy`, `2.024 Player Corp`, `2.183 Dual Convoy` | `0.83 Dual Convoy`, `2.050 Farnhams Legacy Plot`, `2.050 HUB Escort` (new), `2.051 Terran Plot`, `2.183 Dual Convoy`, `mdfiles.xml` |
+| Director files | `0.83 Dual Convoy`, `2.024 Player Corp`, `2.183 Dual Convoy` | `0.83 Dual Convoy`, `2.050 Farnhams Legacy Plot`, `2.050 HUB Escort` (new), `2.051 Terran Plot`, `2.183 Dual Convoy`, `mdfiles` (the required-file list, stock `mdfiles.pck`) |
 | Type resources | - | `types\gamestarts-L007.xml` (Russian New Game menu fix) |
 
 Text file numbers **9500** and **9501** are x3rw's in both editions; do not use them for a mod
@@ -48,9 +48,10 @@ Raised or removed (the loader grows instead of failing, truncating or crashing):
 | 256 lines in the resolutions file, 29 command-line arguments | rest ignored | no limit |
 
 Unchanged (format or game rules): 32 object classes; 7 view points, 10 gun groups, 12 slots per group, turrets
-1..6 per ship type; 1000 light types; 100 particle types; fixed body ids below 15 000, dynamic from 20 000; 480
-sectors (16 x 30 grid), 6 gates per sector; object names up to 1000 characters (longer fails the save load); script
-stack 16 384 cells; text wrapped to at most 100 lines; 5 tracked collision obstacles per ship.
+1..6 per ship type; 1000 light types; 100 particle types; fixed body ids below 20 000 (dynamic from 20 000), fixed
+scene ids below 15 000 (dynamic from 50 000); 480 sectors (16 x 30 grid), 6 gates per sector; object names up to 1000
+characters (longer fails the save load); script stack 16 384 cells; text wrapped to at most 100 lines; 5 tracked
+collision obstacles per ship.
 
 Damaged-data fixes a mod author may notice: an empty type file no longer corrupts memory; a text that references
 itself (`{page,id}` loops) stops at depth 16 instead of crashing; a truncated catalogue member or gzip header fails
@@ -78,7 +79,7 @@ Field layouts of all other type files are those of vanilla ([data_types.md](data
 x3rw ships its own `x3story`, `x3galedit` and `x3intro` (compiled with x3kc), with save-compatible release build
 ids ([savegames.md](savegames.md)). `x3config` is stock. What differs from vanilla, by topic:
 
-- **AP script fixes** (S1-S40, KC): shields counted before hull damage on hits (stations and ships); TL crew slot 1;
+- **AP script fixes** (KC): shields counted before hull damage on hits (stations and ships); TL crew slot 1;
   mission director cue fixes (default order no longer "follow", ware ejection draws then removes, rebinding a cue
   object name, percent of an empty container, start/stop of tasks); Headquarters fixes (upgrade index range, typelist
   parsing, refunds and queues of reverse engineering / recycling, loadout upgrades kept); God engine rebuild
@@ -91,13 +92,13 @@ ids ([savegames.md](savegames.md)). `x3config` is stock. What differs from vanil
 - **Both editions, MSCI and director fixes**: a failed blueprint theft costs notoriety (FL), a hired TL without a
   homebase flies home (FL), autotraders with Fight Command blacklist foe-owned sectors, Dual Convoy skips stations
   that are already invincible.
-- **FL**: the community patch's objects are the base; on top: 20 of 24 audited plot bugs of the Farnham's Legacy and
+- **FL**: the community patch's objects are the base; on top: fixes of plot bugs of the Farnham's Legacy and
   Terran plots; recovery of lost ship job scripts and of a stalled HUB escort docking; area weapons (PSG, PD, ion
   disruptor) not chosen when they would hit a friend (player ships with laser switching on); per-ship **ship mods**
-  (field `Ship.shipMods`, a key-value table; keys 1..7 = extra laser classes per weapon group) and the **shipyard
+  (a key-value table stored with each ship; keys 1..7 = extra laser classes per weapon group) and the **shipyard
   upgrade** comm dialogue that sells them; a cargo transporter hotkey ("Beam cargo aboard").
 - **Both editions**: 64 laser classes; the nearest military outpost is searched among the race's docks (new last
-  field `ownedDocks` in `Race`); carrier escorts stay aboard while the carrier docks at a station; SETA keeps the
+  field of the race class); carrier escorts stay aboard while the carrier docks at a station; SETA keeps the
   player's roll and the target camera controllable; options menu lines for x3rw's video settings and the FPS
   counter; the chase view (view mode 16386: external view 2 with camera bit 16384, on F2); controller bindings per
   device and role, axis capture, throttle inversion; ship inspection preview; load menus mark saves that cannot
@@ -108,13 +109,13 @@ A KC mod must start from x3rw's object of the edition, not from vanilla's: a van
 above and cannot load x3rw saves. Decompile the shipped object with x3kc (`x3kc decompile <object> <dir> --split
 --names auto`; the object holds no field or local names) and compile with
 `--base <that object> --target x3_src-ap|x3_src-fl` ([scripts.md](scripts.md), [savegames.md](savegames.md)).
-Checked: decompiling FL x3story 1805500000 and compiling it with `--base` on itself gives the identical object.
+A decompiled release object compiled with `--base` on itself gives the identical object.
 
 ## MSCI commands and natives
 
 Full references: x3kc's [MSCI command lists](https://github.com/DIMOSUS/x3kc/tree/main/docs) and
-[natives reference](https://github.com/DIMOSUS/x3kc/blob/main/docs/natives/README.md) (it covers the x3_src
-targets). Only what x3rw adds or changes:
+[natives reference](https://github.com/DIMOSUS/x3kc/blob/main/docs/natives/README.md) (it covers the
+`x3_src-ap` / `x3_src-fl` targets). Only what x3rw adds or changes:
 
 **New MSCI commands, FL only** (AP has none; editor texts on page 2003 inside file 9500; editor group "General Object
 Commands"). Arguments are numbers; a non-ship or missing object reads as 0 / empty and changes nothing.
@@ -165,9 +166,9 @@ The director (a KC class) behaves as in vanilla: required files from `mdfiles`, 
 refreshed, new cues created, cues missing from every file destroyed). x3rw ships a changed `x3story` and changed
 required director files (table above), whose signatures no longer match, so expect an x3rw game to be marked
 modified as soon as it starts; in a modified game unsigned mod director files load.
-Do not ship FL's `mdfiles.xml` (x3rw's lists the new `2.050 HUB Escort`); an extra director file loads without
-being listed. x3rw's MD changes are fixes in the files listed above and in the KC `Cue` class (AP S11, S21, S25,
-S32). Text form and debugging: x3kc [md.md](https://github.com/DIMOSUS/x3kc/blob/main/docs/md.md),
+Do not ship your own FL `mdfiles` (x3rw's lists the new `2.050 HUB Escort`); an extra director file loads without
+being listed. x3rw's MD changes are fixes in the files listed above and in the KC `Cue` class (AP). Text form and
+debugging: x3kc [md.md](https://github.com/DIMOSUS/x3kc/blob/main/docs/md.md),
 [debugging.md](https://github.com/DIMOSUS/x3kc/blob/main/docs/debugging.md).
 
 ## HUD and interface
@@ -189,7 +190,8 @@ S32). Text form and debugging: x3kc [md.md](https://github.com/DIMOSUS/x3kc/blob
 - **DirectX 12, no fixed function, no Direct3D 9.** The `.fx` file a material names is not read: its name (and
   technique) only selects one of x3rw's effects. The 25 lit surface effects of vanilla (argon, boron, khaak, paranid,
   split, teladi, terran, standard_lighting, xt_*, asteroid, glass and their `2s`) are drawn by one surface shader
-  with per-effect values; an **unknown effect name is drawn as standard_lighting** with a line in the log.
+  with per-effect values; a material naming an **unknown effect is not drawn**, with no log line (a vanilla mod's
+  own `.fx` makes its parts invisible; give the name `surface.remap` rows: [shaders.md](shaders.md#a-new-effect-name)).
 - Mods **cannot ship D3D9 `.fx` shaders** (in `shader\3_0` or anywhere): they are never loaded. Content shaders are
   x3rw's HLSL effects compiled to DXIL in the mod folder's `shaders\effects\`, and only the effects its
   `deployed_effects.txt` lists load; every x3rw update replaces that set. See [shaders.md](shaders.md).
