@@ -106,8 +106,8 @@ x3kc savecheck src/x3story/x3story.kcs pkg/l/x3story.obj --target x3_src-ap     
 - Create `out/` first. The compile prints `base return sites ...: N mapped, N gone, N WRONG`; any WRONG makes it
   write nothing (exit 3). `savecheck` names the method and the reason (`frame (27, 2) -> (30, 2)`: a method a
   saved task can wait in got a different frame size; `call`: a different call after a return address).
-- **The build id.** Pick one in (release, release + 0xFFFFF], for x3story 1805500000 that is 1805500001 ..
-  1806548575. x3rw's next release is at least release + 0x100000, so it can never take your id; your id is above
+- **The build id.** Pick one in (release, release + 0xFFFFF], for x3story 1806600000 that is 1806600001 ..
+  1807648575. x3rw's next release is at least release + 0x100000, so it can never take your id; your id is above
   the release, so the release's saves map into your object. Do not use x3kc's default (the current time): a later
   x3rw release could get the same id, and a save of your mod would then load unmapped into it.
 - **Rules for savegames** ([kc.md "Mods and savegames"](https://github.com/DIMOSUS/x3kc/blob/main/docs/kc.md#mods-and-savegames-x3kc-compile---base)):

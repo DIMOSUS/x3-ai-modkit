@@ -12,7 +12,7 @@ KC rules and is not repeated here).
   never load; the menus mark them "Incompatible save" and refuse them without ending the game.
 - Every later x3rw release is compiled `--base` on the one before, so saves of the root and of every release since
   load in it (remapped). Releases so far: x3story 1800000000, 1801100000, 1802200000, 1803300000, 1804400000,
-  1805500000; x3intro / x3galedit 1800000000, 1801100000, then x3intro 1804400000 and x3galedit 1805500000. A new
+  1805500000, 1806600000; x3intro / x3galedit 1800000000, 1801100000, then x3intro 1804400000 and x3galedit 1805500000. A new
   release id is at least the previous one + 0x100000; ids so far are round numbers.
 - Saves made with an x3rw development build (an id between two releases) are refused by released objects.
 

@@ -80,7 +80,7 @@ x3kc add src class HullGauge                                                 # s
 cp examples/hud_hull_gauge/HullGauge.kc src/HullGauge.kc
 ```
 
-`x3kc add` prints the class id it chose (9500 on x3rw 1805500000, the first free id at or above 9500); if it chose
+`x3kc add` prints the class id it chose (9500 on x3rw 1806600000, the first free id at or above 9500); if it chose
 another, change `= 9500` in the class line and `GAUGE` in `emulate.py`.
 
 Hook it into `src/Client.kc`: the first line of `Vbi()` and of `Restart(arg1)` (names as `--names auto` gives
@@ -107,7 +107,7 @@ x3kc cat mymod/02.cat --pack L/x3story.obj=out/x3story.obj
 Install `02.cat` and `02.dat` into `<AP>\addon_mod\`, or for a quick look start the game with `-kc out`
 ([testing.md](testing.md)). The build id rule and what it means for saves: [scripts.md](scripts.md#building-a-kc-mod).
 
-What to expect on AP x3story 1805500000:
+What to expect on AP x3story 1806600000:
 - `compile --base`: `new class 9500`, `... 0 gone, 0 WRONG`, a few strings appended: release saves load.
 - `emulate.py`: the scene is made once, `Hull 80%` then `Hull 40%` (in red) are drawn, an unchanged value within
   250 ms is not redrawn, `Reset` makes a new scene.
