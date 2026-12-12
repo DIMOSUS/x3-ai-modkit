@@ -1,0 +1,3 @@
+# x3shaderc.exe (shaders/bin) and any other executable: binary, never converted or diffed
+*.exe binary
+*.dll binary

@@ -1,0 +1,32 @@
+# game_effects.txt - the game's effect names surface.remap may name that are no effects of the
+# tree (the race surfaces surface draws, and their aliases); validateRemap checks the rows' originals against the
+# tree and this list (a misspelt original is an error)
+argon
+argon2s
+asteroid
+boron
+boron2s
+glass
+glass2s
+khaak
+khaak2s
+paranid
+paranid2s
+split
+split2s
+standard_lighting
+standard_lighting2s
+teladi
+teladi2s
+terran
+terran2s
+xt_standard_lighting
+xt_standard_lighting2s
+xt_standard_lighting_damage
+xt_standard_lighting_damage2s
+xt_terraformer
+xt_terraformer2s
+teladi_nodiff
+teladi_nodiff2s
+xenon
+xenon2s

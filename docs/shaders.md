@@ -10,11 +10,10 @@ weapon and engine effects), are meant to be open for modding. The **render shade
 tracing, shadows, SSAO, fog, bloom, TAA, tone mapping, the HUD renderer, GPU culling) stay closed. A mod changes
 content shaders; it cannot change render shaders.
 
-**Availability at `1912b4c4b`: the release ships only the compiled set** (`<mod>\shaders\effects\`: descriptions,
-DXIL, `surface.remap`, `aliases.txt`, `deployed_effects.txt`). The content-shader sources and `x3shaderc` are not part
-of the release yet; how they will be published is not decided. Until they are, a mod can only edit `surface.remap`
-of the compiled set (section 5: new effect names and material values for the existing surface shader). Sections 2,
-3 and 6 B describe the workflow for when the sources and compiler are available.
+**Availability: the content-shader sources and `x3shaderc.exe` are in this repository's [shaders/](../shaders/README.md)
+folder** (stamped with their engine commit in `shaders/build.json`); the release ships only the compiled set
+(`<mod>\shaders\effects\`). How to get DXC, compile, install and ship: [shaders/README.md](../shaders/README.md),
+which supersedes section 2 below where they differ.
 
 Related: models and their materials - [scenes.md](scenes.md); folders and the mod folder - [game_layout.md](game_layout.md);
 running the game with a mod - [testing.md](testing.md); HUD elements - [hud.md](hud.md).

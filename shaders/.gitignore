@@ -1,0 +1,6 @@
+# DXC (downloaded, README.md step 1) and the build files x3shaderc writes next to the sources
+bin/*.dll
+effects/*.desc
+effects/*.dxil
+effects/*.dep
+effects/*.tmp

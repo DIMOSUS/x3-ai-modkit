@@ -20,6 +20,7 @@ Start here, then read the document for the task at hand. Every document says whi
 | Adding an element to the HUD | [docs/hud.md](docs/hud.md) |
 | Ship, station, dock and other scenes; bodies, materials, textures | [docs/scenes.md](docs/scenes.md) |
 | Content shaders, the surface uber-shader, paint variants | [docs/shaders.md](docs/shaders.md) |
+| Compiling content shaders: their sources, `x3shaderc.exe`, DXC, installing and shipping | [shaders/README.md](shaders/README.md) |
 | Running the game with a mod, reading the log, debugging scripts | [docs/testing.md](docs/testing.md) |
 | Porting a mod made for vanilla X3 | `docs/porting_mods.md` (coming; until then: [differences_from_vanilla.md](docs/differences_from_vanilla.md), [file_system.md](docs/file_system.md#mods-for-vanilla-x3-on-this-engine), [scripts.md](docs/scripts.md#merging-a-vanilla-mods-kc-changes-into-x3rw)) |
 

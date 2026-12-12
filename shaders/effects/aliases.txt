@@ -1,0 +1,13 @@
+# aliases.txt - "<alias> = <effect>": an effect name of the game's materials drawn by another effect of the tree
+# (the race effects teladi / khaak and their aliases teladi_nodiff / xenon are drawn by surface: their rows are in surface.remap)
+adeffects2s = adeffects
+adeffects2s_transparent = adeffects_transparent
+effects2s_transparent = effects_transparent
+engine2s_transparent = engine_transparent
+nebula2s = nebula
+nebula2s_transparent = nebula_transparent
+nebulafog2s = nebulafog
+particles2s = particles
+particles2s_transparent = particles_transparent
+planet_v2s = planet_v
+planet_v2s_transparent = planet_v_transparent
