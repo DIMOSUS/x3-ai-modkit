@@ -128,7 +128,8 @@ whole stock page file ([texts_and_ids.md](texts_and_ids.md)).
 - The galaxy (sectors, gates, owners) and every object are in the save. A changed universe map (`maps\x3_universe`
   or a game start's map) affects **new games only**.
 - `maps\WareTemplate.xml` is read at every load: a change applies to stations built afterwards.
-- New sectors, gates or stations for existing saves need a script or a director cue that creates them in the game.
+- New sectors, gates or stations for existing saves need a script or a director cue that creates them in the game
+  (`load_map`: [universe.md](universe.md#5-saves-and-running-games)).
 
 ### Models, textures, shaders, settings
 

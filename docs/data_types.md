@@ -145,13 +145,15 @@ start the game on a copy of a savegame ([testing.md](testing.md)).
 **New ware.**
 1. Append a row to the TWare* table of its class (E, N, B, F, M, T): common columns only (`volume`,
    `relativeValue`, price spreads, `transportClass`, `nameTextId`, `idString`).
-2. Where it is produced and sold is decided by the scripts and maps (factory templates, station ware lists).
+2. Where it is produced and sold is decided by the scripts and maps (factory templates, station ware lists):
+   [universe.md](universe.md#4-economy). Its price comes from `relativeValue` and the price spreads there.
 
 **New factory.**
 1. Scene and bodies of the station; append a TFactories row (`sceneId`, `race`, `scaleFactor` = size, `iconId`,
    `shieldPower`, `idString`).
 2. Products and resources: add the factory to `WareTemplate.xml` (maps folder) with its product and resource wares;
-   the scripts give a factory the products of its template.
+   the scripts give a factory the products of its template ([universe.md](universe.md#4-economy)). To place it in
+   the galaxy or sell it at a shipyard, see [universe.md](universe.md#1-the-universe-map).
 3. Docks (no production) go to TDocks the same way.
 
 ## Savegames

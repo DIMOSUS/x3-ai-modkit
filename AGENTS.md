@@ -16,6 +16,7 @@ Start here, then read the document for the task at hand. Every document says whi
 | Game data tables (`TShips`, `TLaser`, ...): syntax, references between tables, limits, recipes | [docs/data_types.md](docs/data_types.md) |
 | Text pages, load order, page and id ranges in use; checking a mod's texts (`ReadText`) | [docs/texts_and_ids.md](docs/texts_and_ids.md) |
 | What a mod may change without breaking savegames | [docs/savegames.md](docs/savegames.md) |
+| Sectors, gates, the galaxy map scene (`objects/cut/00749`), jobs (NPC ships), economy (ware templates, prices); adding sectors to running games | [docs/universe.md](docs/universe.md) |
 | KC objects, MSCI scripts, Mission Director on x3rw | [docs/scripts.md](docs/scripts.md) |
 | Adding an element to the HUD | [docs/hud.md](docs/hud.md) |
 | Ship, station, dock and other scenes; bodies, materials, textures | [docs/scenes.md](docs/scenes.md) |

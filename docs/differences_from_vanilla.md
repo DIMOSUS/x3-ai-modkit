@@ -51,7 +51,7 @@ Raised or removed (the loader grows instead of failing, truncating or crashing):
 
 Unchanged (format or game rules): 32 object classes; 7 view points, 10 gun groups, 12 slots per group, turrets
 1..6 per ship type; 1000 light types; 100 particle types; fixed body ids below 20 000 (dynamic from 20 000), fixed
-scene ids below 15 000 (dynamic from 50 000); 480 sectors (16 x 30 grid), 6 gates per sector; object names up to 1000
+scene ids below 15 000 (dynamic from 50 000); 480 sectors (24 x 20 grid), 6 gates per sector; object names up to 1000
 characters (longer fails the save load); script stack 16 384 cells; text wrapped to at most 100 lines; 5 tracked
 collision obstacles per ship.
 
