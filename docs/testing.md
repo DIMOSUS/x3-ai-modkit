@@ -1,6 +1,6 @@
 # Testing a mod: running the game, the log, script debugging
 
-Describes x3rw at engine commit `1912b4c4b`. Order of work: check with the tools first (no game needed), then run
+Describes x3rw at engine commit `813587a57`. Order of work: check with the tools first (no game needed), then run
 the game on a copy of a save, then read the log.
 
 ## Checking without the game
@@ -90,17 +90,28 @@ x3kc symbolize x3rw.log --dbg D:\mymod\out                 # sidecars named <nam
 ```
 
 which gives `script dprintf HullGauge.kc:73:9 HullGauge::Draw: ...`. A sidecar is used only when its identity
-(size, crc32) is the loaded object's. For x3rw's own released object, compile the decompile with `--check`
-([scripts.md](scripts.md#getting-x3rws-kc-sources)), and rename `check.kcdbg` to `x3story.kcdbg`: the bytes are
-the same, so it symbolizes a player's log of the plain x3rw (the error above becomes
-`ScriptObject.kc:13136:25 ScriptObject::__runScript (msci=plugin.st.ex.Nat.wares:42)`).
+(size, crc32) is the loaded object's. x3rw's released objects have theirs in the package:
+`x3kc symbolize x3rw.log --dbg "<AP>\addon_mod\kcdbg"` (FL `addon2_mod\kcdbg`) symbolizes a player's log of the
+plain x3rw (the error above becomes `ScriptObject.kc:13136:25 ScriptObject::__runScript
+(msci=plugin.st.ex.Nat.wares:42)`). A package without `kcdbg\`: compile the decompile with `--check`
+([scripts.md](scripts.md#getting-x3rws-kc-sources)) and rename `check.kcdbg` to `x3story.kcdbg` (same bytes, same
+identity).
+
+**Other lines worth searching for.**
+- `mission director error: ...` / `mission director warning: ...`: a director file that did not load (with its
+  name; XML errors as `xml error (<file>): line N: ...`, counted from its `<cues>` tag) and runtime cue errors, once
+  per cue and problem ([scripts.md](scripts.md#mission-director-on-x3rw)).
+- `model warning: effect '<name>' has no row in surface.remap ...`: model parts that are invisible
+  ([shaders.md](shaders.md), section 5).
+- `x3 shaders: ...`: a shader effect that did not load or compile.
+- `Catalogue <file> cannot be read` / `... is not mounted`: a broken catalogue
+  ([file_system.md](file_system.md#the-layers)).
 
 **What the log does not show.**
 - MSCI scripts' own output: `write to log file #N` writes `log0000N.txt` into `Documents\Egosoft\X3AP` (FL
   `X3FL`), as in the original game; `write to player logbook` goes to the in-game logbook.
-- Mission Director load errors (no director node, no cues, bad XML): the KC error sink is empty, a broken file is
-  skipped silently. Check with `x3kc md asm` before the game. To see them, a KC mod can make `CueDirector.Error`
-  call `SE_Dprintf`.
+- Text ids that miss: a `ReadText<page>-<id>` placeholder shows on screen only; check texts with
+  `tools/x3texts.py check` before the game ([texts_and_ids.md](texts_and_ids.md)).
 - Why the game counts as modified: the original's `modified.txt` mechanism (x3kc msci_manual "Signature and
   modified") is unchanged.
 
@@ -112,10 +123,15 @@ into the game folder.
 
 ## Live debugging: what a player-modder has
 
-The live script tools are part of x3rw's **ScriptDebug** build, a separate build of the exe with the debugger
-compiled in. The released package (`X3AP_x3.exe`, `X3FL_x3.exe`) is the ordinary build and has none of them:
+The live script tools are part of x3rw's **ScriptDebug** build: the same game with the debugger compiled in. The
+release package ships it beside the normal exes as `X3AP_x3_scriptdebug.exe` / `X3FL_x3_scriptdebug.exe` (it runs on
+the same packed KC objects and mod folder, keys as above), with the KC objects' sidecars in `addon_mod\kcdbg\`
+(FL `addon2_mod\kcdbg\`). Start it instead of the normal exe and attach with
+`x3kc dbg --dbg "<AP>\addon_mod\kcdbg" ...` (your `-kc` object: its own sidecar beside it); the client is documented
+in x3kc [debugging.md](https://github.com/DIMOSUS/x3kc/blob/main/docs/debugging.md). Players run the normal exe,
+which pays nothing for the debugger:
 
-| Tool | ScriptDebug build | Released exe |
+| Tool | ScriptDebug exe | Normal exe |
 |---|---|---|
 | Log lines, `x3kc symbolize` | yes | yes |
 | Hitch log (`x3_gpu.log`) | yes | yes |
@@ -125,10 +141,7 @@ compiled in. The released package (`X3AP_x3.exe`, `X3FL_x3.exe`) is the ordinary
 | Hot reload of KC methods, object histories, world snapshots | yes | no |
 | Mission Director debugging (`x3kc dbg md tree / why / break`) | yes | no |
 
-At `1912b4c4b` the ScriptDebug build is not published, so a modder outside x3rw's development has the log,
-`symbolize`, the hitch log and x3kc's offline tools. The client side of the live tools is documented in x3kc
-[debugging.md](https://github.com/DIMOSUS/x3kc/blob/main/docs/debugging.md) for when such a build is available.
-Without it:
+A package older than this build has no ScriptDebug exe; then, or when the bug shows only with the normal exe:
 
 - **A hang** (the game stops, the window stops answering, the log ends): the loop is a KC or MSCI loop without a
   waiting command. Find it offline: `x3kc smoke` reports methods that hang on the emulator; run your MSCI script
@@ -151,3 +164,9 @@ Without it:
 5. Close the game; read `x3rw.log` from the top: your `kc object` line, then any `kc error` / `script assert`;
    `x3kc symbolize` it. Check `log*.txt` in the user folder for MSCI output.
 6. Load the save again with your object to see that state survives a save and load (`Client.Restart` path).
+
+**A new-game-only mod** (a replaced universe, reordered type rows, a KC object compiled without `--base`): there is
+no save to load, and x3rw's headless test stand is not part of the release. Start a new game directly with
+`-faststart 0 -noabout -skipintro -window` (game start 0; another start's index for others), let it run a few
+minutes at time acceleration (SETA) in a sector with traffic, then save, quit, start again and load that save.
+Read `x3rw.log` after each run as in step 5.

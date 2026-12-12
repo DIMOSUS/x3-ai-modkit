@@ -22,7 +22,7 @@ Start here, then read the document for the task at hand. Every document says whi
 | Content shaders, the surface uber-shader, paint variants | [docs/shaders.md](docs/shaders.md) |
 | Compiling content shaders: their sources, `x3shaderc.exe`, DXC, installing and shipping | [shaders/README.md](shaders/README.md) |
 | Running the game with a mod, reading the log, debugging scripts | [docs/testing.md](docs/testing.md) |
-| Porting a mod made for vanilla X3 | `docs/porting_mods.md` (coming; until then: [differences_from_vanilla.md](docs/differences_from_vanilla.md), [file_system.md](docs/file_system.md#mods-for-vanilla-x3-on-this-engine), [scripts.md](docs/scripts.md#merging-a-vanilla-mods-kc-changes-into-x3rw)) |
+| Porting a mod made for vanilla X3: layout, base triage, KC/MSCI/MD/text merges, saves, verification | [docs/porting_mods.md](docs/porting_mods.md) |
 
 Reference (generated from x3rw's loaders; field names, types, meanings, limits and counts, no game data):
 

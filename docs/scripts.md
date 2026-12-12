@@ -1,6 +1,6 @@
 # Scripts: KC objects, MSCI scripts, Mission Director
 
-Describes x3rw at engine commit `1912b4c4b` (KC releases: x3story 1805500000, x3galedit 1805500000, x3intro
+Describes x3rw at engine commit `813587a57` (KC releases: x3story 1805500000, x3galedit 1805500000, x3intro
 1804400000, x3config stock). The script languages themselves are documented in x3kc and not repeated here:
 
 | Topic | x3kc document |
@@ -34,7 +34,7 @@ Everything of x3rw that is game data is one catalogue pair in the mod folder: AP
 `<FL>\addon2_mod\01.cat/.dat`. It holds only what differs from the stock game (FL: stock plus the community
 patch): the KC objects `x3story`, `x3galedit`, `x3intro` (x3config is the stock one), the changed and new MSCI
 scripts, director files and text files, and the marker `x3rw/package.json` (edition, commit, object builds, member
-list with sha256). The list at `1912b4c4b` is in
+list with sha256). The list at `813587a57` is in
 [differences_from_vanilla.md](differences_from_vanilla.md#files-x3rw-changes-a-mod-that-ships-one-of-these-replaces-x3rws-version).
 Releases differ, so list the pair of the installed release; it is the truth for that release:
 
@@ -65,15 +65,17 @@ the same bytes, so it is a complete, buildable source.
 
 ```
 x3kc cat "<AP>/addon_mod/01.cat" l/x3 -o pkg                 # pkg/l/x3story.obj, x3intro.obj, x3galedit.obj
-x3kc extract "<AP>" stock                                     # the objects the vanilla game loads (x3config)
+x3kc extract "<AP>" stock --no-mod                            # the objects the vanilla game loads (x3config)
 x3kc decompile pkg/l/x3story.obj src/x3story --names auto --no-offsets --split
 x3kc compile src/x3story/x3story.kcs -o check.obj --check pkg/l/x3story.obj --target x3_src-ap   # "identical"
 ```
 
 FL: `x3kc cat "<FL>/addon2_mod/01.cat" l/x3 -o pkg` (members `addon2/L/...`, extracted to `pkg/addon2/l/`),
 `x3kc extract "<FL>" stock --addon addon2`, `--target x3_src-fl`. The `cat` pattern is a case-insensitive
-substring of the member path (`obj` would also match `...attack.object.pck`). `x3kc extract` follows the vanilla
-catalogue rule and does not read the mod folder: for x3rw's objects always take them from `addon_mod\01.cat`.
+substring of the member path (`obj` would also match `...attack.object.pck`). The x3kc commands that read a game
+(`extract`, `msci-setup`, `texts`, `wares`, `scripts`) read x3rw's mod folder on top of it by default (its
+`01.cat`.. series, loose files above; the CLI says when it found one); `--mod DIR` names another, `--no-mod` reads
+the vanilla layers only. Taking x3rw's objects straight from `addon_mod\01.cat` stays the unambiguous way.
 
 For AP x3story the decompile takes about 10 s and the compile about 5 s. The `--check` compile also writes
 `check.kcdbg`, a debug sidecar whose identity matches the shipped object (useful for
@@ -114,7 +116,11 @@ x3kc savecheck src/x3story/x3story.kcs pkg/l/x3story.obj --target x3_src-ap     
   `--base` on your first), write that stamp explicitly in the source: `var myField = 0 @0x6B9DEE99;` (your first
   release's build in hex, here 1805512345). Without it x3kc gives the field the default `#stamp`, and saves of the
   plain x3rw release would be read as if they had the field. This matters for fields added to existing classes;
-  objects of a class your mod added do not exist in older saves.
+  objects of a class your mod added do not exist in older saves. `compile --base` checks this: a new field whose
+  explicit stamp is at or below a build whose saves the base loads is refused (exit 3; `--force` overrides); an
+  unpinned new field gets a note with the exact `@0x...` to write, and the next build on that base refuses it while
+  still unpinned; a changed stamp of a base field and a `--build` below loadable saves are refused; a stamp above
+  `--build` and the default build id (base + 1) warn.
 - **What players' saves do.** A save records the object's build id. Your object loads saves of x3rw's release (and
   every release back to x3rw's save root) through the PTCH records `--base` copied. Saves made with your mod load
   only into your object or a later build compiled `--base` on it: removing the mod, or an x3rw update that replaces
@@ -154,7 +160,9 @@ x3kc decompile pkg/l/x3story.obj m/x3rw --names auto --no-offsets --split --name
 The base must be the object the mod was built on. AP's last stock object is in `addon\04.cat` (build 1510658513);
 FL mods are usually built on the community patch's `addon2\06.cat` object, else `addon2\03.cat`. The `build`
 lines of the mod's `.ptch` (decompile output) list the builds it maps saves from: its base is among the last ones.
-(`x3kc extract` gives the highest catalogue's object, which is a mod's when one is installed in `addon\`.) Then let
+(`x3kc extract` gives the highest layer's object: x3rw's or an installed mod's.) A mod built on a community patch
+may be built on an older patch release than the one installed: then triage against several bases
+([porting_mods.md](porting_mods.md)). Then let
 git do the merge, part by part (bash; Git Bash on Windows):
 
 ```
@@ -174,7 +182,7 @@ Resolve, in this order:
 3. Code conflicts: by hand, reading both sides. Expect many where the mod fixed the same stock bugs x3rw fixed.
 4. **Stamps.** Delete the `@0x...` stamp the mod's decompile put on every class and field the mod added (they carry
    the mod's old build, below x3rw's release: saves of x3rw would then be read as if they had those fields).
-   `--base` stamps them with your build. x3kc does not warn about a stale stamp.
+   `--base` stamps them with your build; `compile --base` refuses a stale one (see "Building a KC mod").
 5. **Frames.** A function line that gained `frame N` changes the method's frame size; `savecheck` reports it as
    WRONG when a saved task can wait in that method. Rewrite that change without the extra locals (or keep x3rw's
    side).
@@ -184,6 +192,12 @@ Resolve, in this order:
 
 Then compile `--base pkg/l/x3story.obj` as in "Building a KC mod", and run `x3kc smoke pkg/l/x3story.obj
 out/x3story.obj` ([testing.md](testing.md#checking-without-the-game)).
+
+Objects made by an optimizing compiler share method tails (one method jumps into another's code). The decompiler
+writes such a method as asm with the jump as `jf Class::Method + 0x1a5` and the functions with their table rows
+(`function MenuAction() row 1 frame 5 asm {`; [kc.md](https://github.com/DIMOSUS/x3kc/blob/main/docs/kc.md)); it
+compiles back, but git merges of asm are useless. For a mod with hundreds of changed methods merge per method
+instead of per line: [porting_mods.md](porting_mods.md).
 
 What to expect for an AP x3story mod with a few dozen fixes: conflicts in `@header.kc`, the pool, the PTCH file and
 the index, few in code; WRONG sites from a method whose frame the mod grew (point 5); `smoke` differences only in the
@@ -215,9 +229,8 @@ manual lists them. What differs on x3rw:
   modified, and x3rw's own unsigned scripts load: so do yours *(read from the scripts' file check; unverified in a
   running game)*.
 - **x3rw's own commands.** FL x3rw adds MSCI commands 3400-3408 (ship modifications, `get ship mod`, `set ship mod`,
-  `has ship mod`, ...). `x3kc msci-setup` builds its database from the game's catalogues and texts, not from the
-  mod folder, so the database and the x3kc command reference do not have them: at this build a script cannot be
-  assembled with them by the standard commands. See [differences_from_vanilla.md](differences_from_vanilla.md).
+  `has ship mod`, ...). `x3kc msci-setup` reads the mod folder by default, so its database has them and scripts
+  using them assemble (`--no-mod` gives the stock database). See [differences_from_vanilla.md](differences_from_vanilla.md).
 - **Logging from MSCI.** `write to log file #N` writes `log0000N.txt` into the user folder
   (`Documents\Egosoft\X3AP` / `X3FL`), as in the original; x3rw's own log does not see MSCI output
   ([testing.md](testing.md)).
@@ -233,9 +246,11 @@ Loading is the original's (x3story `CueDirector.Load`, on a new game and on ever
 
 A file must have a `<director>` root and a `<cues>` node. Its `<signature>` is checked only while the game is not
 marked modified; on x3rw it is marked (above), so edited and new unsigned files load. A cue is created when its
-game and map filters (`game="..."`, plot/noplot/custom) match. Load errors (no director node, no cues, bad XML)
-are silent: the KC error sink is empty, nothing reaches the log; run `x3kc md asm` (it checks elements,
-attributes, braces and cue references with file:line) before starting the game. Put new files at
+game and map filters (`game="..."`, plot/noplot/custom) match. Load errors go to `x3rw.log` with the file:
+`mission director error: director file '<file>': ...` (no director node, no cues, unknown elements, a file refused
+for its signature), XML errors as `xml error (<file>): line N: ...` (the line counts from the `<cues>` tag). Runtime
+cue errors are logged once per cue and problem (`mission director error: cue <name>: ...`). Still run
+`x3kc md asm` (it checks elements, attributes, braces and cue references with file:line) before starting the game. Put new files at
 `<AP>\addon_mod\director\<name>.xml`. To change a director file x3rw already ships (table above), start from x3rw's
 version (`x3kc cat ... director -o pkg`, `x3kc md dis`), not from the stock one.
 

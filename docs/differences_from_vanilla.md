@@ -1,6 +1,6 @@
 # What differs from vanilla X3
 
-Describes **x3rw at engine commit `1912b4c4b`** (2026-12-07): KC objects `x3story` and `x3galedit` build
+Describes **x3rw at engine commit `813587a57`** (2026-12-12): KC objects `x3story` and `x3galedit` build
 **1805500000**, `x3intro` build **1804400000**, `x3config` stock, in both editions. Vanilla = X3: Albion Prelude 3.3
 (AP) and X3: Farnham's Legacy 1.3 with the FL community patch (FL). Each item says what changed, what a vanilla mod
 relying on the old behaviour hits, and how to adapt. Savegame rules are in [savegames.md](savegames.md).
@@ -26,7 +26,9 @@ relying on the old behaviour hits, and how to adapt. Savegame rules are in [save
 
 Text file numbers **9500** and **9501** are x3rw's in both editions; do not use them for a mod
 ([texts_and_ids.md](texts_and_ids.md)). A text file replaces the whole file of its number and language, so a mod
-shipping `0001-L044` drops x3rw's entry 6011 (one menu label); put mod texts in a page file of their own.
+shipping `0001-L044` drops x3rw's entry 6011 (one menu label); put mod texts in a page file of their own. A text
+the player's language lacks is read in English (`-L044`) before it shows as `ReadText<page>-<id>`
+([texts_and_ids.md](texts_and_ids.md#english-fallback)).
 
 ## Engine limits
 
@@ -46,6 +48,7 @@ Raised or removed (the loader grows instead of failing, truncating or crashing):
 | 50 pending operands in one script expression | overflow | grows |
 | 32 sound voices | voices stolen | 128 voices (the save still holds 32 records) |
 | 256 lines in the resolutions file, 29 command-line arguments | rest ignored | no limit |
+| Catalogue `.dat` of 2 GB | members past 2 GB unreadable | no limit (64-bit offsets) |
 
 Unchanged (format or game rules): 32 object classes; 7 view points, 10 gun groups, 12 slots per group, turrets
 1..6 per ship type; 1000 light types; 100 particle types; fixed body ids below 20 000 (dynamic from 20 000), fixed
@@ -55,7 +58,9 @@ collision obstacles per ship.
 
 Damaged-data fixes a mod author may notice: an empty type file no longer corrupts memory; a text that references
 itself (`{page,id}` loops) stops at depth 16 instead of crashing; a truncated catalogue member or gzip header fails
-the read instead of hanging or overrunning; the exit message for a broken body or type table names the error.
+the read instead of hanging or overrunning; the exit message for a broken body or type table names the error; a
+broken catalogue is named in `x3rw.log` (a mod folder one is skipped); a save loads after a mod changed a type's
+docking-port count or a cockpit scene ([savegames.md](savegames.md#type-files-typesttxt-icontypes-)).
 
 ## Type files
 
@@ -132,8 +137,8 @@ Commands"). Arguments are numbers; a non-ship or missing object reads as 0 / emp
 | 3407 | `$ret = <RefObj> -> buy ship upgrade: group=<Var/Number>, laser class=<Var/Number>, shipyard=<Var/Ship/Station>` (1 bought, 0 no money, -1 no offer) |
 | 3408 | `$ret = get laser marker position: laser type=<laser ware>` (`[row, column]`, zero-based; row 0 = classes 0..31, row 1 = 32..63 in the two-row layout; null for a ware without a visible marker) |
 
-Do not give mod commands these ids. x3kc's `msci-setup` builds its command database from the game folder's
-catalogues, so it does not know 3400-3408 ([scripts.md](scripts.md)).
+Do not give mod commands these ids. x3kc's `msci-setup` reads x3rw's mod folder by default, so its database has
+them ([scripts.md](scripts.md#msci-scripts-on-x3rw)).
 
 **Changed MSCI behaviour**: "fits laser into turret", "turret can use laser", "get compatible laser array" take all
 64 classes; `get laser column` (1999, FL) keeps returning the flat catalogue index.
@@ -167,7 +172,8 @@ refreshed, new cues created, cues missing from every file destroyed). x3rw ships
 required director files (table above), whose signatures no longer match, so expect an x3rw game to be marked
 modified as soon as it starts; in a modified game unsigned mod director files load.
 Do not ship your own FL `mdfiles` (x3rw's lists the new `2.050 HUB Escort`); an extra director file loads without
-being listed. x3rw's MD changes are fixes in the files listed above and in the KC `Cue` class (AP). Text form and
+being listed. Unlike vanilla, load errors (with the file and XML line) and runtime cue errors go to `x3rw.log`
+([scripts.md](scripts.md#mission-director-on-x3rw)). x3rw's MD changes are fixes in the files listed above and in the KC `Cue` class (AP). Text form and
 debugging: x3kc [md.md](https://github.com/DIMOSUS/x3kc/blob/main/docs/md.md),
 [debugging.md](https://github.com/DIMOSUS/x3kc/blob/main/docs/debugging.md).
 
@@ -190,7 +196,8 @@ debugging: x3kc [md.md](https://github.com/DIMOSUS/x3kc/blob/main/docs/md.md),
 - **DirectX 12, no fixed function, no Direct3D 9.** The `.fx` file a material names is not read: its name (and
   technique) only selects one of x3rw's effects. The 25 lit surface effects of vanilla (argon, boron, khaak, paranid,
   split, teladi, terran, standard_lighting, xt_*, asteroid, glass and their `2s`) are drawn by one surface shader
-  with per-effect values; a material naming an **unknown effect is not drawn**, with no log line (a vanilla mod's
+  with per-effect values; a material naming an **unknown effect is not drawn** (`x3rw.log`: `model warning: effect
+'<name>' has no row in surface.remap ...`; a vanilla mod's
   own `.fx` makes its parts invisible; give the name `surface.remap` rows: [shaders.md](shaders.md#a-new-effect-name)).
 - Mods **cannot ship D3D9 `.fx` shaders** (in `shader\3_0` or anywhere): they are never loaded. Content shaders are
   x3rw's HLSL effects compiled to DXIL in the mod folder's `shaders\effects\`, and only the effects its

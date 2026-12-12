@@ -1,6 +1,6 @@
 # File system: where the game reads a file from
 
-Describes X3 remake (x3rw) at engine commit `1912b4c4b` (December 2026). Folders, editions and launch keys:
+Describes X3 remake (x3rw) at engine commit `813587a57` (December 2026). Folders, editions and launch keys:
 [game_layout.md](game_layout.md). `<data>` is `addon` (AP) or `addon2` (FL); `<mod>` is the mod folder (`addon_mod`,
 FL `addon2_mod`, or `-mod`).
 
@@ -29,6 +29,10 @@ Check any question of this page on a real install with [tools/x3files.py](../too
 | Textures | `dds/`, `tex/`, `textures/` | the same |
 | Sound effects, fonts | `s/`, `f/` | the same |
 | Movies, speech, soundtrack | `mov/`, `addon/mov/`, `soundtrack/` | `addon2/mov/`, `mov/`, `addon2/soundtrack/`, `soundtrack/` |
+| Load screen images (a folder listing of `*.jpg`) | `addon/loadscr/` | `addon2/loadscr/` |
+| Load screen frame (`LoadScrTOP/BOT.jpg`, `LoadScrGAMEPAD.tga`, plot images) | `L/True/` (root, outside the data folder) | the same |
+| Cutscenes | `addon/cutscenes/` | `addon2/cutscenes/` |
+| Mission Director images | `addon/director/images/` | `addon2/director/images/` |
 
   Terran Conflict's root `scripts/`, `t/`, `types/` and `director/` are not read for these kinds by either edition.
 
@@ -62,7 +66,10 @@ Catalogue series:
 - The data file is the `.cat`'s own name with `.dat`; the name written inside the `.cat` is ignored.
 - `.cat` and `.dat` files are never read from layers 2 and 3 as loose files; only the mod folder's own numbered
   series is mounted from layer 3's folder.
-- A catalogue that fails to parse at start-up ends the game. A mods-menu package that is missing is skipped.
+- A `.dat` may be larger than 2 GB.
+- A catalogue that cannot be read or has a malformed member line is named in `x3rw.log` ("Catalogue ... cannot be
+  read" / "... is not mounted"). In the game's start-up series it ends the game; in the mod folder the game goes on
+  without it. A mods-menu package that is missing is skipped.
 - A packed body `X.pbd` or `X.pbb` in a catalogue hides `X.pbd` and `X.pbb` in every earlier catalogue.
 
 The mods-menu package is chosen in the launcher's mod selection dialog, which lists `<data>\mods\*.cat` of the game
@@ -89,6 +96,10 @@ wins; the first layer with any match is done.
 - Language: the install's language id comes from `<data>/lang.dat` (`1` means 44, English; no file: 44). Within a
   layer `<name>-L<lang>.<ext>` (three digits: `0001-L044.xml`) beats `<name>.<ext>` whatever their extensions
   (`foo-L044.xml` beats `foo.pck`). This applies to every resource read, not only text pages.
+- Language and extension compete only **within** a layer. A plain `types/gamestarts.pck` in a mod catalogue hides
+  x3rw's `gamestarts-L007.xml` in `01.cat` (and every stock variant) for every language; ship a
+  `-L<lang>` name only to replace one language, and never both forms in one layer unless the language file is meant
+  to win there.
 - Contents are recognised by their bytes, not by the extension: a gzip stream is inflated, a masked gzip stream is
   unmasked and inflated, anything else is read as it is. A `.pck` may therefore hold plain XML.
 
@@ -104,6 +115,8 @@ from a layer takes the place of the game folder's file of the same full name (ex
 - Mission Director: the files named in `<data>/director/mdfiles.txt` (read as a resource, from any layer) plus every
   `*.xml`/`*.pck` the listing of `<data>/director` shows. A director file only inside a game catalogue loads only
   when `mdfiles.txt` names it. Signatures and the "modified" state: [scripts.md](scripts.md).
+- Load screen images: every `*.jpg` the listing of `<data>/loadscr` shows; an image only inside a game catalogue is
+  never shown. A mod adds or replaces them loose or in its mod folder catalogue.
 - Text pages are loaded by number, not by listing: `<data>/t/<NNNN>` with the language rule. Which numbers load and
   when: [texts_and_ids.md](texts_and_ids.md).
 - To replace a stock script, use the stock file's exact name and extension (`foo.pck`; its content may be plain XML).
@@ -115,10 +128,11 @@ from a layer takes the place of the game folder's file of the same full name (ex
 
 | Kind | Mod folder, loose | Mod folder catalogue | `-overlay` | Game folder loose / fake patch |
 |---|---|---|---|---|
-| Type files, text pages, maps | yes | yes | yes | yes |
+| Type files, text pages, maps, cutscenes, director images | yes | yes | yes | yes |
+| Load screen images (`loadscr`) | yes | yes | yes | loose: yes; in a game catalogue: no (listing) |
 | MSCI scripts, director files | yes | yes | yes | loose: yes; in a game catalogue: see listings above |
 | KC objects | FL: `<mod>\L\<name>.obj`; AP: no (`L/` is outside the data folder) | yes | yes | yes |
-| Bodies, scenes, textures, sounds | no (outside the data folder) | yes | yes | yes |
+| Bodies, scenes, textures, sounds, `L/True/` images | no (outside the data folder) | yes | yes | yes |
 | Movies, speech, soundtrack | an existing file only | an existing file only | an existing file only | yes |
 | Shaders | `<mod>\shaders` only (compiled), or `-shaders` | no | no | no |
 | `x3rw.ini` | `<mod>\x3rw.ini` only, or `-settings` | no | no | no |
@@ -126,7 +140,9 @@ from a layer takes the place of the game folder's file of the same full name (ex
 
 - `-kc` replaces a KC object above every other layer.
 - Movies, speech and soundtrack: the game first checks that the file exists in the game folder or its catalogues,
-  then reads it through the layers. A layer can replace an existing file but cannot add a new one.
+  then reads it through the layers. A layer can replace an existing file but cannot add a new one: a **new** movie
+  or soundtrack file goes loose into the game folder (`<data>\mov\`, `soundtrack\` / FL `addon2\soundtrack\`), as in
+  vanilla; say so in the install notes.
 - The `shader/` members of the game's catalogues are not used by x3rw (it renders with its own shader set).
 - Saves, control profiles and screenshots are in the user folder, never in a layer.
 
@@ -153,6 +169,9 @@ from a layer takes the place of the game folder's file of the same full name (ex
   `<mod>\01.cat`: the KC objects, some stock scripts and director files) is silently overridden by x3rw's version.
   Check with `x3files.py diff` and `x3files.py which <path>`; what x3rw changes:
   [differences_from_vanilla.md](differences_from_vanilla.md).
+- Moving a fake patch's files into a mod folder catalogue changes what loads: scripts and director files there are
+  listed, so a director file the vanilla mod shipped but `mdfiles.txt` did not name (dormant in vanilla) starts
+  running. Drop such files, or keep them out of the listing. Whole procedure: [porting_mods.md](porting_mods.md).
 
 ## Installing a mod
 

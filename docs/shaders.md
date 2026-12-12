@@ -1,6 +1,6 @@
 # Content shaders
 
-Describes x3rw at engine build `1912b4c4b` (December 2026). Shader files of another build can differ: compare the
+Describes x3rw at engine build `813587a57` (December 2026). Shader files of another build can differ: compare the
 names below with the sources your build ships before acting on them.
 
 x3rw renders with DirectX 12 (shader model 6.6, compiled by DXC). Its shaders are written in an **effect language**:
@@ -12,8 +12,8 @@ content shaders; it cannot change render shaders.
 
 **Availability: the content-shader sources and `x3shaderc.exe` are in this repository's [shaders/](../shaders/README.md)
 folder** (stamped with their engine commit in `shaders/build.json`); the release ships only the compiled set
-(`<mod>\shaders\effects\`). How to get DXC, compile, install and ship: [shaders/README.md](../shaders/README.md),
-which supersedes section 2 below where they differ.
+(`<mod>\shaders\effects\`). How to get DXC, compile, install and ship: [shaders/README.md](../shaders/README.md)
+(summary in section 2).
 
 Related: models and their materials - [scenes.md](scenes.md); folders and the mod folder - [game_layout.md](game_layout.md);
 running the game with a mod - [testing.md](testing.md); HUD elements - [hud.md](hud.md).
@@ -31,7 +31,7 @@ Source tree layout: `shaders\common\*.hlsli` (shared headers), `shaders\effects\
 | `effects/nebula.*`, `nebulafog.hlsl`, `stardust.hlsl` | sector background, nebula fog, space dust |
 | `effects/particles.*`, `effects_transparent.hlsl`, `effects.hlsli`, `engine_transparent.hlsl`, `engine.hlsli` | particles, weapon effects and bullets, engine glows |
 | `effects/adeffects.*` | the original's `adeffects` materials: a textured overlay with the colour matrix, prelit |
-| `effects/gui2d.*` | compiled and loaded, but the game draws `gui2d` materials (HUD panels, menus, monitor frames) with the closed HUD renderer: editing these files changes nothing on screen in build `1912b4c4b` |
+| `effects/gui2d.*` | compiled and loaded, but the game draws `gui2d` materials (HUD panels, menus, monitor frames) with the closed HUD renderer: editing these files changes nothing on screen in build `813587a57` |
 | `effects/z_only.hlsl` | depth-only draws (`Z_Only_Alpha`, `Z_Only_Fast`) |
 | `effects/example_*.hlsl` | language examples; the game does not load them |
 | `common/x3.hlsli` (the prelude) and the three it includes: `x3_samplers.hlsli`, `x3_states.hlsli`, `x3_meshlets.hlsli` | the renderer interface every effect compiles against (section 3) |
@@ -52,75 +52,36 @@ or makes it disagree with the ray-traced reflections and GI. Edit effect files; 
 
 ## 2. Workflow
 
-### Tools
+The tools, commands and steps are in [shaders/README.md](../shaders/README.md); this is the summary.
 
-- `x3shaderc.exe`: the offline compiler. It uses the game's own effect front-end, so it writes exactly the files the
-  game reads. It must come from the same release as the game exe: a compiled description carries a policy hash, and
-  the game refuses descriptions of another policy ("compiled with a different source/entry policy").
-- `dxcompiler.dll` (DirectX Shader Compiler; `dxil.dll` next to it). x3shaderc and the game look for it next to their
-  exe, else in the newest installed Windows 10/11 SDK (`Windows Kits\10\bin\10.*\x64`). The build described used DXC
-  1.9.
-
-```
-x3shaderc --root <tree>                 compile what is out of date; prints built / FAILED lines and DXC messages
-x3shaderc --root <tree> --check         compile nothing; exit 1 when anything is stale or does not compile
-x3shaderc --root <tree> --pipelines     every pipeline each pass can need, and the total
-x3shaderc --root <tree> --emit <effect> the HLSL the front-end generates for the effect's entries
-x3shaderc --root <tree> --deploy <dir>  after a clean compile: copy what the game reads to <dir>\effects
-x3shaderc --root <tree> -v              also list up-to-date variants and warnings
-```
-
-`<tree>` is a folder with `common\` and `effects\`. The compiled files are written next to the sources
-(`effects\<effect>.desc`, `effects\<effect>.<variant>.abi3.dxil`, with `.dep` manifests). A file is rebuilt only when
-something recorded in its manifest changed. A compile error leaves the previous compiled files in place.
-
-### Where the game reads compiled shaders
-
-The game reads one compiled set: `<game>\addon_mod\shaders\effects\` (AP) or `<game>\addon2_mod\shaders\effects\`
-(FL), or `<folder>\shaders\effects\` when started with `-mod <folder>`. It holds `<effect>.desc`,
-`<effect>.<variant>.abi3.dxil`, `aliases.txt`, `surface.remap` and `deployed_effects.txt`. The game loads exactly the
-effects `deployed_effects.txt` lists; a variant that is not there is an error, never compiled on the fly.
-
-### Iterating: hot reload
-
-`X3AP_x3.exe -shaders <tree>` (or `X3FL_x3.exe`, or the environment variable `X3_SHADERS_DIR`) makes the game read
-the source tree instead of the compiled set. It compiles stale shaders when they are first needed and watches the
-tree: after a save (150 ms of quiet) it rebuilds the changed descriptions and the variants already in use and swaps
-the pipelines between frames. An edit of `surface.remap` makes the renderer look up its materials again. The folder must contain
-`effects\`, else the game stops with a message box.
-
-- Compile errors during hot reload go to the debugger output (`OutputDebugString`, visible in DebugView), not to the
-  game's log; the previous shader stays in use. Run `x3shaderc --root <tree>` to see them.
-- Remap table errors go to `%TEMP%\x3_gpu.log` (lines starting `x3 remap:`). A material whose effect name is
-  unknown (section 5) is skipped without a line.
-- In build `1912b4c4b` Develop mode serves only effects whose `.hlsl` is in the tree ("cannot read
-  effects/x3post.hlsl"). A tree made of the open sources alone therefore lacks the render effects. If your release
-  does not say that `-shaders` accepts the open tree, iterate with x3shaderc and install the compiled files (below).
-
-### Installing a changed shader
-
-1. Compile: `x3shaderc --root <tree>` must end with `0 failed, 0 stale`.
-2. Deploy into an empty staging folder, never straight into the game: `x3shaderc --root <tree> --deploy <staging>`.
-   `deployed_effects.txt` lists the effects whose sources are in the tree, so a tree without the closed sources
-   produces a list without them; copied over the game's list, it would drop the render effects.
-3. Back up the game's `shaders\effects\`, then copy from `<staging>\effects\` only the changed effects:
-   `<effect>.desc` and every `<effect>.*.abi3.dxil` (for `surface.hlsli`: `surface.*` and `surface_transparent.*`), and
-   `surface.remap` if you changed it. Copy `deployed_effects.txt` only for a new effect, as the old list plus its name.
-4. Start the game on a copy of a savegame ([testing.md](testing.md)).
-
-A game update replaces the shader set: reinstall shader mods after an update, recompiled with the new release's
-sources and x3shaderc.
-
-### Shipping a shader mod; conflicts
-
-- Ship the compiled files of the changed effects (step 3) and the source change as a patch against the release's
-  open sources (`git diff` / `diff -u`), so it can be merged and recompiled for another release.
-- An effect is compiled whole: two mods that change the same effect (both edit `surface.hlsli`, for example) overwrite
-  each other's files; the one installed last wins completely. They can be combined only by merging the source patches
-  and compiling once.
-- `surface.remap` is one file: mods that add rows must ship their rows separately and append them; a mod that ships
-  the whole table replaces everyone else's rows.
-- Mods that change different effects coexist when both were compiled from the same release's sources.
+- **Tools**: `shaders/bin/x3shaderc.exe` (the game's own effect front-end, so it writes exactly the files the game
+  reads) and DXC (`dxcompiler.dll` + `dxil.dll` of the release `shaders/build.json` names, put into `shaders/bin/`).
+  The compiler must be of the player's build: a description records a policy hash, and the game refuses one of
+  another policy ("compiled with a different source/entry policy").
+- **Iterate with hot reload**: `X3AP_x3.exe -shaders "<modkit>\shaders"` (FL `X3FL_x3.exe`, or `X3_SHADERS_DIR`)
+  compiles the content effects from the tree when first needed, takes every effect without a source there (the
+  closed render effects) from the installed set, and rebuilds and swaps changed effects about 150 ms after a save; a
+  `surface.remap` edit re-resolves the materials. It needs `dxcompiler.dll`/`dxil.dll` next to the game exe (or a
+  Windows SDK). Compile errors keep the previous shader and go to `x3rw.log` (`x3 shaders: <effect>.<entry>: ...`).
+- **Compile**: `shaders\bin\x3shaderc.exe --root shaders` must end with `0 failed, 0 stale`; it then validates
+  `surface.remap` as the game does (`effects/surface.remap:<line>: error: ...`, exit 1). `--check`, `-v`,
+  `--pipelines`, `--emit <effect>` as in the README.
+- **Install**: `x3shaderc --root shaders --deploy "<game>\addon_mod\shaders" --effects surface,surface_transparent`
+  (FL `addon2_mod`). Into an existing set it replaces only the named effects and keeps the rest, closed render
+  effects included, on `deployed_effects.txt`. Name every effect a change reaches (`surface.hlsli` -> `surface` and
+  `surface_transparent`; a `common\` header -> every effect including it). Without `--effects` it deploys every
+  content effect plus `aliases.txt` and `surface.remap`.
+- **Where the game reads**: one compiled set, `<game>\addon_mod\shaders\effects\` (FL `addon2_mod`, or
+  `<folder>\shaders\effects\` with `-mod <folder>`): `<effect>.desc`, `<effect>.<variant>.abi3.dxil`, `aliases.txt`,
+  `surface.remap`, `deployed_effects.txt`. It loads exactly the listed effects and never compiles without `-shaders`.
+  An effect it cannot load (other build's compiler, damaged or missing file) is not drawn and is logged:
+  `x3 shaders: effect <name> not loaded: <why>`.
+- **Ship**: per changed effect its `.desc` and every `.abi3.dxil`; never `deployed_effects.txt` (a new effect: tell
+  the player to add its name as a line); remap rows as rows to append, never the whole table; the source change as a
+  patch against `shaders/`. Two mods changing the same effect overwrite each other (last installed wins the whole
+  effect); they combine only by merging sources and compiling once. Mods changing different effects coexist.
+- **Updates**: an x3rw release replaces the whole stock set, `surface.remap` included: recompile and reinstall shader
+  mods (and reapply remap rows) with that release's `shaders/`.
 
 ## 3. The effect language
 
@@ -260,7 +221,7 @@ Put new constructs under the same guard. After adding lines inside a guarded fil
 
 ### Rules
 
-- **Pipelines are fixed per effect.** Every pipeline is built at start (`Precache`, the default): build `1912b4c4b`
+- **Pipelines are fixed per effect.** Every pipeline is built at start (`Precache`, the default): build `813587a57`
   enumerates 118, 105 of them precached. A new selection value, state or target set is a new pipeline; one the start
   did not build is created during play (a hitch). `--pipelines` shows the count: keep it unchanged for content changes.
 - **Variation is data.** Branch on material values with `[branch] if (g_Flag)` (uniform per draw: no new variant, and
@@ -357,11 +318,13 @@ One row per original effect and technique:
 - Lookup: original + technique, original + `*`, original + `DEFAULT`, then the same for the alias's effect, then
   `* <technique>`, `* *`. The `*` rows only serve names the game already accepts: a material's effect name is used
   at all only when a row names it as its original or the shader set has an effect of that name. Any other name
-  (a vanilla mod's own `.fx`, a typo) is **not drawn**, with no log line.
+  (a vanilla mod's own `.fx`, a typo) is **not drawn**; `x3rw.log` says so once per name:
+  `model warning: effect '<name>' has no row in surface.remap and no effect of its own: ...`.
 - A row's effect is the opaque one; a blended material uses its `_transparent` twin.
 - A row whose original is not an effect of the tree must name an original listed in `game_effects.txt` (checked when
   the game reads a source tree; the compiled set does not carry that list). Errors: `surface.remap:<line>: error: ...`.
-- `x3shaderc` does not check the table; the game does when it reads it.
+- `x3shaderc` checks the table after every clean compile and refuses to deploy a wrong one; the game checks it
+  again when it reads it (lines `x3 remap:` in `%TEMP%\x3_gpu.log`).
 
 To add a flag or constant: declare it in the `material` block with a default that changes nothing, branch on it in
 the code, set it in the rows that need it (section 2) or feed it from a material parameter (section 3).
@@ -424,4 +387,4 @@ it differently, for example as an index into a few paint colours; then set `g_Co
 or the albedo is also hue-rotated. Model nodes flagged to disable colour variation get neither.
 
 A per-ship or per-owner paint selection other than hue and saturation (a paint index saved with the ship, a mask
-texture per ship) has no data path in build `1912b4c4b`.
+texture per ship) has no data path in build `813587a57`.

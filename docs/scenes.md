@@ -1,6 +1,6 @@
 # Scenes and models: what the engine does with them
 
-Describes x3rw at engine commit `1912b4c4b` (AP and FL, unless a line says otherwise). The behaviour below is the
+Describes x3rw at engine commit `813587a57` (AP and FL, unless a line says otherwise). The behaviour below is the
 engine's; a line marked *(inferred)* follows from it but was not traced end to end, and nothing here has been
 observed in the game yet (section 19).
 
@@ -250,6 +250,8 @@ The chase camera is new in x3rw. It uses only the ship's radius and needs nothin
   - it sits at the view-point node's `SCTYPE_COCKPIT` record 0 × node size, rotated by the node;
   - it looks along the view node's rotation; the component's direction is not used;
   - a view node without a cockpit component falls back to the outside view.
+- **Changing a cockpit scene** is save-safe: when a save's cockpit parts do not match the current scene, the player's
+  cockpit is rebuilt from the scene on load.
 
 ## 9. Lights in scenes
 
@@ -268,7 +270,7 @@ A port is a scene part whose body is an `SDTYPE_ANIMATED` dummy with any `ANIMAT
 
 - **Port number**: the type's ports are numbered in build order: file order, depth first through dummy
   sub-scenes. Scripts and saves address ports by that number. Changing the order of ports in a used type changes
-  which port is which; changing their count makes saves that hold an object of the type fail to load
+  which port is which. Changing their count keeps saves loading, but existing objects get no working added ports
   ([savegames.md](savegames.md#type-files-typesttxt-icontypes-)).
 - **Approach nodes** come from the port dummy's sub-scene:
 
@@ -385,7 +387,7 @@ Bodies keep the original material records. x3rw maps them onto its own shaders; 
   - The MAT6 technique number is ignored.
   - `g_CullMode = 1` makes the material two-sided (the `…2s` variant).
 - **Unknown effect name** (no `surface.remap` row names it and the shader set has no effect of that name): the
-  part is **not drawn**, and no log line names it. Use only stock effect names, or give the new name remap rows
+  part is **not drawn**; `x3rw.log` names the effect once (`model warning: effect '<name>' ...`). Use only stock effect names, or give the new name remap rows
   ([shaders.md, "A new effect name"](shaders.md#a-new-effect-name)).
 - **Parameters**:
   - a parameter the stock effect does not declare is dropped silently;
@@ -507,9 +509,10 @@ Bodies keep the original material records. x3rw maps them onto its own shaders; 
      dummy record with its own sub-scene containing approach parts 535 / 10495 / 10496.
   2. The approach runs along the part's −Z unless tilt flags are set.
   3. Append it after the existing ports, so their numbers stay.
-- **Saves**: adding or removing a port changes the type's port count, and a save that holds an object of that type
-  then fails to load (the game ends; [savegames.md](savegames.md)). Add ports to a new type (an appended row with
-  its own scene), or state that the mod needs a new game.
+- **Saves**: a changed port count still loads. On objects that exist in the save, added ports stay empty and
+  nothing docks there, and removed ports are dropped with their state ([savegames.md](savegames.md)); only objects
+  created afterwards have the new ports. When existing stations must get them, add a new type (an appended row with
+  its own scene) or state that the mod needs a new game.
 
 ### 17.4 Replace a station model
 
@@ -518,8 +521,7 @@ Bodies keep the original material records. x3rw maps them onto its own shaders; 
    the root, with +Y pointing where tubes should leave.
 3. Give the bodies a LOD 1 that is a good collision hull (docks collide on LOD 1), or set the `BodyData` collision
    column.
-4. **Saves**: the port count must stay the same, or saves holding such a station fail to load (17.3). With the same
-   count the save loads, but an existing station keeps the node tree saved with it (its parts, their bodies by name,
+4. **Saves**: the save loads; with another port count an existing station has only its old ports working (17.3). An existing station keeps the node tree saved with it (its parts, their bodies by name,
    positions and part indices): a changed body file shows on it, a changed scene layout only on stations created
    afterwards *(inferred from the save format)*.
 
