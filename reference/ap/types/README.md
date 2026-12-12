@@ -1,6 +1,6 @@
 # Type files of AP
 
-Generated from x3rw's loaders (engine commit 1912b4c4b, edition AP). Do not edit by hand. Folder: `addon/types/`.
+Generated from x3rw's loaders (engine commit 813587a57, edition AP). Do not edit by hand. Folder: `addon/types/`.
 
 ## T* tables (one row per type of an object class)
 

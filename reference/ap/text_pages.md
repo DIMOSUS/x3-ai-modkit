@@ -1,6 +1,6 @@
 # Text pages of AP
 
-Generated from the installed game and x3rw's text files (engine commit 1912b4c4b, edition AP). Do not edit by hand. Ids and counts only; no text.
+Generated from the installed game and x3rw's text files (engine commit 813587a57, edition AP). Do not edit by hand. Ids and counts only; no text.
 
 Stock = the installation's stock catalogues and loose `addon/t` files. x3rw = text ids that x3rw ships and the stock game does not have (new pages, or new ids on a stock page). Page = the page id after the game folds the 3xxxxx form (see docs/texts_and_ids.md). Ids = in the language with the most ids.
 

@@ -1,6 +1,6 @@
 # TDocksWrecks (AP)
 
-Generated from x3rw's loader (engine commit 1912b4c4b, edition AP). Do not edit by hand.
+Generated from x3rw's loader (engine commit 813587a57, edition AP). Do not edit by hand.
 
 Object class 29 `DockWreck` (`SSTYPE_DOCKWRECK`). File `addon/types/TDocksWrecks.txt` or `.pck`.
 

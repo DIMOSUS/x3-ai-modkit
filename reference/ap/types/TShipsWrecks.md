@@ -1,6 +1,6 @@
 # TShipsWrecks (AP)
 
-Generated from x3rw's loader (engine commit 1912b4c4b, edition AP). Do not edit by hand.
+Generated from x3rw's loader (engine commit 813587a57, edition AP). Do not edit by hand.
 
 Object class 31 `ShipWreck` (`SSTYPE_SHIPWRECK`). File `addon/types/TShipsWrecks.txt` or `.pck`.
 

@@ -1,6 +1,6 @@
 # TCockpits (AP)
 
-Generated from x3rw's loader (engine commit 1912b4c4b, edition AP). Do not edit by hand.
+Generated from x3rw's loader (engine commit 813587a57, edition AP). Do not edit by hand.
 
 Object class 25 `Cockpit` (`SSTYPE_COCKPIT`). File `addon/types/TCockpits.txt` or `.pck`.
 

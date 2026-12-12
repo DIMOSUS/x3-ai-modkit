@@ -1,6 +1,6 @@
 # TPlanets (FL)
 
-Generated from x3rw's loader (engine commit 1912b4c4b, edition FL). Do not edit by hand.
+Generated from x3rw's loader (engine commit 813587a57, edition FL). Do not edit by hand.
 
 Object class 4 `Planet` (`SSTYPE_PLANET`). File `addon2/types/TPlanets.txt` or `.pck`.
 

@@ -1,10 +1,10 @@
 {
-  "engine_commit": "7dd98feafe49b3102c6edb8ad2c80ffbc5800772",
-  "engine_commit_date": "2026-12-12T20:06:40+02:00",
-  "render_backend_commit": "c17e02a47fb7191a10682d7f540a4e159b36ef1a",
+  "engine_commit": "813587a5767116c8240d818f3263f487ae72ead2",
+  "engine_commit_date": "2026-12-12T21:38:12+02:00",
+  "render_backend_commit": "59c669b0f9da32f15c8196ad56b5debd3db90f52",
   "dxcompiler": "1.9.5184 (21d28f72)",
   "x3shaderc_bytes": 644608,
-  "x3shaderc_sha256": "dd1e40e9e69cb9bf33414315be7f5a20f915e3854cba5d67cc3cf96decbe5317",
+  "x3shaderc_sha256": "fd69b275df67eb590620f48f6861338109fa92bde844ba968b002476f8f42611",
   "effects": [
     "adeffects",
     "adeffects_transparent",

@@ -1,6 +1,6 @@
 # TMissiles (AP)
 
-Generated from x3rw's loader (engine commit 1912b4c4b, edition AP). Do not edit by hand.
+Generated from x3rw's loader (engine commit 813587a57, edition AP). Do not edit by hand.
 
 Object class 10 `Missile` (`SSTYPE_MISSILE`). File `addon/types/TMissiles.txt` or `.pck`.
 
