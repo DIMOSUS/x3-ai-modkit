@@ -113,10 +113,45 @@ From the code, per edition in `reference/<ed>/types.json` (`limits`):
 - Object classes are fixed (32); a mod cannot add a class or a T* table.
 - Effects ids up to 65535; particle types 100; light types 1000.
 
+## Checking tables
+
+[tools/x3validate.py](../tools/x3validate.py) reads the tables the game reads (the layers of
+[x3files.py](../tools/x3files.py): mod folder, `--install`, ...) with the engine's syntax and checks them before the
+game runs. Exit code 1 when there is an error; `--json` for agents.
+
+```
+python tools/x3validate.py "<game>" --mod "<mod folder>"                                  the mod's tables
+python tools/x3validate.py "<game>" --install "<mod in game layout>"                      a vanilla-style install
+python tools/x3validate.py "<game>" --mod "<mod folder>" --base-mod "<previous release>"  rows of the last release kept
+python tools/x3validate.py "<game>" --baseline                                            the stock tables' own findings
+python tools/x3types.py "<game>" --mod "<mod folder>" TShips --rows                        what the reader takes per row
+```
+
+- **syntax**: a value that is not a number (the table stops there), fewer rows than the header's count, values after
+  the last row, unknown enum names, text after a number.
+- **layout**: a file version other than the stock file's; TShips view points, gun groups and slots above 7, 10, 12.
+- **identity**: an empty or repeated `idString` in a table; more than 32767 rows.
+- **stock-rows**: a stock row no longer at its index with its `idString` (inserted, removed or reordered rows).
+  **base-rows** (`--base-mod`): the same for every row of the mod's previous version, so players' saves of that
+  version keep loading ([savegames.md](savegames.md#type-files-typesttxt-icontypes-)). `--base-mod` takes the place of
+  `--mod` (or of the `--install` folders when there is no `--mod`).
+- **references**: TLaser `bulletType`, TBullets `fragmentType` and ammunition ware, TShips `maxShieldType`,
+  `turretCockpit[n]`, `wareListIndex`; `WareLists` id strings; laser classes 0..63 (a decimal set holds 0..31 only:
+  write 32..63 in `0x` hex), a laser no ship or turret takes; missile classes and masks; effect ids and particle
+  types.
+- **files**: a body or scene column whose file (`objects\<name>`) no layer has.
+- **texts**: a `nameTextId` that does not resolve in a playable language (error), its description `nameTextId + 1`
+  (warning), with the load order of [x3texts.py](../tools/x3texts.py).
+
+The stock tables have oddities of their own (cockpit scenes under the wrong race folder, bodies that were never
+shipped, missing descriptions, mask bits without a missile). They are reported as baseline, counted but never an
+error. Files the game folder holds loose count as stock: check a vanilla-style mod with `--install`, not copied in.
+
 ## Recipes
 
-Always: append rows, keep the file version, write the new texts ([texts_and_ids.md](texts_and_ids.md)), then
-start the game on a copy of a savegame ([testing.md](testing.md)).
+Always: append rows, keep the file version, write the new texts ([texts_and_ids.md](texts_and_ids.md)), run
+`x3validate.py` ([Checking tables](#checking-tables)), then start the game on a copy of a savegame
+([testing.md](testing.md)).
 
 **New ship.**
 1. Model and scene (body files, the `_scene` with turret parts); add their components to `Components`.

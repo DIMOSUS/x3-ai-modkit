@@ -13,7 +13,7 @@ Start here, then read the document for the task at hand. Every document says whi
 | What is installed where, editions, the mod folder, launch keys, settings, the log | [docs/game_layout.md](docs/game_layout.md) |
 | Where the game reads a file from; catalogues (`.cat/.dat`), `.pck`; installing a mod's files | [docs/file_system.md](docs/file_system.md) |
 | What differs from vanilla X3 (files x3rw changes, limits, new commands and natives, rendering) | [docs/differences_from_vanilla.md](docs/differences_from_vanilla.md) |
-| Game data tables (`TShips`, `TLaser`, ...): syntax, references between tables, limits, recipes | [docs/data_types.md](docs/data_types.md) |
+| Game data tables (`TShips`, `TLaser`, ...): syntax, references between tables, limits, recipes; checking them (`x3validate.py`) | [docs/data_types.md](docs/data_types.md) |
 | Text pages, load order, page and id ranges in use; checking a mod's texts (`ReadText`) | [docs/texts_and_ids.md](docs/texts_and_ids.md) |
 | What a mod may change without breaking savegames | [docs/savegames.md](docs/savegames.md) |
 | Sectors, gates, the galaxy map scene (`objects/cut/00749`), jobs (NPC ships), economy (ware templates, prices); adding sectors to running games | [docs/universe.md](docs/universe.md) |
@@ -51,6 +51,8 @@ Examples:
 - [tools/](tools/README.md): this repository's own tools. `x3files.py` tells which file the game reads for a path,
   lists what a mod folder overrides and extracts the effective files. `x3texts.py` loads the text pages as the game
   does, shows where a text comes from and checks a mod for text references that do not resolve (`ReadText`).
+  `x3types.py` reads the type files as the engine does; `x3validate.py` checks a mod's type tables (syntax,
+  references, files, texts, rows kept at their index for savegames).
 
 ## Rules
 

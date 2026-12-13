@@ -156,6 +156,8 @@ Tell players which kind of mod they install: a KC or type-row mod ties their sav
 ## Checks before release
 
 - `x3kc compile --base ...` must end with `0 WRONG` and exit 0 (exit 3: nothing written, saves would break).
+- `tools/x3validate.py <game> --mod <mod> --base-mod <previous release>` without errors: no stock row and no row of
+  the previous release moved or removed ([data_types.md](data_types.md#checking-tables)).
 - Load in the game ([testing.md](testing.md)): a copy of a save made with the x3rw release under the mod, and a copy
   of a save made with the mod's previous version. Fly, open the menus the mod touches, save, load that save again.
 - Review the stamps of every field and global the mod added since its first version.

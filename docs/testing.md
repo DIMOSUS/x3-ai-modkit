@@ -17,6 +17,13 @@ All of these run on x3kc alone ([checking.md](https://github.com/DIMOSUS/x3kc/bl
 | MSCI script | `x3kc msci new` / `msci build` / `msci check-types`; `kcmsci.Msci(vm, db).run_text([...])` runs it through the game's own interpreter | assembler errors, types, logic |
 | Mission Director | `x3kc md asm <file.xmd>` | unknown elements and attributes, braces, cue references, with file:line |
 
+Type tables and texts, with this repository's [tools](../tools/README.md):
+
+| What | Command | Catches |
+|---|---|---|
+| Type tables | `python tools/x3validate.py <game> --mod <mod> [--base-mod <previous release>]` | values that shift or stop a table, broken references between tables, missing bodies and scenes, name texts, moved or removed rows (savegames) |
+| Texts | `python tools/x3texts.py <game> --mod <mod> check` | text references that do not resolve, files never loaded or shadowed |
+
 `smoke` compares outcomes, so expect differences exactly in the methods you changed. The emulator has no
 universe and draws nothing: B3D, SA and X2 natives answer 0 unless your test supplies them. Run the emulator and
 `smoke` against x3rw's object, not a stock one.

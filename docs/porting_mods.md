@@ -101,7 +101,9 @@ x3rw's; if the mod changed it, merge the mod's change into x3rw's/the patch's cu
 ## 7. Verify
 
 - Tools first: `compile` without errors, `savecheck`, `smoke <x3rw object> <port object>` (expect differences only
-  in methods the mod changed; read every callee change), `md asm`, `x3texts.py check`, `x3files.py diff`.
+  in methods the mod changed; read every callee change), `md asm`, `x3texts.py check`, `x3validate.py` (type
+  tables: `--install <mod> --mod <port>`; a later port release with `--base-mod <previous port>`), `x3files.py
+  diff`.
 - In the game ([testing.md](testing.md)): a new game (`-faststart 0`) or a copy of a save, at least ten minutes with
   SETA in sectors the mod touches, save, quit, load. In `x3rw.log`: no `kc error`, no `mission director error`, no
   `model warning`, no `Catalogue` lines; on screen: no `ReadText` placeholders in menus the mod changes, the mod's

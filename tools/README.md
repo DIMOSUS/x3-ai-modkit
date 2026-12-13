@@ -32,6 +32,39 @@ python tools/x3files.py "<game folder>" --edition fl diff
 - As a module: `GameFS(game, edition, mod_dir, overlay, kc, mods, lang, installed)`; `.layers`, `.resolve(path)`,
   `.listdir(folder)`, `.glob(pattern)`, `.mod_diff()`, `Hit.read()`.
 
+## x3types.py: the type files as the engine reads them
+
+Reads a `T*` table (and `WareLists`) with the engine's syntax and the column layout of
+`reference/<ap|fl>/types.json` ([docs/data_types.md](../docs/data_types.md)): a stream of `;`-ended values, `/`
+comments, records over any number of lines, decimal, `0x` hex and `%` binary integers, version-gated columns and
+the TShips view-point and gun-group blocks. Rows come back with field names.
+
+```
+python tools/x3types.py "<game folder>"                       every table: the file read, version, count, rows read
+python tools/x3types.py "<game folder>" --mod "<mod>" TShips --rows --json
+```
+
+- Problems are those of the engine's reader: where it stops, rows missing against the header's count, values after
+  the last row, unknown enum names.
+- As a module: `read_table(fs, "TShips")` (an `x3files.GameFS`), `parse_table(text, name, edition)`,
+  `read_ware_lists(fs)`; a `Table` has `.version`, `.count`, `.rows`, `.problems`; a `Row` is a dict of fields
+  with `.index`, `.line`, `.id_string`.
+
+## x3validate.py: checking a mod's type tables
+
+Checks the tables the game reads with a mod: syntax and layout, unique `idString`s, stock rows (and with
+`--base-mod` the previous release's rows) kept at their index, references between tables, laser and missile
+classes, body and scene files, name texts. The stock tables' own oddities are reported as baseline, never as
+errors ([docs/data_types.md](../docs/data_types.md#checking-tables)).
+
+```
+python tools/x3validate.py "<game folder>" --mod "<mod folder>"
+python tools/x3validate.py "<game folder>" --install "<mod in game layout>" --base-mod "<previous release>" --json
+```
+
+- Severity error or warning; exit code 1 when there is an error. `--baseline` lists the stock findings.
+- As a module: `validate(fs, base_fs=None)` gives a dict of tables, findings, baseline and counts.
+
 ## x3texts.py: text pages and text references
 
 Loads the text pages as the game does, over the same layers and options as `x3files.py` (`--mod`, `--overlay`,

@@ -42,6 +42,7 @@ import xml.parsers.expat
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import x3files  # noqa: E402
+import x3types  # noqa: E402
 
 __all__ = ["Texts", "TextFile", "load_order", "fold_page", "unescape", "expand_references", "text_references",
            "preview", "collect_references", "text_languages"]
@@ -117,10 +118,6 @@ MSCI_TEXT_COMMANDS_BY_EDITION = {
 MD_TEXT_PAIRS = (("pageid", "textid"), ("pageid", "titleid"), ("group_page_id", "group_text_id"),
                  ("transactionpage", "transactionid"))
 MD_REFERENCE = re.compile(r"\{\s*(\d+)\s*,\s*(\d+)\s*\}")
-TYPE_TABLES = ("TBullets", "TBackgrounds", "TSuns", "TPlanets", "TDocks", "TFactories", "TCockpits", "TLaser",
-               "TShields", "TMissiles", "TWareE", "TWareN", "TWareB", "TWareF", "TWareM", "TWareT", "TAsteroids",
-               "TGates", "TSpecial", "TShips", "TDebris", "TDocksWrecks", "TFactoriesWrecks", "TShipsWrecks")
-TYPE_NAME_COLUMN = 6
 
 
 def atol(text):
@@ -732,28 +729,14 @@ def scan_types(fs):
     """Type files' name texts (nameTextId: page 17 from id 1000, page 35 below) and descriptions (nameTextId + 1 on
     page 17, read by the scripts): references."""
     refs = []
-    for table in TYPE_TABLES:
-        res = fs.resolve("%s/types/%s.txt" % (fs.data, table))
-        if not res.winner:
+    for table in x3types.table_names(fs.edition):
+        t = x3types.read_table(fs, table)
+        if t is None:
             continue
-        orig = origin(fs, res.winner.layer)
-        text = res.winner.read().decode("latin-1")
-        row = -1
-        for line in text.splitlines():
-            line = line.split("/", 1)[0]
-            values = [v.strip() for v in line.split(";")]
-            if len(values) < 3:
-                continue
-            if row < 0:  # the header: version;count;
-                row = 0
-                if len(values) <= 3:
-                    continue
-            if len(values) <= TYPE_NAME_COLUMN + 1:
-                continue
-            name_id = atol(values[TYPE_NAME_COLUMN])
-            id_string = next((v for v in reversed(values) if v), "")
-            where = "%s (%s) row %d %s" % (table, res.winner.layer.label, row, id_string)
-            row += 1
+        orig = origin(fs, t.source.layer)
+        for row in t.rows:
+            name_id = row.get("nameTextId", 0)
+            where = "%s (%s) row %d %s" % (table, t.source.layer.label, row.index, row.id_string)
             if name_id <= 0:
                 continue
             page = TYPE_NAME_PAGE if name_id >= TYPE_NAME_LOW_LIMIT else TYPE_NAME_PAGE_LOW
