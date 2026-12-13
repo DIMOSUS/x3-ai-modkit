@@ -26,6 +26,7 @@ Command line (Python 3.8+, standard library only):
     x3validate.py GAME [--edition ap|fl] [--mod DIR] [--install DIR]... [--base-mod DIR] [--baseline] [--json]
 """
 import argparse
+import copy
 import json
 import os
 import sys
@@ -363,6 +364,14 @@ def _texts(fs):
             for l in x3texts.text_languages(fs)]
 
 
+def without_mod(fs):
+    """The same game without the mod's layers (the game's files and x3rw's package): the baseline's view, so that a
+    text or file the mod breaks is not taken for a fault of the stock game."""
+    base = copy.copy(fs)
+    base.layers = [l for l in fs.layers if x3texts.origin(fs, l) != "mod"]
+    return base
+
+
 def validate(fs, base_fs=None):
     """{edition, tables, findings, baseline, counts}: the check of the effective tables of `fs` (x3files.GameFS);
     base_fs: the layers with the mod's previous version."""
@@ -375,7 +384,8 @@ def validate(fs, base_fs=None):
         moved = {(f.table, f.row) for f in found if f.check == "stock-rows"}
         found += [f for f in compare_rows(effective_context(base_fs), eff, "previous version's", "base-rows")
                   if (f.table, f.row) not in moved]
-    baseline_keys = {f.key() for f in check_context(fs, stock, texts)}
+    stock_fs = without_mod(fs)
+    baseline_keys = {f.key() for f in check_context(stock_fs, stock, _texts(stock_fs))}
     findings, baseline = [], []
     for f in found:
         t = eff.tables.get(f.table)
