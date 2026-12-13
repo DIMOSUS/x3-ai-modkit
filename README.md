@@ -1,14 +1,84 @@
 # x3-ai-modkit
 
-Knowledge and tools for modding **X3 remake (x3rw)** (X3: Albion Prelude and X3: Farnham's Legacy on the rewritten
-engine), written so that an AI agent given this repository can make global modifications of the game at once:
-add ships and weapons, change the economy and the universe, write scripts and missions, extend the HUD, repaint
-models, or port a mod made for vanilla X3.
+**An SDK whose first user is an AI agent.** Give this repository to a coding agent (Claude Code, Codex or similar)
+together with your copy of the game, describe the mod you want in plain words, and the agent does the technical
+work: data tables, scripts, missions, texts, models, shaders, packaging and checks.
 
-Give the repository to your agent and point it at [AGENTS.md](AGENTS.md). People can read the same documents in
-[docs/](docs/).
+It is made for **X3 Engine Rewrite (x3rw)**: X3: Albion Prelude and X3: Farnham's Legacy on a rewritten 64-bit
+DirectX 12 engine. Because the engine was rebuilt from source, everything here comes from the engine itself, not
+from forum folklore: the data formats are generated from the game's own loaders, and the tools reproduce what the
+game really reads.
 
-Related tools: [x3kc](https://github.com/DIMOSUS/x3kc) (scripts), [x3model](https://github.com/DIMOSUS/x3model)
-(models and scenes), [x3wcx](https://github.com/DIMOSUS/x3wcx) (catalogues in Total Commander).
+## What you can ask for
 
-The repository contains no files of the game. X3 is a trademark of Egosoft.
+Examples of requests an agent can take from start to finish with this kit:
+
+- *"Make all M3 fighters 20 % faster and their shields weaker, and keep the balance between races."*
+- *"Add a new laser that only Split M6 ships can mount, sold at Split equipment docks, with names in English and
+  Russian."*
+- *"Add a hull integrity gauge to the HUD next to the speed indicator."*
+- *"Add a new sector between Argon Prime and Home of Light with a shipyard and a trading station."*
+- *"Give Teladi stations a darker paint scheme."*
+- *"This old mod crashes on x3rw: port it."* The kit has a step-by-step porting playbook.
+- *"Some ship names show `ReadText` in my mod: find and fix every broken text."*
+
+How independent the agent can be, judging by the tools and docs here (not by measured runs):
+
+| Task | Agent autonomy |
+|---|---|
+| Ship, weapon and equipment balance; new wares; economy | very high |
+| New sectors, jobs, NPC behaviour, Mission Director missions, new KC game logic, HUD elements, materials | high |
+| Porting old global mods | medium to high (see the [porting playbook](docs/porting_mods.md)) |
+| New high-quality 3D models | low to medium: the agent places and wires models, an artist makes them |
+
+## What is inside
+
+- **[AGENTS.md](AGENTS.md)**: the agent's entry point. One short map that sends it to the one document a task
+  needs, so economy work does not load shader docs into its context.
+- **[docs/](docs/)**: how the game works, written for an agent that must act on it. It covers the game layout and
+  file read order, data tables, texts, savegames, scripts (KC, MSCI, Mission Director), the HUD, scenes and models,
+  shaders, the universe map, jobs and the economy, testing, and porting mods.
+- **[reference/](reference/)**: every `T*` data table of both editions, field by field (index, type, meaning,
+  version, references, limits), plus every text page. Generated from the engine's loaders for each release and
+  stamped with its commit; machine-readable JSON included.
+- **[tools/](tools/README.md)**: command-line tools with `--json` output for agents.
+  - `x3files.py`: which file the game really reads for a path, across catalogues, loose files, the mod folder and
+    installed mods; what a mod overrides; extraction.
+  - `x3texts.py`: text checks as the game resolves them: unresolved references from scripts, missions and tables,
+    missing translations, id collisions, the text files that never load, previews in every language.
+  - `x3types.py` / `x3validate.py`: one parser for the data tables, and a validator for counts, cross-table
+    references, limits, unique ids and save-safe edits.
+- **[shaders/](shaders/README.md)**: the open content shaders and their compiler. Change how ships and stations are
+  painted and lit, compile, and ship the result in your mod.
+- **[examples/](examples/)**: a working HUD element with an emulator test, and a paint variant for the surface
+  shader.
+
+Related tools, used by the docs:
+- [x3kc](https://github.com/DIMOSUS/x3kc): KC decompiler and compiler (with savegame-compatibility checks), MSCI and
+  Mission Director as text, a script VM emulator to test changes without the game, and the script debugger client.
+- [x3model](https://github.com/DIMOSUS/x3model): models and scenes to FBX and back.
+- [x3wcx](https://github.com/DIMOSUS/x3wcx): catalogues in Total Commander.
+
+## How an agent checks its own work
+
+1. **Static checks**: the data tables (`x3validate.py`), texts (`x3texts.py`), what overrides what (`x3files.py`),
+   and KC compiled with savegame checks (`x3kc compile --base`).
+2. **Without the game**: x3kc's emulator runs the game's script VM. The HUD example tests that its element is built
+   once, updates on change and survives a save load.
+3. **In the game**: the game reports Mission Director, XML, effect and catalogue errors in `x3rw.log`. The script
+   debugger builds of the game add breakpoints, stepping and a profiler for KC, MSCI and Mission Director.
+
+The kit was tested by porting a large global mod (ComboMod for Farnham's Legacy) with nothing but these documents and
+tools. Every gap that test found went into the docs, the tools or the engine.
+
+## Getting started (no programming needed)
+
+1. Install X3 Engine Rewrite over your X3: Albion Prelude and/or Farnham's Legacy.
+2. Install a coding agent (for example Claude Code or Codex) and Python 3.8 or newer.
+3. Clone this repository and [x3kc](https://github.com/DIMOSUS/x3kc) next to each other.
+4. Open the agent in this folder and tell it where your game is, for example: *"My game is in
+   D:\Games\X3 Terran Conflict. Read AGENTS.md, then add ..."*
+5. Ask the agent to work on a copy of your saves and to show you what it changed before you install the mod.
+
+The repository contains no game files: the tools read your installation. X3, Albion Prelude and Farnham's Legacy are
+trademarks of Egosoft; this is a fan project, not affiliated with Egosoft.
