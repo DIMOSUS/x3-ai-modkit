@@ -78,6 +78,37 @@ Related tools, used by the docs:
 3. **In the game**: the game reports Mission Director, XML, effect and catalogue errors in `x3rw.log`. The script
    debugger builds of the game add breakpoints, stepping and a profiler for KC, MSCI and Mission Director.
 
+## Script debugging and profiling in the running game
+
+Every release of X3 Engine Rewrite ships a second executable per edition, `X3AP_x3_scriptdebug.exe` /
+`X3FL_x3_scriptdebug.exe`. It is the same game with a live script debugger built in. It plays and saves like the
+normal one, only slower. Next to it, the release ships each KC object's debug info (`addon_mod\kcdbg\`, FL
+`addon2_mod\kcdbg\`): class, method, field and local variable names and line tables, a PDB for the game's scripts.
+[x3kc dbg](https://github.com/DIMOSUS/x3kc/blob/main/docs/debugging.md) connects to the running game from the command
+line, so a person or an agent can drive it:
+
+- **Breakpoints** by `File.kc:line`, `Class::Method`, function or address. They can be conditional (any KC expression
+  evaluated in the hit frame), stop on the Nth hit or only for one object, and fire once. **Tracepoints** log values
+  and go on without stopping.
+- **Line-by-line stepping** (over, into, out), the call stack of every task, locals, fields and globals, and KC
+  expressions or whole blocks evaluated in the stopped frame.
+- **Watchpoints** on fields, globals, array or table elements and whole containers, and recorded **change histories**
+  of an object, captured while the game runs on.
+- **MSCI scripts**: breakpoints on the line numbers of the in-game script editor, the script's variables and stack.
+- **Mission Director**: the live cue tree with states and instances, breakpoints on a cue's activation or on one
+  condition or action, cue variables, and **why** a waiting cue does not fire, with each condition evaluated
+  read-only.
+- **Script profiler**: time per method, native, MSCI script, task or object, frame series, folded stacks and
+  speedscope flame graphs.
+- **Hang watchdog**: a script that runs too long without waiting is logged with its stack, and can be stopped and
+  inspected.
+- **Hot reload**: changed KC methods are compiled and swapped into the running game, with no restart.
+- **Snapshots and diffs** of the whole script world (objects, globals, containers, tasks) to see what an action
+  changed.
+
+The normal executable keeps a crash and script-error log. `x3kc symbolize` turns its raw script locations into
+`File.kc:line` with the same debug info.
+
 The kit was tested by porting a large global mod (ComboMod for Farnham's Legacy) with nothing but these documents and
 tools. Every gap that test found went into the docs, the tools or the engine.
 
