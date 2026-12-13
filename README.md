@@ -69,6 +69,22 @@ Related tools, used by the docs:
 - [x3model](https://github.com/DIMOSUS/x3model): models and scenes to FBX and back.
 - [x3wcx](https://github.com/DIMOSUS/x3wcx): catalogues in Total Commander.
 
+## What the engine adds for mods
+
+Limits and failures of the original engine that X3 Engine Rewrite removes:
+
+- **64 laser compatibility classes** instead of 32. Ship and turret masks are 64 bits, so a mod can add weapon
+  classes that fit only the ships it chooses; the weapon menu shows the extra classes in a second row.
+- **Saves survive changed scenes**: a mod may change a ship's or station's docking ports or a cockpit scene, and
+  existing savegames still load.
+- **Mod catalogues larger than 2 GB** load.
+- **Missing translations fall back to English** instead of showing `ReadText`.
+- **Errors are reported, not swallowed**: Mission Director load and runtime errors, XML errors with line numbers,
+  unknown effect names and broken catalogues all go to `x3rw.log`.
+- **Open content shaders** that a mod can change and ship.
+
+Details: [docs/differences_from_vanilla.md](docs/differences_from_vanilla.md).
+
 ## How an agent checks its own work
 
 1. **Static checks**: the data tables (`x3validate.py`), texts (`x3texts.py`), what overrides what (`x3files.py`),
