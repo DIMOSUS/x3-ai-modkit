@@ -14,13 +14,23 @@ game really reads.
 Examples of requests an agent can take from start to finish with this kit:
 
 - *"Make all M3 fighters 20 % faster and their shields weaker, and keep the balance between races."*
-- *"Add a new laser that only Split M6 ships can mount, sold at Split equipment docks, with names in English and
-  Russian."*
+- *"Add a new laser that only Split M6 ships can mount, sold at Split equipment docks, with its name in every
+  language of the game."*
 - *"Add a hull integrity gauge to the HUD next to the speed indicator."*
 - *"Add a new sector between Argon Prime and Home of Light with a shipyard and a trading station."*
 - *"Give Teladi stations a darker paint scheme."*
 - *"This old mod crashes on x3rw: port it."* The kit has a step-by-step porting playbook.
 - *"Some ship names show `ReadText` in my mod: find and fix every broken text."*
+
+And a request on the scale of a whole mod:
+
+> *"Add an independent corporation that buys damaged ships, repairs them at its own shipyards and sells them on.
+> Create several stations and a trading fleet for it, and a story chain in which the player gets to know it. Keep
+> existing savegames working, and add texts in every language of the game."*
+
+The kit gives the agent what such a request needs: new wares and stations in the data tables, sectors and jobs on
+the universe map, the corporation's logic in KC or MSCI, the story as Mission Director cues, texts in every
+language, the rules for adding all of it to a running game, and the checks for each part.
 
 How independent the agent can be, judging by the tools and docs here (not by measured runs):
 
