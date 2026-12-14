@@ -1,6 +1,6 @@
 # Scripts: KC objects, MSCI scripts, Mission Director
 
-Describes x3rw at engine commit `f6e33559a` (KC releases: x3story 1806600000, x3galedit 1805500000, x3intro
+Describes x3rw at engine commit `2ea28521b` (KC releases: x3story 1807700000, x3galedit 1805500000, x3intro
 1804400000, x3config stock). The script languages themselves are documented in x3kc and not repeated here:
 
 | Topic | x3kc document |
@@ -34,7 +34,7 @@ Everything of x3rw that is game data is one catalogue pair in the mod folder: AP
 `<FL>\addon2_mod\01.cat/.dat`. It holds only what differs from the stock game (FL: stock plus the community
 patch): the KC objects `x3story`, `x3galedit`, `x3intro` (x3config is the stock one), the changed and new MSCI
 scripts, director files and text files, and the marker `x3rw/package.json` (edition, commit, object builds, member
-list with sha256). The list at `f6e33559a` is in
+list with sha256). The list at `2ea28521b` is in
 [differences_from_vanilla.md](differences_from_vanilla.md#files-x3rw-changes-a-mod-that-ships-one-of-these-replaces-x3rws-version).
 Releases differ, so list the pair of the installed release; it is the truth for that release:
 

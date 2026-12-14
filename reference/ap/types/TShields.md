@@ -1,6 +1,6 @@
 # TShields (AP)
 
-Generated from x3rw's loader (engine commit f6e33559a, edition AP). Do not edit by hand.
+Generated from x3rw's loader (engine commit 2ea28521b, edition AP). Do not edit by hand.
 
 Object class 9 `Shield` (`SSTYPE_SHIELD`). File `addon/types/TShields.txt` or `.pck`.
 

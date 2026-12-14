@@ -1,6 +1,6 @@
 # Adding an element to the HUD
 
-Describes x3rw at engine commit `f6e33559a` (AP and FL, x3story release 1806600000). The way scripts draw in 2D is
+Describes x3rw at engine commit `2ea28521b` (AP and FL, x3story release 1807700000). The way scripts draw in 2D is
 documented in x3kc [docs/screen.md](https://github.com/DIMOSUS/x3kc/blob/main/docs/screen.md): read it first; this
 page says what is different on x3rw and walks through a complete example.
 

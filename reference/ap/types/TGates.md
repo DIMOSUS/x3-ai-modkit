@@ -1,6 +1,6 @@
 # TGates (AP)
 
-Generated from x3rw's loader (engine commit f6e33559a, edition AP). Do not edit by hand.
+Generated from x3rw's loader (engine commit 2ea28521b, edition AP). Do not edit by hand.
 
 Object class 18 `Warpgate` (`SSTYPE_WARPGATE`). File `addon/types/TGates.txt` or `.pck`.
 

@@ -1,6 +1,6 @@
 # Scenes and models: what the engine does with them
 
-Describes x3rw at engine commit `f6e33559a` (AP and FL, unless a line says otherwise). The behaviour below is the
+Describes x3rw at engine commit `2ea28521b` (AP and FL, unless a line says otherwise). The behaviour below is the
 engine's; a line marked *(inferred)* follows from it but was not traced end to end, and nothing here has been
 observed in the game yet (section 19).
 

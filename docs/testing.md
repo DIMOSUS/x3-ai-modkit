@@ -1,6 +1,6 @@
 # Testing a mod: running the game, the log, script debugging
 
-Describes x3rw at engine commit `f6e33559a`. Order of work: check with the tools first (no game needed), then run
+Describes x3rw at engine commit `2ea28521b`. Order of work: check with the tools first (no game needed), then run
 the game on a copy of a save, then read the log.
 
 ## Checking without the game

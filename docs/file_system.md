@@ -1,6 +1,6 @@
 # File system: where the game reads a file from
 
-Describes X3 remake (x3rw) at engine commit `f6e33559a` (December 2026). Folders, editions and launch keys:
+Describes X3 remake (x3rw) at engine commit `2ea28521b` (December 2026). Folders, editions and launch keys:
 [game_layout.md](game_layout.md). `<data>` is `addon` (AP) or `addon2` (FL); `<mod>` is the mod folder (`addon_mod`,
 FL `addon2_mod`, or `-mod`).
 

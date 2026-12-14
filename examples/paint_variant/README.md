@@ -1,6 +1,6 @@
 # Paint variant through the surface shader
 
-For x3rw engine commit `f6e33559a`. Explained in [docs/shaders.md](../../docs/shaders.md), section 6 B. Needs the
+For x3rw engine commit `2ea28521b`. Explained in [docs/shaders.md](../../docs/shaders.md), section 6 B. Needs the
 content-shader sources and `x3shaderc`, which the release does not ship yet (docs/shaders.md, "Availability").
 
 | File | Apply to the open shader sources |

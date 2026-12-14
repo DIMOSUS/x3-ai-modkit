@@ -1,6 +1,6 @@
 # What differs from vanilla X3
 
-Describes **x3rw at engine commit `f6e33559a`** (2026-12-12): KC objects `x3story` build **1806600000**, `x3galedit` build **1805500000**, `x3intro` build **1804400000**, `x3config` stock, in both editions. Vanilla = X3: Albion Prelude 3.3
+Describes **x3rw at engine commit `2ea28521b`** (2026-12-14): KC objects `x3story` build **1807700000**, `x3galedit` build **1805500000**, `x3intro` build **1804400000**, `x3config` stock, in both editions. Vanilla = X3: Albion Prelude 3.3
 (AP) and X3: Farnham's Legacy 1.3 with the FL community patch (FL). Each item says what changed, what a vanilla mod
 relying on the old behaviour hits, and how to adapt. Savegame rules are in [savegames.md](savegames.md).
 

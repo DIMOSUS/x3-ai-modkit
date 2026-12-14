@@ -1,6 +1,6 @@
 # Game data tables (type files)
 
-Describes x3rw at engine commit `f6e33559a` (AP and FL). The per-column reference is generated from the engine's own
+Describes x3rw at engine commit `2ea28521b` (AP and FL). The per-column reference is generated from the engine's own
 loader: [reference/ap/types/](../reference/ap/types/README.md), [reference/fl/types/](../reference/fl/types/README.md),
 machine-readable in `reference/<ap|fl>/types.json`. This page explains how to read and write the tables; the
 reference tells you what each column is.

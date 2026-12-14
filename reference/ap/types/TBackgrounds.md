@@ -1,6 +1,6 @@
 # TBackgrounds (AP)
 
-Generated from x3rw's loader (engine commit f6e33559a, edition AP). Do not edit by hand.
+Generated from x3rw's loader (engine commit 2ea28521b, edition AP). Do not edit by hand.
 
 Object class 2 `Background` (`SSTYPE_BACKGROUND`). File `addon/types/TBackgrounds.txt` or `.pck`.
 
