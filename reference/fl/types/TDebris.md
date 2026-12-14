@@ -1,6 +1,6 @@
 # TDebris (FL)
 
-Generated from x3rw's loader (engine commit c6c320928, edition FL). Do not edit by hand.
+Generated from x3rw's loader (engine commit 66238bcd6, edition FL). Do not edit by hand.
 
 Object class 28 `Debris` (`SSTYPE_DEBRIS`). File `addon2/types/TDebris.txt` or `.pck`.
 

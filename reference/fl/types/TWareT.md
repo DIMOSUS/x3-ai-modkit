@@ -1,6 +1,6 @@
 # TWareT (FL)
 
-Generated from x3rw's loader (engine commit c6c320928, edition FL). Do not edit by hand.
+Generated from x3rw's loader (engine commit 66238bcd6, edition FL). Do not edit by hand.
 
 Object class 16 `WareTech` (`SSTYPE_W_TECH`). File `addon2/types/TWareT.txt` or `.pck`.
 

@@ -1,6 +1,6 @@
 # TDocksWrecks (FL)
 
-Generated from x3rw's loader (engine commit c6c320928, edition FL). Do not edit by hand.
+Generated from x3rw's loader (engine commit 66238bcd6, edition FL). Do not edit by hand.
 
 Object class 29 `DockWreck` (`SSTYPE_DOCKWRECK`). File `addon2/types/TDocksWrecks.txt` or `.pck`.
 

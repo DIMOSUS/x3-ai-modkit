@@ -1,6 +1,6 @@
 # TWareN (FL)
 
-Generated from x3rw's loader (engine commit c6c320928, edition FL). Do not edit by hand.
+Generated from x3rw's loader (engine commit 66238bcd6, edition FL). Do not edit by hand.
 
 Object class 12 `WareNatural` (`SSTYPE_W_NATURAL`). File `addon2/types/TWareN.txt` or `.pck`.
 

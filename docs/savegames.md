@@ -1,6 +1,6 @@
 # Savegames and mods
 
-Describes **x3rw at engine commit `c6c320928`**: KC releases `x3story` 1807700000, `x3galedit` 1805500000, `x3intro`
+Describes **x3rw at engine commit `66238bcd6`**: KC releases `x3story` 1807700000, `x3galedit` 1805500000, `x3intro`
 1804400000, both editions. What a mod may change without breaking existing saves of x3rw, what breaks them, and
 what uninstalling does. Tools: [x3kc](https://github.com/DIMOSUS/x3kc) (`compile --base`, `savecheck`; its
 [docs/kc.md](https://github.com/DIMOSUS/x3kc/blob/main/docs/kc.md) "Mods and savegames" is the reference for the
