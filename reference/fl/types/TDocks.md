@@ -1,6 +1,6 @@
 # TDocks (FL)
 
-Generated from x3rw's loader (engine commit 2ea28521b, edition FL). Do not edit by hand.
+Generated from x3rw's loader (engine commit c6c320928, edition FL). Do not edit by hand.
 
 Object class 5 `Dock` (`SSTYPE_DOCK`). File `addon2/types/TDocks.txt` or `.pck`.
 

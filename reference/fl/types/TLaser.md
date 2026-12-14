@@ -1,6 +1,6 @@
 # TLaser (FL)
 
-Generated from x3rw's loader (engine commit 2ea28521b, edition FL). Do not edit by hand.
+Generated from x3rw's loader (engine commit c6c320928, edition FL). Do not edit by hand.
 
 Object class 8 `Laser` (`SSTYPE_LASER`). File `addon2/types/TLaser.txt` or `.pck`.
 

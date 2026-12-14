@@ -1,6 +1,6 @@
 # Universe: sectors, gates, galaxy map, jobs, economy
 
-Describes x3rw at engine commit `2ea28521b` (KC `x3story` 1807700000), AP and FL unless a line says otherwise.
+Describes x3rw at engine commit `c6c320928` (KC `x3story` 1807700000), AP and FL unless a line says otherwise.
 Rules come from the engine and the KC sources (`Galaxy`, `JobManager`, `GodEngine`, `Factory`, the galaxy map
 code); a line marked *(inferred)* was not traced in code. Where a file is read from:
 [file_system.md](file_system.md). `<data>` is `addon` (AP) or `addon2` (FL).

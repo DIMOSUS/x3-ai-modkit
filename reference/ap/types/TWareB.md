@@ -1,6 +1,6 @@
 # TWareB (AP)
 
-Generated from x3rw's loader (engine commit 2ea28521b, edition AP). Do not edit by hand.
+Generated from x3rw's loader (engine commit c6c320928, edition AP). Do not edit by hand.
 
 Object class 13 `WareBio` (`SSTYPE_W_BIO`). File `addon/types/TWareB.txt` or `.pck`.
 

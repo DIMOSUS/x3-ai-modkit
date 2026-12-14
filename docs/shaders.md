@@ -1,6 +1,6 @@
 # Content shaders
 
-Describes x3rw at engine build `2ea28521b` (December 2026). Shader files of another build can differ: compare the
+Describes x3rw at engine build `c6c320928` (December 2026). Shader files of another build can differ: compare the
 names below with the sources your build ships before acting on them.
 
 x3rw renders with DirectX 12 (shader model 6.6, compiled by DXC). Its shaders are written in an **effect language**:
@@ -31,7 +31,7 @@ Source tree layout: `shaders\common\*.hlsli` (shared headers), `shaders\effects\
 | `effects/nebula.*`, `nebulafog.hlsl`, `stardust.hlsl` | sector background, nebula fog, space dust |
 | `effects/particles.*`, `effects_transparent.hlsl`, `effects.hlsli`, `engine_transparent.hlsl`, `engine.hlsli` | particles, weapon effects and bullets, engine glows |
 | `effects/adeffects.*` | the original's `adeffects` materials: a textured overlay with the colour matrix, prelit |
-| `effects/gui2d.*` | compiled and loaded, but the game draws `gui2d` materials (HUD panels, menus, monitor frames) with the closed HUD renderer: editing these files changes nothing on screen in build `2ea28521b` |
+| `effects/gui2d.*` | compiled and loaded, but the game draws `gui2d` materials (HUD panels, menus, monitor frames) with the closed HUD renderer: editing these files changes nothing on screen in build `c6c320928` |
 | `effects/z_only.hlsl` | depth-only draws (`Z_Only_Alpha`, `Z_Only_Fast`) |
 | `effects/example_*.hlsl` | language examples; the game does not load them |
 | `common/x3.hlsli` (the prelude) and the three it includes: `x3_samplers.hlsli`, `x3_states.hlsli`, `x3_meshlets.hlsli` | the renderer interface every effect compiles against (section 3) |
@@ -221,7 +221,7 @@ Put new constructs under the same guard. After adding lines inside a guarded fil
 
 ### Rules
 
-- **Pipelines are fixed per effect.** Every pipeline is built at start (`Precache`, the default): build `2ea28521b`
+- **Pipelines are fixed per effect.** Every pipeline is built at start (`Precache`, the default): build `c6c320928`
   enumerates 118, 105 of them precached. A new selection value, state or target set is a new pipeline; one the start
   did not build is created during play (a hitch). `--pipelines` shows the count: keep it unchanged for content changes.
 - **Variation is data.** Branch on material values with `[branch] if (g_Flag)` (uniform per draw: no new variant, and
@@ -387,4 +387,4 @@ it differently, for example as an index into a few paint colours; then set `g_Co
 or the albedo is also hue-rotated. Model nodes flagged to disable colour variation get neither.
 
 A per-ship or per-owner paint selection other than hue and saturation (a paint index saved with the ship, a mask
-texture per ship) has no data path in build `2ea28521b`.
+texture per ship) has no data path in build `c6c320928`.

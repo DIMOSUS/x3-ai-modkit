@@ -1,6 +1,6 @@
 # Game layout: editions, install, launch keys, settings, log
 
-Describes X3 remake (x3rw) at engine commit `2ea28521b` (December 2026). Where a file is read from, and in
+Describes X3 remake (x3rw) at engine commit `c6c320928` (December 2026). Where a file is read from, and in
 what order, is [file_system.md](file_system.md).
 
 ## Editions

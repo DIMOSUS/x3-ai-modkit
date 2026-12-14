@@ -1,6 +1,6 @@
 # Texts, pages and ID ranges
 
-Describes x3rw at engine commit `2ea28521b` (AP and FL). Page-by-page counts of the stock game and of x3rw:
+Describes x3rw at engine commit `c6c320928` (AP and FL). Page-by-page counts of the stock game and of x3rw:
 [reference/ap/text_pages.md](../reference/ap/text_pages.md), [reference/fl/text_pages.md](../reference/fl/text_pages.md)
 (ids and counts only).
 
@@ -102,7 +102,7 @@ python tools/x3texts.py "<game>" check --scope stock,x3rw         the baseline: 
 - A mod's own `x3story.obj` is replaced by x3rw's: text files that only the mod's KC object loaded are never loaded
   on x3rw. Load them from a setup script (`load text`) or MD `<load_text>`.
 
-## Ranges in use (engine commit 2ea28521b)
+## Ranges in use (engine commit c6c320928)
 
 Counted from the installed stock games (AP: `addon/01..04.cat` + stock loose files; FL: `addon2/01..06.cat`, i.e.
 with the community patch, + loose) and from x3rw's own text files:

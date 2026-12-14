@@ -1,6 +1,6 @@
 # TWareM (AP)
 
-Generated from x3rw's loader (engine commit 2ea28521b, edition AP). Do not edit by hand.
+Generated from x3rw's loader (engine commit c6c320928, edition AP). Do not edit by hand.
 
 Object class 15 `WareMinerals` (`SSTYPE_W_MINERALS`). File `addon/types/TWareM.txt` or `.pck`.
 

@@ -1,6 +1,6 @@
 # TWareF (AP)
 
-Generated from x3rw's loader (engine commit 2ea28521b, edition AP). Do not edit by hand.
+Generated from x3rw's loader (engine commit c6c320928, edition AP). Do not edit by hand.
 
 Object class 14 `WareFood` (`SSTYPE_W_FOOD`). File `addon/types/TWareF.txt` or `.pck`.
 

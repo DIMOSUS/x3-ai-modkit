@@ -1,6 +1,6 @@
 # Text pages of FL
 
-Generated from the installed game and x3rw's text files (engine commit 2ea28521b, edition FL). Do not edit by hand. Ids and counts only; no text.
+Generated from the installed game and x3rw's text files (engine commit c6c320928, edition FL). Do not edit by hand. Ids and counts only; no text.
 
 Stock = the installation's stock catalogues and loose `addon2/t` files. x3rw = text ids that x3rw ships and the stock game does not have (new pages, or new ids on a stock page). Page = the page id after the game folds the 3xxxxx form (see docs/texts_and_ids.md). Ids = in the language with the most ids.
 

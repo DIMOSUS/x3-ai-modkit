@@ -1,6 +1,6 @@
 {
-  "engine_commit": "2ea28521b4c894f0b32cb175a6a92728ece683b3",
-  "engine_commit_date": "2026-12-14T09:32:53+02:00",
+  "engine_commit": "c6c3209282247388d44c76639aec68ef41c1ceee",
+  "engine_commit_date": "2026-12-14T09:47:42+02:00",
   "render_backend_commit": "59c669b0f9da32f15c8196ad56b5debd3db90f52",
   "dxcompiler": "1.9.5184 (21d28f72)",
   "x3shaderc_bytes": 644608,
